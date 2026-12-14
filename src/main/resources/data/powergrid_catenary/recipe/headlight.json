@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SGS",
+    "SBS",
+    " W "
+  ],
+  "key": {
+    "G": {
+      "tag": "c:glass_panes"
+    },
+    "B": {
+      "item": "powergrid:light_bulb"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "W": {
+      "item": "powergrid:wire"
+    }
+  },
+  "result": {
+    "id": "powergrid_catenary:headlight",
+    "count": 1
+  }
+}

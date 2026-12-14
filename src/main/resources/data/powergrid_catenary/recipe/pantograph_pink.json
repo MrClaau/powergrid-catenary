@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "powergrid_catenary:pantograph",
+  "ingredients": [
+    {
+      "item": "powergrid_catenary:pantograph"
+    },
+    {
+      "tag": "c:dyes/pink"
+    }
+  ],
+  "result": {
+    "id": "powergrid_catenary:pantograph",
+    "count": 1,
+    "components": {
+      "minecraft:block_state": {
+        "color": "pink"
+      }
+    }
+  }
+}

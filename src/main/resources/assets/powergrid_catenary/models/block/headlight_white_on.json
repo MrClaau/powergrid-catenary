@@ -1,0 +1,6 @@
+{
+  "parent": "powergrid_catenary:block/headlight_on",
+  "textures": {
+    "lens": "powergrid_catenary:block/lens_white_on"
+  }
+}

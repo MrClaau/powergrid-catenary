@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CSC",
+    " I ",
+    "AHA"
+  ],
+  "key": {
+    "C": {
+      "tag": "minecraft:coals"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "H": {
+      "item": "powergrid:heavy_wire_connector"
+    }
+  },
+  "result": {
+    "id": "powergrid_catenary:pantograph",
+    "count": 1
+  }
+}

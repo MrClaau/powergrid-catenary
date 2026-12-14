@@ -1,0 +1,10 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.clau.catenary.mixin",
+  "plugin": "com.clau.catenary.mixin.MixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["GaugeGroupMixin", "GaugeMetricMixin", "CordUnloadMixin", "PanelPartMixin", "PanelBlockItemMixin", "PanelBlockEntityMixin"],
+  "client": ["ShaderMaterialMixin", "ChunkMeshMixin"],
+  "injectors": {"defaultRequire": 1}
+}

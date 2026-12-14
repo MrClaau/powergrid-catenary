@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "HII",
+    "HI "
+  ],
+  "key": {
+    "H": {
+      "item": "powergrid:heavy_wire_connector"
+    },
+    "I": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "result": {
+    "id": "powergrid_catenary:cantilever",
+    "count": 2
+  }
+}

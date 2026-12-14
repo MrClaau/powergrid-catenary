@@ -1,0 +1,6 @@
+{
+  "parent": "powergrid_catenary:block/roof_transformer_middle",
+  "textures": {
+    "fan": "powergrid_catenary:block/transformer_fan_on"
+  }
+}

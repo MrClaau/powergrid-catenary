@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "HA",
+    "IS"
+  ],
+  "key": {
+    "H": {
+      "item": "powergrid:heavy_wire_connector"
+    },
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "result": {
+    "id": "powergrid_catenary:third_rail_shoe",
+    "count": 1
+  }
+}

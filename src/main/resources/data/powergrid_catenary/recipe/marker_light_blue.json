@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "powergrid_catenary:marker_light",
+  "ingredients": [
+    {
+      "item": "powergrid_catenary:marker_light"
+    },
+    {
+      "tag": "c:dyes/blue"
+    }
+  ],
+  "result": {
+    "id": "powergrid_catenary:marker_light",
+    "count": 1,
+    "components": {
+      "minecraft:block_state": {
+        "color": "blue"
+      }
+    }
+  }
+}

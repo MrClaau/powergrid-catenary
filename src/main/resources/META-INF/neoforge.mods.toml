@@ -1,0 +1,52 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "MIT"
+
+[[mods]]
+modId = "powergrid_catenary"
+version = "${version}"
+displayName = "Create: Power Grid Catenary"
+authors = "Clau"
+description = '''Overhead line, pantograph and rail return that are part of the Create: Power Grid circuit.'''
+
+[[dependencies.powergrid_catenary]]
+modId = "powergrid"
+type = "required"
+versionRange = "[0.6.2,0.7)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.powergrid_catenary]]
+modId = "create"
+type = "required"
+versionRange = "[6.0.9,6.1.0)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.powergrid_catenary]]
+modId = "sable"
+type = "optional"
+versionRange = "[2.0.3,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.powergrid_catenary]]
+modId = "loconautics"
+type = "optional"
+versionRange = "[0.1,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.powergrid_catenary]]
+modId = "lambdynlights"
+type = "optional"
+versionRange = "[4.8.0,)"
+ordering = "AFTER"
+side = "CLIENT"
+
+[[mixins]]
+config = "powergrid_catenary.mixins.json"
+
+# Draws the beams of the headlights.
+[modproperties.powergrid_catenary."yumi:entrypoints"]
+"lambdynlights:initializer" = "com.clau.catenary.client.BeamInitializer"

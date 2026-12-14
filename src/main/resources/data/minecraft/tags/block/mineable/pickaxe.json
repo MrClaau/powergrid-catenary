@@ -1,0 +1,14 @@
+{
+  "values": [
+    "powergrid_catenary:pantograph",
+    "powergrid_catenary:roof_transformer",
+    "powergrid_catenary:rail_contact",
+    "powergrid_catenary:rail_bond",
+    "powergrid_catenary:cantilever",
+    "powergrid_catenary:marker_light",
+    "powergrid_catenary:headlight",
+    "powergrid_catenary:jumper",
+    "powergrid_catenary:rail_post",
+    "powergrid_catenary:third_rail_shoe"
+  ]
+}

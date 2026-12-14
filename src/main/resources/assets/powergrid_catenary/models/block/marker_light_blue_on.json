@@ -1,0 +1,6 @@
+{
+  "parent": "powergrid_catenary:block/marker_light_on",
+  "textures": {
+    "lens": "powergrid_catenary:block/lens_blue_on"
+  }
+}

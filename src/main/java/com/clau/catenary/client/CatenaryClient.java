@@ -1,0 +1,47 @@
+package com.clau.catenary.client;
+
+import com.clau.catenary.PowerGridCatenary;
+import com.clau.catenary.light.TrainLightItem;
+import com.clau.catenary.pantograph.PantographItem;
+import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.ItemLike;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import org.patryk3211.powergrid.collections.ModdedEntities;
+
+@EventBusSubscriber(modid = PowerGridCatenary.ID, value = Dist.CLIENT)
+public final class CatenaryClient {
+    private CatenaryClient() {
+    }
+
+    @SubscribeEvent
+    static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(PowerGridCatenary.PANTOGRAPH_BE.get(), PantographRenderer::new);
+        event.registerBlockEntityRenderer(PowerGridCatenary.SHOE_BE.get(), ShoeRenderer::new);
+        event.registerEntityRenderer(PowerGridCatenary.THIRD_RAIL_ENTITY.get(), ThirdRailRenderer::new);
+        event.registerBlockEntityRenderer(PowerGridCatenary.TRAIN_LIGHT_BE.get(), TrainLightRenderer::new);
+        event.registerBlockEntityRenderer(PowerGridCatenary.JUMPER_BE.get(), JumperRenderer::new);
+    }
+
+    @SubscribeEvent
+    static void itemModels(FMLClientSetupEvent event) {
+        event.enqueueWork(() -> {
+            ItemProperties.register(PowerGridCatenary.PANTOGRAPH.asItem(), ResourceLocation.fromNamespaceAndPath(PowerGridCatenary.ID, "color"),
+                    (stack, level, entity, seed) -> PantographItem.color(stack).getId() / 16f);
+            for (var light : new ItemLike[]{PowerGridCatenary.MARKER_LIGHT, PowerGridCatenary.HEADLIGHT})
+                ItemProperties.register(light.asItem(), ResourceLocation.fromNamespaceAndPath(PowerGridCatenary.ID, "color"),
+                        (stack, level, entity, seed) -> TrainLightItem.color(stack).ordinal() / 10f);
+        });
+    }
+
+    /** Last, because it takes the place of the renderer that Power Grid registers for the same entity. */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    static void replaceWireRenderer(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(ModdedEntities.HANGING_WIRE.get(), CatenaryWireRenderer::new);
+    }
+}

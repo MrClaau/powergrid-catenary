@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "facing=north,part=single,spinning=false": {
+      "model": "powergrid_catenary:block/roof_transformer"
+    },
+    "facing=north,part=single,spinning=true": {
+      "model": "powergrid_catenary:block/roof_transformer"
+    },
+    "facing=north,part=front,spinning=false": {
+      "model": "powergrid_catenary:block/roof_transformer_front"
+    },
+    "facing=north,part=front,spinning=true": {
+      "model": "powergrid_catenary:block/roof_transformer_front_on"
+    },
+    "facing=north,part=middle,spinning=false": {
+      "model": "powergrid_catenary:block/roof_transformer_middle"
+    },
+    "facing=north,part=middle,spinning=true": {
+      "model": "powergrid_catenary:block/roof_transformer_middle_on"
+    },
+    "facing=north,part=rear,spinning=false": {
+      "model": "powergrid_catenary:block/roof_transformer_rear"
+    },
+    "facing=north,part=rear,spinning=true": {
+      "model": "powergrid_catenary:block/roof_transformer_rear_on"
+    },
+    "facing=east,part=single,spinning=false": {
+      "model": "powergrid_catenary:block/roof_transformer",
+      "y": 90
+    },
+    "facing=east,part=single,spinning=true": {
+      "model": "powergrid_catenary:block/roof_transformer",
+      "y": 90
+    },
+    "facing=east,part=front,spinning=false": {
+      "model": "powergrid_catenary:block/roof_transformer_front",
+      "y": 90
+    },
+    "facing=east,part=front,spinning=true": {
+      "model": "powergrid_catenary:block/roof_transformer_front_on",
+      "y": 90
+    },
+    "facing=east,part=middle,spinning=false": {
+      "model": "powergrid_catenary:block/roof_transformer_middle",
+      "y": 90
+    },
+    "facing=east,part=middle,spinning=true": {
+      "model": "powergrid_catenary:block/roof_transformer_middle_on",
+      "y": 90
+    },
+    "facing=east,part=rear,spinning=false": {
+      "model": "powergrid_catenary:block/roof_transformer_rear",
+      "y": 90
+    },
+    "facing=east,part=rear,spinning=true": {
+      "model": "powergrid_catenary:block/roof_transformer_rear_on",
+      "y": 90
+    },
+    "facing=south,part=single,spinning=false": {
+      "model": "powergrid_catenary:block/roof_transformer",
+      "y": 180
+    },
+    "facing=south,part=single,spinning=true": {
+      "model": "powergrid_catenary:block/roof_transformer",
+      "y": 180
+    },
+    "facing=south,part=front,spinning=false": {
+      "model": "powergrid_catenary:block/roof_transformer_front",
+      "y": 180
+    },
+    "facing=south,part=front,spinning=true": {
+      "model": "powergrid_catenary:block/roof_transformer_front_on",
+      "y": 180
+    },
+    "facing=south,part=middle,spinning=false": {
+      "model": "powergrid_catenary:block/roof_transformer_middle",
+      "y": 180
+    },
+    "facing=south,part=middle,spinning=true": {
+      "model": "powergrid_catenary:block/roof_transformer_middle_on",
+      "y": 180
+    },
+    "facing=south,part=rear,spinning=false": {
+      "model": "powergrid_catenary:block/roof_transformer_rear",
+      "y": 180
+    },
+    "facing=south,part=rear,spinning=true": {
+      "model": "powergrid_catenary:block/roof_transformer_rear_on",
+      "y": 180
+    },
+    "facing=west,part=single,spinning=false": {
+      "model": "powergrid_catenary:block/roof_transformer",
+      "y": 270
+    },
+    "facing=west,part=single,spinning=true": {
+      "model": "powergrid_catenary:block/roof_transformer",
+      "y": 270
+    },
+    "facing=west,part=front,spinning=false": {
+      "model": "powergrid_catenary:block/roof_transformer_front",
+      "y": 270
+    },
+    "facing=west,part=front,spinning=true": {
+      "model": "powergrid_catenary:block/roof_transformer_front_on",
+      "y": 270
+    },
+    "facing=west,part=middle,spinning=false": {
+      "model": "powergrid_catenary:block/roof_transformer_middle",
+      "y": 270
+    },
+    "facing=west,part=middle,spinning=true": {
+      "model": "powergrid_catenary:block/roof_transformer_middle_on",
+      "y": 270
+    },
+    "facing=west,part=rear,spinning=false": {
+      "model": "powergrid_catenary:block/roof_transformer_rear",
+      "y": 270
+    },
+    "facing=west,part=rear,spinning=true": {
+      "model": "powergrid_catenary:block/roof_transformer_rear_on",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "parent": "powergrid_catenary:item/pantograph_white",
+  "overrides": [
+    {
+      "predicate": {
+        "powergrid_catenary:color": 0.0525
+      },
+      "model": "powergrid_catenary:item/pantograph_orange"
+    },
+    {
+      "predicate": {
+        "powergrid_catenary:color": 0.115
+      },
+      "model": "powergrid_catenary:item/pantograph_magenta"
+    },
+    {
+      "predicate": {
+        "powergrid_catenary:color": 0.1775
+      },
+      "model": "powergrid_catenary:item/pantograph_light_blue"
+    },
+    {
+      "predicate": {
+        "powergrid_catenary:color": 0.24
+      },
+      "model": "powergrid_catenary:item/pantograph_yellow"
+    },
+    {
+      "predicate": {
+        "powergrid_catenary:color": 0.3025
+      },
+      "model": "powergrid_catenary:item/pantograph_lime"
+    },
+    {
+      "predicate": {
+        "powergrid_catenary:color": 0.365
+      },
+      "model": "powergrid_catenary:item/pantograph_pink"
+    },
+    {
+      "predicate": {
+        "powergrid_catenary:color": 0.4275
+      },
+      "model": "powergrid_catenary:item/pantograph_gray"
+    },
+    {
+      "predicate": {
+        "powergrid_catenary:color": 0.49
+      },
+      "model": "powergrid_catenary:item/pantograph_light_gray"
+    },
+    {
+      "predicate": {
+        "powergrid_catenary:color": 0.5525
+      },
+      "model": "powergrid_catenary:item/pantograph_cyan"
+    },
+    {
+      "predicate": {
+        "powergrid_catenary:color": 0.615
+      },
+      "model": "powergrid_catenary:item/pantograph_purple"
+    },
+    {
+      "predicate": {
+        "powergrid_catenary:color": 0.6775
+      },
+      "model": "powergrid_catenary:item/pantograph_blue"
+    },
+    {
+      "predicate": {
+        "powergrid_catenary:color": 0.74
+      },
+      "model": "powergrid_catenary:item/pantograph_brown"
+    },
+    {
+      "predicate": {
+        "powergrid_catenary:color": 0.8025
+      },
+      "model": "powergrid_catenary:item/pantograph_green"
+    },
+    {
+      "predicate": {
+        "powergrid_catenary:color": 0.865
+      },
+      "model": "powergrid_catenary:item/pantograph_red"
+    },
+    {
+      "predicate": {
+        "powergrid_catenary:color": 0.9275
+      },
+      "model": "powergrid_catenary:item/pantograph_black"
+    }
+  ]
+}

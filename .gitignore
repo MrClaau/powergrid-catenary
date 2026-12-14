@@ -1,0 +1,41 @@
+# Gradle
+.gradle/
+build/
+bin/
+out/
+
+# Jars of other mods: download them from their own pages
+/libs/
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# Worlds, logs and settings of the test games
+run/
+run-shaders/
+runs/
+logs/
+crash-reports/
+hs_err_pid*
+*.log
+
+# Editors and the system
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+.DS_Store
+Thumbs.db
+
+# Anything private
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+local.properties
+secrets.*
+credentials.*

@@ -1,0 +1,16 @@
+{
+  "values": {
+    "powergrid_catenary:marker_light": {
+      "kind": "analog"
+    },
+    "powergrid_catenary:headlight": {
+      "kind": "analog"
+    },
+    "powergrid_catenary:pantograph": {
+      "kind": "binary"
+    },
+    "powergrid_catenary:third_rail_shoe": {
+      "kind": "binary"
+    }
+  }
+}

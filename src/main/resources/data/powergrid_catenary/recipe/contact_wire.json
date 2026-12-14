@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": {
+      "item": "powergrid:wire"
+    }
+  },
+  "result": {
+    "id": "powergrid_catenary:contact_wire",
+    "count": 2
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "neoforge:obj",
+  "model": "powergrid_catenary:models/block/cantilever_2_0.obj",
+  "flip_v": false,
+  "automatic_culling": false,
+  "textures": {
+    "metal": "minecraft:block/iron_block",
+    "dark": "minecraft:block/netherite_block",
+    "insulator": "minecraft:block/terracotta",
+    "red": "minecraft:block/red_concrete",
+    "salmon": "minecraft:block/white_terracotta",
+    "copper": "minecraft:block/copper_block",
+    "particle": "minecraft:block/iron_block",
+    "case": "minecraft:block/light_gray_concrete",
+    "fin": "minecraft:block/gray_concrete"
+  }
+}

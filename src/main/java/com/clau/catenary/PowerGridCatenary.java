@@ -1,0 +1,207 @@
+package com.clau.catenary;
+
+import com.clau.catenary.client.MenuHints;
+import com.clau.catenary.jumper.JumperBlock;
+import com.clau.catenary.jumper.JumperBlockEntity;
+import com.clau.catenary.light.LightColor;
+import com.clau.catenary.light.HeadlightBlock;
+import com.clau.catenary.light.LightKind;
+import com.clau.catenary.light.TrainLightBlock;
+import com.clau.catenary.light.TrainLightBlockEntity;
+import com.clau.catenary.light.TrainLightItem;
+import com.clau.catenary.link.LightControl;
+import com.clau.catenary.link.LinkPacket;
+import com.clau.catenary.link.PanelLinks;
+import com.clau.catenary.pantograph.PantographBlock;
+import com.clau.catenary.pantograph.PantographBlockEntity;
+import com.clau.catenary.pantograph.PantographItem;
+import com.clau.catenary.rail.RailBondBlock;
+import com.clau.catenary.rail.RailBondBlockEntity;
+import com.clau.catenary.rail.RailContactBlock;
+import com.clau.catenary.rail.RailContactBlockEntity;
+import com.clau.catenary.support.CantileverBlock;
+import com.clau.catenary.support.CantileverBlockEntity;
+import com.clau.catenary.thirdrail.Anchor;
+import com.clau.catenary.thirdrail.RailPostBlock;
+import com.clau.catenary.thirdrail.RailPostBlockEntity;
+import com.clau.catenary.thirdrail.ShoeBlock;
+import com.clau.catenary.thirdrail.ShoeBlockEntity;
+import com.clau.catenary.thirdrail.ThirdRailEntity;
+import com.clau.catenary.thirdrail.ThirdRailItem;
+import com.clau.catenary.transformer.RoofTransformerBlock;
+import com.clau.catenary.transformer.RoofTransformerBlockEntity;
+import com.mojang.serialization.Codec;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModList;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.common.NeoForge;
+import com.clau.catenary.gauge.GaugeRange;
+import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.neoforge.attachment.AttachmentType;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import org.patryk3211.powergrid.electricity.wire.WireItem;
+
+@Mod(PowerGridCatenary.ID)
+public class PowerGridCatenary {
+    public static final String ID = "powergrid_catenary";
+
+    private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ID);
+    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ID);
+    private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
+            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ID);
+    private static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, ID);
+    private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ID);
+
+    private static final DeferredRegister.DataComponents COMPONENTS = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, ID);
+    private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, ID);
+
+    /** On a switch or a lever for a panel: what it controls of the lamp it is linked to. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<LightControl>> LIGHT_CONTROL =
+            COMPONENTS.registerComponentType("light_control", b -> b.persistent(LightControl.CODEC).networkSynchronized(LightControl.STREAM_CODEC));
+    /** On a third rail: where the piece that is being laid starts. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Anchor>> RAIL_START =
+            COMPONENTS.registerComponentType("rail_start", b -> b.persistent(Anchor.CODEC).networkSynchronized(Anchor.STREAM_CODEC));
+    /** What each switch controls, for everything on a panel, see {@link PanelLinks}. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Integer>> PANEL_CONTROLS =
+            ATTACHMENTS.register("panel_controls", () -> AttachmentType.builder(() -> 0).serialize(Codec.INT).build());
+
+    public static final DeferredBlock<PantographBlock> PANTOGRAPH =
+            BLOCKS.registerBlock("pantograph", PantographBlock::new, metal());
+    public static final DeferredBlock<RailContactBlock> RAIL_CONTACT =
+            BLOCKS.registerBlock("rail_contact", RailContactBlock::new, metal());
+    public static final DeferredBlock<RailBondBlock> RAIL_BOND =
+            BLOCKS.registerBlock("rail_bond", RailBondBlock::new, metal());
+
+    public static final DeferredBlock<CantileverBlock> CANTILEVER =
+            BLOCKS.registerBlock("cantilever", CantileverBlock::new, metal());
+
+    public static final DeferredBlock<RoofTransformerBlock> ROOF_TRANSFORMER =
+            BLOCKS.registerBlock("roof_transformer", RoofTransformerBlock::new, metal());
+
+    public static final DeferredBlock<TrainLightBlock> MARKER_LIGHT =
+            BLOCKS.registerBlock("marker_light", p -> new TrainLightBlock(p, LightKind.MARKER), metal());
+    public static final DeferredBlock<TrainLightBlock> HEADLIGHT =
+            BLOCKS.registerBlock("headlight", HeadlightBlock::new, metal());
+
+    public static final DeferredBlock<JumperBlock> JUMPER =
+            BLOCKS.registerBlock("jumper", JumperBlock::new, metal());
+
+    public static final DeferredBlock<RailPostBlock> RAIL_POST =
+            BLOCKS.registerBlock("rail_post", RailPostBlock::new, metal().noLootTable());
+    public static final DeferredBlock<ShoeBlock> SHOE =
+            BLOCKS.registerBlock("third_rail_shoe", ShoeBlock::new, metal());
+    public static final DeferredHolder<EntityType<?>, EntityType<ThirdRailEntity>> THIRD_RAIL_ENTITY =
+            ENTITIES.register("third_rail", () -> EntityType.Builder.<ThirdRailEntity>of(ThirdRailEntity::new, MobCategory.MISC)
+                    .sized(0.25f, 0.25f).clientTrackingRange(12).updateInterval(Integer.MAX_VALUE).fireImmune().build(ID + ":third_rail"));
+    public static final DeferredItem<ThirdRailItem> THIRD_RAIL = ITEMS.registerItem("third_rail", ThirdRailItem::new);
+
+    // Their electrical data lives in data/powergrid_catenary/powergrid/wire_types/
+    public static final DeferredItem<WireItem> CONTACT_WIRE = ITEMS.registerItem("contact_wire", WireItem::new);
+    /** A messenger wire and two contact wires in one, as over Spanish 3 kV lines. */
+    public static final DeferredItem<WireItem> CATENARY_WIRE = ITEMS.registerItem("catenary_wire", WireItem::new);
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PantographBlockEntity>> PANTOGRAPH_BE =
+            BLOCK_ENTITIES.register("pantograph", () ->
+                    BlockEntityType.Builder.of(PantographBlockEntity::new, PANTOGRAPH.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RailContactBlockEntity>> RAIL_CONTACT_BE =
+            BLOCK_ENTITIES.register("rail_contact", () ->
+                    BlockEntityType.Builder.of(RailContactBlockEntity::new, RAIL_CONTACT.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RailBondBlockEntity>> RAIL_BOND_BE =
+            BLOCK_ENTITIES.register("rail_bond", () ->
+                    BlockEntityType.Builder.of(RailBondBlockEntity::new, RAIL_BOND.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CantileverBlockEntity>> CANTILEVER_BE =
+            BLOCK_ENTITIES.register("cantilever", () ->
+                    BlockEntityType.Builder.of(CantileverBlockEntity::new, CANTILEVER.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RoofTransformerBlockEntity>> ROOF_TRANSFORMER_BE =
+            BLOCK_ENTITIES.register("roof_transformer", () ->
+                    BlockEntityType.Builder.of(RoofTransformerBlockEntity::new, ROOF_TRANSFORMER.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TrainLightBlockEntity>> TRAIN_LIGHT_BE =
+            BLOCK_ENTITIES.register("train_light", () ->
+                    BlockEntityType.Builder.of(TrainLightBlockEntity::new, MARKER_LIGHT.get(), HEADLIGHT.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RailPostBlockEntity>> RAIL_POST_BE =
+            BLOCK_ENTITIES.register("rail_post", () ->
+                    BlockEntityType.Builder.of(RailPostBlockEntity::new, RAIL_POST.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ShoeBlockEntity>> SHOE_BE =
+            BLOCK_ENTITIES.register("third_rail_shoe", () ->
+                    BlockEntityType.Builder.of(ShoeBlockEntity::new, SHOE.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<JumperBlockEntity>> JUMPER_BE =
+            BLOCK_ENTITIES.register("jumper", () ->
+                    BlockEntityType.Builder.of(JumperBlockEntity::new, JUMPER.get()).build(null));
+
+    static {
+        ITEMS.registerSimpleBlockItem(SHOE);
+        ITEMS.registerSimpleBlockItem(JUMPER);
+        ITEMS.registerItem("marker_light", p -> new TrainLightItem(MARKER_LIGHT.get(), p));
+        ITEMS.registerItem("headlight", p -> new TrainLightItem(HEADLIGHT.get(), p));
+        ITEMS.registerItem("pantograph", p -> new PantographItem(PANTOGRAPH.get(), p));
+        ITEMS.registerSimpleBlockItem(RAIL_CONTACT);
+        ITEMS.registerSimpleBlockItem(RAIL_BOND);
+        ITEMS.registerSimpleBlockItem(CANTILEVER);
+        ITEMS.registerSimpleBlockItem(ROOF_TRANSFORMER);
+        TABS.register("main", () -> CreativeModeTab.builder()
+                .title(Component.translatable("itemGroup." + ID))
+                .icon(() -> PANTOGRAPH.get().asItem().getDefaultInstance())
+                .displayItems((params, out) -> {
+                    out.accept(CATENARY_WIRE);
+                    out.accept(CANTILEVER);
+                    out.accept(CONTACT_WIRE);
+                    out.accept(PANTOGRAPH.get().stack(DyeColor.WHITE));
+                    out.accept(THIRD_RAIL);
+                    out.accept(SHOE);
+                    out.accept(ROOF_TRANSFORMER);
+                    out.accept(RAIL_CONTACT);
+                    out.accept(RAIL_BOND);
+                    out.accept(JUMPER);
+                    for (DyeColor color : DyeColor.values())
+                        if (color != DyeColor.WHITE)
+                            out.accept(PANTOGRAPH.get().stack(color));
+                    for (LightColor color : LightColor.values())
+                        out.accept(HEADLIGHT.get().stack(color));
+                    for (LightColor color : LightColor.values())
+                        out.accept(MARKER_LIGHT.get().stack(color));
+                })
+                .build());
+    }
+
+    public PowerGridCatenary(IEventBus modBus) {
+        BLOCKS.register(modBus);
+        ITEMS.register(modBus);
+        BLOCK_ENTITIES.register(modBus);
+        ENTITIES.register(modBus);
+        TABS.register(modBus);
+        COMPONENTS.register(modBus);
+        ATTACHMENTS.register(modBus);
+        modBus.addListener(LinkPacket::register);
+        if (ModList.get().isLoaded("loconautics")) {
+            NeoForge.EVENT_BUS.addListener(GaugeRange::onUse);
+            NeoForge.EVENT_BUS.addListener(PanelLinks::onUse);
+            if (FMLEnvironment.dist.isClient()) {
+                NeoForge.EVENT_BUS.addListener(MenuHints::onTick);
+                NeoForge.EVENT_BUS.addListener(MenuHints::onTooltip);
+            }
+        }
+    }
+
+    private static BlockBehaviour.Properties metal() {
+        return BlockBehaviour.Properties.of().strength(2.0f, 6.0f).sound(SoundType.NETHERITE_BLOCK).noOcclusion();
+    }
+}

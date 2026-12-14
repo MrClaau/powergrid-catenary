@@ -1,0 +1,130 @@
+{
+  "values": [
+    {
+      "block": "powergrid_catenary:marker_light",
+      "state": {
+        "color": "white"
+      },
+      "color": "#F4F8FF"
+    },
+    {
+      "block": "powergrid_catenary:marker_light",
+      "state": {
+        "color": "warm"
+      },
+      "color": "#FFC070"
+    },
+    {
+      "block": "powergrid_catenary:marker_light",
+      "state": {
+        "color": "orange"
+      },
+      "color": "#FF7A1E"
+    },
+    {
+      "block": "powergrid_catenary:marker_light",
+      "state": {
+        "color": "red"
+      },
+      "color": "#FF2014"
+    },
+    {
+      "block": "powergrid_catenary:marker_light",
+      "state": {
+        "color": "green"
+      },
+      "color": "#30FF50"
+    },
+    {
+      "block": "powergrid_catenary:marker_light",
+      "state": {
+        "color": "blue"
+      },
+      "color": "#3060FF"
+    },
+    {
+      "block": "powergrid_catenary:marker_light",
+      "state": {
+        "color": "purple"
+      },
+      "color": "#B050FF"
+    },
+    {
+      "block": "powergrid_catenary:headlight",
+      "state": {
+        "color": "white"
+      },
+      "color": "#F4F8FF"
+    },
+    {
+      "block": "powergrid_catenary:headlight",
+      "state": {
+        "color": "warm"
+      },
+      "color": "#FFC070"
+    },
+    {
+      "block": "powergrid_catenary:headlight",
+      "state": {
+        "color": "orange"
+      },
+      "color": "#FF7A1E"
+    },
+    {
+      "block": "powergrid_catenary:headlight",
+      "state": {
+        "color": "red"
+      },
+      "color": "#FF2014"
+    },
+    {
+      "block": "powergrid_catenary:headlight",
+      "state": {
+        "color": "green"
+      },
+      "color": "#30FF50"
+    },
+    {
+      "block": "powergrid_catenary:headlight",
+      "state": {
+        "color": "blue"
+      },
+      "color": "#3060FF"
+    },
+    {
+      "block": "powergrid_catenary:headlight",
+      "state": {
+        "color": "purple"
+      },
+      "color": "#B050FF"
+    },
+    {
+      "behavior": "com.clau.catenary.client.Beam$White",
+      "color": "#F4F8FF"
+    },
+    {
+      "behavior": "com.clau.catenary.client.Beam$Warm",
+      "color": "#FFC070"
+    },
+    {
+      "behavior": "com.clau.catenary.client.Beam$Orange",
+      "color": "#FF7A1E"
+    },
+    {
+      "behavior": "com.clau.catenary.client.Beam$Red",
+      "color": "#FF2014"
+    },
+    {
+      "behavior": "com.clau.catenary.client.Beam$Green",
+      "color": "#30FF50"
+    },
+    {
+      "behavior": "com.clau.catenary.client.Beam$Blue",
+      "color": "#3060FF"
+    },
+    {
+      "behavior": "com.clau.catenary.client.Beam$Purple",
+      "color": "#B050FF"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "HPH",
+    "CCC",
+    "SSS"
+  ],
+  "key": {
+    "P": {
+      "item": "create:propeller"
+    },
+    "H": {
+      "item": "powergrid:heavy_wire_connector"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "C": {
+      "item": "powergrid:transformer_core"
+    }
+  },
+  "result": {
+    "id": "powergrid_catenary:roof_transformer",
+    "count": 1
+  }
+}

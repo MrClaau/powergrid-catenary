@@ -1,0 +1,49 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.140'
+}
+version = mod_version
+group = 'com.clau.catenary'
+base { archivesName = mod_id }
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+// The mods this one builds on are read from run/mods, so it always compiles against the versions being played.
+dependencies {
+    compileOnly fileTree('run/mods') { include '*.jar' }
+    compileOnly fileTree('libs') { include '*.jar' }
+    testCompileOnly fileTree('run/mods') { include '*.jar' }
+    testCompileOnly fileTree('libs') { include '*.jar' }
+}
+
+neoForge {
+    version = neo_version
+    runs {
+        client {
+            client()
+            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+            if (project.hasProperty('demo')) systemProperty 'catenary.demo', project.property('demo')
+        }
+        // The same with the light mods and the shader pack of the player, in a folder of its own.
+        clientShaders {
+            client()
+            gameDirectory = file('run-shaders')
+            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+            if (project.hasProperty('demo')) systemProperty 'catenary.demo', project.property('demo')
+        }
+        gameTestServer {
+            type = 'gameTestServer'
+            if (project.hasProperty('limit')) systemProperty 'catenary.limit', 'true'
+            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+        }
+        configureEach { jvmArguments.addAll '-Xmx4G' }
+    }
+    mods { "${mod_id}" { sourceSet(sourceSets.main); sourceSet(sourceSets.test) } }
+    addModdingDependenciesTo(sourceSets.test)
+}
+processResources {
+    inputs.property 'version', mod_version
+    filesMatching('META-INF/neoforge.mods.toml') { expand(version: mod_version) }
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+// The tests run inside the game, see runGameTestServer.
+tasks.named('test') { enabled = false }

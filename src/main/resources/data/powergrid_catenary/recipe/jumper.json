@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SCS",
+    " H "
+  ],
+  "key": {
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "C": {
+      "item": "powergrid:copper_cord"
+    },
+    "H": {
+      "item": "powergrid:heavy_wire_connector"
+    }
+  },
+  "result": {
+    "id": "powergrid_catenary:jumper",
+    "count": 2
+  }
+}

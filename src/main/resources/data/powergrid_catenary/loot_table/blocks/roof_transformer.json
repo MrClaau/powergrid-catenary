@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "powergrid_catenary:roof_transformer"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        },
+        {
+          "condition": "minecraft:any_of",
+          "terms": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "powergrid_catenary:roof_transformer",
+              "properties": {
+                "part": "single"
+              }
+            },
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "powergrid_catenary:roof_transformer",
+              "properties": {
+                "part": "middle"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "H",
+    "S"
+  ],
+  "key": {
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "H": {
+      "item": "powergrid:heavy_wire_connector"
+    }
+  },
+  "result": {
+    "id": "powergrid_catenary:rail_bond",
+    "count": 1
+  }
+}

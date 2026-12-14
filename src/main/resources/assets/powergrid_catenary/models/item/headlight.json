@@ -1,0 +1,41 @@
+{
+  "parent": "powergrid_catenary:item/headlight_white",
+  "overrides": [
+    {
+      "predicate": {
+        "powergrid_catenary:color": 0.09000000000000001
+      },
+      "model": "powergrid_catenary:item/headlight_warm"
+    },
+    {
+      "predicate": {
+        "powergrid_catenary:color": 0.19
+      },
+      "model": "powergrid_catenary:item/headlight_orange"
+    },
+    {
+      "predicate": {
+        "powergrid_catenary:color": 0.29
+      },
+      "model": "powergrid_catenary:item/headlight_red"
+    },
+    {
+      "predicate": {
+        "powergrid_catenary:color": 0.39
+      },
+      "model": "powergrid_catenary:item/headlight_green"
+    },
+    {
+      "predicate": {
+        "powergrid_catenary:color": 0.49
+      },
+      "model": "powergrid_catenary:item/headlight_blue"
+    },
+    {
+      "predicate": {
+        "powergrid_catenary:color": 0.59
+      },
+      "model": "powergrid_catenary:item/headlight_purple"
+    }
+  ]
+}

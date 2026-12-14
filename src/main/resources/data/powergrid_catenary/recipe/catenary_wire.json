@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WWW",
+    " N ",
+    "CCC"
+  ],
+  "key": {
+    "W": {
+      "item": "powergrid:wire"
+    },
+    "N": {
+      "item": "create:copper_nugget"
+    },
+    "C": {
+      "item": "powergrid_catenary:contact_wire"
+    }
+  },
+  "result": {
+    "id": "powergrid_catenary:catenary_wire",
+    "count": 3
+  }
+}

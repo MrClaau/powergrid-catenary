@@ -1,0 +1,41 @@
+{
+  "parent": "powergrid_catenary:item/marker_light_white",
+  "overrides": [
+    {
+      "predicate": {
+        "powergrid_catenary:color": 0.09000000000000001
+      },
+      "model": "powergrid_catenary:item/marker_light_warm"
+    },
+    {
+      "predicate": {
+        "powergrid_catenary:color": 0.19
+      },
+      "model": "powergrid_catenary:item/marker_light_orange"
+    },
+    {
+      "predicate": {
+        "powergrid_catenary:color": 0.29
+      },
+      "model": "powergrid_catenary:item/marker_light_red"
+    },
+    {
+      "predicate": {
+        "powergrid_catenary:color": 0.39
+      },
+      "model": "powergrid_catenary:item/marker_light_green"
+    },
+    {
+      "predicate": {
+        "powergrid_catenary:color": 0.49
+      },
+      "model": "powergrid_catenary:item/marker_light_blue"
+    },
+    {
+      "predicate": {
+        "powergrid_catenary:color": 0.59
+      },
+      "model": "powergrid_catenary:item/marker_light_purple"
+    }
+  ]
+}

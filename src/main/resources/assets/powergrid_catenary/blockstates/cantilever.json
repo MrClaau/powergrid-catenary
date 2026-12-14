@@ -1,0 +1,1894 @@
+{
+  "variants": {
+    "facing=north,half=false,reach=1,stagger=none,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_2_0"
+    },
+    "facing=north,half=false,reach=1,stagger=in,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_2_0_in"
+    },
+    "facing=north,half=false,reach=1,stagger=out,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_2_0_out"
+    },
+    "facing=north,half=false,reach=1,stagger=none,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_2_1"
+    },
+    "facing=north,half=false,reach=1,stagger=in,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_2_1_in"
+    },
+    "facing=north,half=false,reach=1,stagger=out,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_2_1_out"
+    },
+    "facing=north,half=false,reach=1,stagger=none,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_2_2"
+    },
+    "facing=north,half=false,reach=1,stagger=in,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_2_2_in"
+    },
+    "facing=north,half=false,reach=1,stagger=out,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_2_2_out"
+    },
+    "facing=north,half=false,reach=1,stagger=none,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_2_3"
+    },
+    "facing=north,half=false,reach=1,stagger=in,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_2_3_in"
+    },
+    "facing=north,half=false,reach=1,stagger=out,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_2_3_out"
+    },
+    "facing=north,half=false,reach=1,stagger=none,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_2_4"
+    },
+    "facing=north,half=false,reach=1,stagger=in,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_2_4_in"
+    },
+    "facing=north,half=false,reach=1,stagger=out,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_2_4_out"
+    },
+    "facing=north,half=false,reach=1,stagger=none,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_2_5"
+    },
+    "facing=north,half=false,reach=1,stagger=in,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_2_5_in"
+    },
+    "facing=north,half=false,reach=1,stagger=out,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_2_5_out"
+    },
+    "facing=north,half=false,reach=1,stagger=none,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_2_6"
+    },
+    "facing=north,half=false,reach=1,stagger=in,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_2_6_in"
+    },
+    "facing=north,half=false,reach=1,stagger=out,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_2_6_out"
+    },
+    "facing=north,half=true,reach=1,stagger=none,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_3_0"
+    },
+    "facing=north,half=true,reach=1,stagger=in,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_3_0_in"
+    },
+    "facing=north,half=true,reach=1,stagger=out,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_3_0_out"
+    },
+    "facing=north,half=true,reach=1,stagger=none,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_3_1"
+    },
+    "facing=north,half=true,reach=1,stagger=in,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_3_1_in"
+    },
+    "facing=north,half=true,reach=1,stagger=out,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_3_1_out"
+    },
+    "facing=north,half=true,reach=1,stagger=none,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_3_2"
+    },
+    "facing=north,half=true,reach=1,stagger=in,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_3_2_in"
+    },
+    "facing=north,half=true,reach=1,stagger=out,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_3_2_out"
+    },
+    "facing=north,half=true,reach=1,stagger=none,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_3_3"
+    },
+    "facing=north,half=true,reach=1,stagger=in,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_3_3_in"
+    },
+    "facing=north,half=true,reach=1,stagger=out,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_3_3_out"
+    },
+    "facing=north,half=true,reach=1,stagger=none,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_3_4"
+    },
+    "facing=north,half=true,reach=1,stagger=in,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_3_4_in"
+    },
+    "facing=north,half=true,reach=1,stagger=out,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_3_4_out"
+    },
+    "facing=north,half=true,reach=1,stagger=none,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_3_5"
+    },
+    "facing=north,half=true,reach=1,stagger=in,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_3_5_in"
+    },
+    "facing=north,half=true,reach=1,stagger=out,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_3_5_out"
+    },
+    "facing=north,half=true,reach=1,stagger=none,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_3_6"
+    },
+    "facing=north,half=true,reach=1,stagger=in,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_3_6_in"
+    },
+    "facing=north,half=true,reach=1,stagger=out,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_3_6_out"
+    },
+    "facing=north,half=false,reach=2,stagger=none,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_4_0"
+    },
+    "facing=north,half=false,reach=2,stagger=in,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_4_0_in"
+    },
+    "facing=north,half=false,reach=2,stagger=out,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_4_0_out"
+    },
+    "facing=north,half=false,reach=2,stagger=none,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_4_1"
+    },
+    "facing=north,half=false,reach=2,stagger=in,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_4_1_in"
+    },
+    "facing=north,half=false,reach=2,stagger=out,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_4_1_out"
+    },
+    "facing=north,half=false,reach=2,stagger=none,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_4_2"
+    },
+    "facing=north,half=false,reach=2,stagger=in,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_4_2_in"
+    },
+    "facing=north,half=false,reach=2,stagger=out,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_4_2_out"
+    },
+    "facing=north,half=false,reach=2,stagger=none,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_4_3"
+    },
+    "facing=north,half=false,reach=2,stagger=in,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_4_3_in"
+    },
+    "facing=north,half=false,reach=2,stagger=out,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_4_3_out"
+    },
+    "facing=north,half=false,reach=2,stagger=none,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_4_4"
+    },
+    "facing=north,half=false,reach=2,stagger=in,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_4_4_in"
+    },
+    "facing=north,half=false,reach=2,stagger=out,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_4_4_out"
+    },
+    "facing=north,half=false,reach=2,stagger=none,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_4_5"
+    },
+    "facing=north,half=false,reach=2,stagger=in,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_4_5_in"
+    },
+    "facing=north,half=false,reach=2,stagger=out,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_4_5_out"
+    },
+    "facing=north,half=false,reach=2,stagger=none,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_4_6"
+    },
+    "facing=north,half=false,reach=2,stagger=in,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_4_6_in"
+    },
+    "facing=north,half=false,reach=2,stagger=out,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_4_6_out"
+    },
+    "facing=north,half=true,reach=2,stagger=none,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_5_0"
+    },
+    "facing=north,half=true,reach=2,stagger=in,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_5_0_in"
+    },
+    "facing=north,half=true,reach=2,stagger=out,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_5_0_out"
+    },
+    "facing=north,half=true,reach=2,stagger=none,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_5_1"
+    },
+    "facing=north,half=true,reach=2,stagger=in,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_5_1_in"
+    },
+    "facing=north,half=true,reach=2,stagger=out,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_5_1_out"
+    },
+    "facing=north,half=true,reach=2,stagger=none,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_5_2"
+    },
+    "facing=north,half=true,reach=2,stagger=in,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_5_2_in"
+    },
+    "facing=north,half=true,reach=2,stagger=out,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_5_2_out"
+    },
+    "facing=north,half=true,reach=2,stagger=none,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_5_3"
+    },
+    "facing=north,half=true,reach=2,stagger=in,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_5_3_in"
+    },
+    "facing=north,half=true,reach=2,stagger=out,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_5_3_out"
+    },
+    "facing=north,half=true,reach=2,stagger=none,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_5_4"
+    },
+    "facing=north,half=true,reach=2,stagger=in,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_5_4_in"
+    },
+    "facing=north,half=true,reach=2,stagger=out,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_5_4_out"
+    },
+    "facing=north,half=true,reach=2,stagger=none,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_5_5"
+    },
+    "facing=north,half=true,reach=2,stagger=in,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_5_5_in"
+    },
+    "facing=north,half=true,reach=2,stagger=out,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_5_5_out"
+    },
+    "facing=north,half=true,reach=2,stagger=none,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_5_6"
+    },
+    "facing=north,half=true,reach=2,stagger=in,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_5_6_in"
+    },
+    "facing=north,half=true,reach=2,stagger=out,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_5_6_out"
+    },
+    "facing=north,half=false,reach=3,stagger=none,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_6_0"
+    },
+    "facing=north,half=false,reach=3,stagger=in,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_6_0_in"
+    },
+    "facing=north,half=false,reach=3,stagger=out,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_6_0_out"
+    },
+    "facing=north,half=false,reach=3,stagger=none,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_6_1"
+    },
+    "facing=north,half=false,reach=3,stagger=in,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_6_1_in"
+    },
+    "facing=north,half=false,reach=3,stagger=out,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_6_1_out"
+    },
+    "facing=north,half=false,reach=3,stagger=none,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_6_2"
+    },
+    "facing=north,half=false,reach=3,stagger=in,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_6_2_in"
+    },
+    "facing=north,half=false,reach=3,stagger=out,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_6_2_out"
+    },
+    "facing=north,half=false,reach=3,stagger=none,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_6_3"
+    },
+    "facing=north,half=false,reach=3,stagger=in,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_6_3_in"
+    },
+    "facing=north,half=false,reach=3,stagger=out,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_6_3_out"
+    },
+    "facing=north,half=false,reach=3,stagger=none,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_6_4"
+    },
+    "facing=north,half=false,reach=3,stagger=in,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_6_4_in"
+    },
+    "facing=north,half=false,reach=3,stagger=out,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_6_4_out"
+    },
+    "facing=north,half=false,reach=3,stagger=none,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_6_5"
+    },
+    "facing=north,half=false,reach=3,stagger=in,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_6_5_in"
+    },
+    "facing=north,half=false,reach=3,stagger=out,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_6_5_out"
+    },
+    "facing=north,half=false,reach=3,stagger=none,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_6_6"
+    },
+    "facing=north,half=false,reach=3,stagger=in,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_6_6_in"
+    },
+    "facing=north,half=false,reach=3,stagger=out,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_6_6_out"
+    },
+    "facing=north,half=true,reach=3,stagger=none,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_7_0"
+    },
+    "facing=north,half=true,reach=3,stagger=in,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_7_0_in"
+    },
+    "facing=north,half=true,reach=3,stagger=out,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_7_0_out"
+    },
+    "facing=north,half=true,reach=3,stagger=none,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_7_1"
+    },
+    "facing=north,half=true,reach=3,stagger=in,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_7_1_in"
+    },
+    "facing=north,half=true,reach=3,stagger=out,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_7_1_out"
+    },
+    "facing=north,half=true,reach=3,stagger=none,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_7_2"
+    },
+    "facing=north,half=true,reach=3,stagger=in,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_7_2_in"
+    },
+    "facing=north,half=true,reach=3,stagger=out,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_7_2_out"
+    },
+    "facing=north,half=true,reach=3,stagger=none,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_7_3"
+    },
+    "facing=north,half=true,reach=3,stagger=in,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_7_3_in"
+    },
+    "facing=north,half=true,reach=3,stagger=out,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_7_3_out"
+    },
+    "facing=north,half=true,reach=3,stagger=none,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_7_4"
+    },
+    "facing=north,half=true,reach=3,stagger=in,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_7_4_in"
+    },
+    "facing=north,half=true,reach=3,stagger=out,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_7_4_out"
+    },
+    "facing=north,half=true,reach=3,stagger=none,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_7_5"
+    },
+    "facing=north,half=true,reach=3,stagger=in,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_7_5_in"
+    },
+    "facing=north,half=true,reach=3,stagger=out,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_7_5_out"
+    },
+    "facing=north,half=true,reach=3,stagger=none,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_7_6"
+    },
+    "facing=north,half=true,reach=3,stagger=in,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_7_6_in"
+    },
+    "facing=north,half=true,reach=3,stagger=out,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_7_6_out"
+    },
+    "facing=east,half=false,reach=1,stagger=none,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_2_0",
+      "y": 90
+    },
+    "facing=east,half=false,reach=1,stagger=in,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_2_0_in",
+      "y": 90
+    },
+    "facing=east,half=false,reach=1,stagger=out,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_2_0_out",
+      "y": 90
+    },
+    "facing=east,half=false,reach=1,stagger=none,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_2_1",
+      "y": 90
+    },
+    "facing=east,half=false,reach=1,stagger=in,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_2_1_in",
+      "y": 90
+    },
+    "facing=east,half=false,reach=1,stagger=out,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_2_1_out",
+      "y": 90
+    },
+    "facing=east,half=false,reach=1,stagger=none,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_2_2",
+      "y": 90
+    },
+    "facing=east,half=false,reach=1,stagger=in,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_2_2_in",
+      "y": 90
+    },
+    "facing=east,half=false,reach=1,stagger=out,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_2_2_out",
+      "y": 90
+    },
+    "facing=east,half=false,reach=1,stagger=none,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_2_3",
+      "y": 90
+    },
+    "facing=east,half=false,reach=1,stagger=in,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_2_3_in",
+      "y": 90
+    },
+    "facing=east,half=false,reach=1,stagger=out,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_2_3_out",
+      "y": 90
+    },
+    "facing=east,half=false,reach=1,stagger=none,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_2_4",
+      "y": 90
+    },
+    "facing=east,half=false,reach=1,stagger=in,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_2_4_in",
+      "y": 90
+    },
+    "facing=east,half=false,reach=1,stagger=out,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_2_4_out",
+      "y": 90
+    },
+    "facing=east,half=false,reach=1,stagger=none,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_2_5",
+      "y": 90
+    },
+    "facing=east,half=false,reach=1,stagger=in,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_2_5_in",
+      "y": 90
+    },
+    "facing=east,half=false,reach=1,stagger=out,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_2_5_out",
+      "y": 90
+    },
+    "facing=east,half=false,reach=1,stagger=none,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_2_6",
+      "y": 90
+    },
+    "facing=east,half=false,reach=1,stagger=in,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_2_6_in",
+      "y": 90
+    },
+    "facing=east,half=false,reach=1,stagger=out,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_2_6_out",
+      "y": 90
+    },
+    "facing=east,half=true,reach=1,stagger=none,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_3_0",
+      "y": 90
+    },
+    "facing=east,half=true,reach=1,stagger=in,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_3_0_in",
+      "y": 90
+    },
+    "facing=east,half=true,reach=1,stagger=out,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_3_0_out",
+      "y": 90
+    },
+    "facing=east,half=true,reach=1,stagger=none,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_3_1",
+      "y": 90
+    },
+    "facing=east,half=true,reach=1,stagger=in,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_3_1_in",
+      "y": 90
+    },
+    "facing=east,half=true,reach=1,stagger=out,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_3_1_out",
+      "y": 90
+    },
+    "facing=east,half=true,reach=1,stagger=none,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_3_2",
+      "y": 90
+    },
+    "facing=east,half=true,reach=1,stagger=in,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_3_2_in",
+      "y": 90
+    },
+    "facing=east,half=true,reach=1,stagger=out,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_3_2_out",
+      "y": 90
+    },
+    "facing=east,half=true,reach=1,stagger=none,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_3_3",
+      "y": 90
+    },
+    "facing=east,half=true,reach=1,stagger=in,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_3_3_in",
+      "y": 90
+    },
+    "facing=east,half=true,reach=1,stagger=out,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_3_3_out",
+      "y": 90
+    },
+    "facing=east,half=true,reach=1,stagger=none,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_3_4",
+      "y": 90
+    },
+    "facing=east,half=true,reach=1,stagger=in,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_3_4_in",
+      "y": 90
+    },
+    "facing=east,half=true,reach=1,stagger=out,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_3_4_out",
+      "y": 90
+    },
+    "facing=east,half=true,reach=1,stagger=none,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_3_5",
+      "y": 90
+    },
+    "facing=east,half=true,reach=1,stagger=in,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_3_5_in",
+      "y": 90
+    },
+    "facing=east,half=true,reach=1,stagger=out,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_3_5_out",
+      "y": 90
+    },
+    "facing=east,half=true,reach=1,stagger=none,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_3_6",
+      "y": 90
+    },
+    "facing=east,half=true,reach=1,stagger=in,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_3_6_in",
+      "y": 90
+    },
+    "facing=east,half=true,reach=1,stagger=out,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_3_6_out",
+      "y": 90
+    },
+    "facing=east,half=false,reach=2,stagger=none,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_4_0",
+      "y": 90
+    },
+    "facing=east,half=false,reach=2,stagger=in,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_4_0_in",
+      "y": 90
+    },
+    "facing=east,half=false,reach=2,stagger=out,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_4_0_out",
+      "y": 90
+    },
+    "facing=east,half=false,reach=2,stagger=none,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_4_1",
+      "y": 90
+    },
+    "facing=east,half=false,reach=2,stagger=in,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_4_1_in",
+      "y": 90
+    },
+    "facing=east,half=false,reach=2,stagger=out,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_4_1_out",
+      "y": 90
+    },
+    "facing=east,half=false,reach=2,stagger=none,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_4_2",
+      "y": 90
+    },
+    "facing=east,half=false,reach=2,stagger=in,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_4_2_in",
+      "y": 90
+    },
+    "facing=east,half=false,reach=2,stagger=out,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_4_2_out",
+      "y": 90
+    },
+    "facing=east,half=false,reach=2,stagger=none,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_4_3",
+      "y": 90
+    },
+    "facing=east,half=false,reach=2,stagger=in,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_4_3_in",
+      "y": 90
+    },
+    "facing=east,half=false,reach=2,stagger=out,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_4_3_out",
+      "y": 90
+    },
+    "facing=east,half=false,reach=2,stagger=none,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_4_4",
+      "y": 90
+    },
+    "facing=east,half=false,reach=2,stagger=in,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_4_4_in",
+      "y": 90
+    },
+    "facing=east,half=false,reach=2,stagger=out,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_4_4_out",
+      "y": 90
+    },
+    "facing=east,half=false,reach=2,stagger=none,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_4_5",
+      "y": 90
+    },
+    "facing=east,half=false,reach=2,stagger=in,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_4_5_in",
+      "y": 90
+    },
+    "facing=east,half=false,reach=2,stagger=out,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_4_5_out",
+      "y": 90
+    },
+    "facing=east,half=false,reach=2,stagger=none,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_4_6",
+      "y": 90
+    },
+    "facing=east,half=false,reach=2,stagger=in,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_4_6_in",
+      "y": 90
+    },
+    "facing=east,half=false,reach=2,stagger=out,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_4_6_out",
+      "y": 90
+    },
+    "facing=east,half=true,reach=2,stagger=none,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_5_0",
+      "y": 90
+    },
+    "facing=east,half=true,reach=2,stagger=in,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_5_0_in",
+      "y": 90
+    },
+    "facing=east,half=true,reach=2,stagger=out,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_5_0_out",
+      "y": 90
+    },
+    "facing=east,half=true,reach=2,stagger=none,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_5_1",
+      "y": 90
+    },
+    "facing=east,half=true,reach=2,stagger=in,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_5_1_in",
+      "y": 90
+    },
+    "facing=east,half=true,reach=2,stagger=out,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_5_1_out",
+      "y": 90
+    },
+    "facing=east,half=true,reach=2,stagger=none,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_5_2",
+      "y": 90
+    },
+    "facing=east,half=true,reach=2,stagger=in,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_5_2_in",
+      "y": 90
+    },
+    "facing=east,half=true,reach=2,stagger=out,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_5_2_out",
+      "y": 90
+    },
+    "facing=east,half=true,reach=2,stagger=none,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_5_3",
+      "y": 90
+    },
+    "facing=east,half=true,reach=2,stagger=in,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_5_3_in",
+      "y": 90
+    },
+    "facing=east,half=true,reach=2,stagger=out,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_5_3_out",
+      "y": 90
+    },
+    "facing=east,half=true,reach=2,stagger=none,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_5_4",
+      "y": 90
+    },
+    "facing=east,half=true,reach=2,stagger=in,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_5_4_in",
+      "y": 90
+    },
+    "facing=east,half=true,reach=2,stagger=out,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_5_4_out",
+      "y": 90
+    },
+    "facing=east,half=true,reach=2,stagger=none,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_5_5",
+      "y": 90
+    },
+    "facing=east,half=true,reach=2,stagger=in,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_5_5_in",
+      "y": 90
+    },
+    "facing=east,half=true,reach=2,stagger=out,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_5_5_out",
+      "y": 90
+    },
+    "facing=east,half=true,reach=2,stagger=none,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_5_6",
+      "y": 90
+    },
+    "facing=east,half=true,reach=2,stagger=in,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_5_6_in",
+      "y": 90
+    },
+    "facing=east,half=true,reach=2,stagger=out,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_5_6_out",
+      "y": 90
+    },
+    "facing=east,half=false,reach=3,stagger=none,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_6_0",
+      "y": 90
+    },
+    "facing=east,half=false,reach=3,stagger=in,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_6_0_in",
+      "y": 90
+    },
+    "facing=east,half=false,reach=3,stagger=out,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_6_0_out",
+      "y": 90
+    },
+    "facing=east,half=false,reach=3,stagger=none,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_6_1",
+      "y": 90
+    },
+    "facing=east,half=false,reach=3,stagger=in,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_6_1_in",
+      "y": 90
+    },
+    "facing=east,half=false,reach=3,stagger=out,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_6_1_out",
+      "y": 90
+    },
+    "facing=east,half=false,reach=3,stagger=none,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_6_2",
+      "y": 90
+    },
+    "facing=east,half=false,reach=3,stagger=in,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_6_2_in",
+      "y": 90
+    },
+    "facing=east,half=false,reach=3,stagger=out,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_6_2_out",
+      "y": 90
+    },
+    "facing=east,half=false,reach=3,stagger=none,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_6_3",
+      "y": 90
+    },
+    "facing=east,half=false,reach=3,stagger=in,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_6_3_in",
+      "y": 90
+    },
+    "facing=east,half=false,reach=3,stagger=out,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_6_3_out",
+      "y": 90
+    },
+    "facing=east,half=false,reach=3,stagger=none,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_6_4",
+      "y": 90
+    },
+    "facing=east,half=false,reach=3,stagger=in,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_6_4_in",
+      "y": 90
+    },
+    "facing=east,half=false,reach=3,stagger=out,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_6_4_out",
+      "y": 90
+    },
+    "facing=east,half=false,reach=3,stagger=none,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_6_5",
+      "y": 90
+    },
+    "facing=east,half=false,reach=3,stagger=in,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_6_5_in",
+      "y": 90
+    },
+    "facing=east,half=false,reach=3,stagger=out,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_6_5_out",
+      "y": 90
+    },
+    "facing=east,half=false,reach=3,stagger=none,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_6_6",
+      "y": 90
+    },
+    "facing=east,half=false,reach=3,stagger=in,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_6_6_in",
+      "y": 90
+    },
+    "facing=east,half=false,reach=3,stagger=out,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_6_6_out",
+      "y": 90
+    },
+    "facing=east,half=true,reach=3,stagger=none,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_7_0",
+      "y": 90
+    },
+    "facing=east,half=true,reach=3,stagger=in,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_7_0_in",
+      "y": 90
+    },
+    "facing=east,half=true,reach=3,stagger=out,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_7_0_out",
+      "y": 90
+    },
+    "facing=east,half=true,reach=3,stagger=none,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_7_1",
+      "y": 90
+    },
+    "facing=east,half=true,reach=3,stagger=in,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_7_1_in",
+      "y": 90
+    },
+    "facing=east,half=true,reach=3,stagger=out,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_7_1_out",
+      "y": 90
+    },
+    "facing=east,half=true,reach=3,stagger=none,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_7_2",
+      "y": 90
+    },
+    "facing=east,half=true,reach=3,stagger=in,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_7_2_in",
+      "y": 90
+    },
+    "facing=east,half=true,reach=3,stagger=out,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_7_2_out",
+      "y": 90
+    },
+    "facing=east,half=true,reach=3,stagger=none,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_7_3",
+      "y": 90
+    },
+    "facing=east,half=true,reach=3,stagger=in,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_7_3_in",
+      "y": 90
+    },
+    "facing=east,half=true,reach=3,stagger=out,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_7_3_out",
+      "y": 90
+    },
+    "facing=east,half=true,reach=3,stagger=none,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_7_4",
+      "y": 90
+    },
+    "facing=east,half=true,reach=3,stagger=in,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_7_4_in",
+      "y": 90
+    },
+    "facing=east,half=true,reach=3,stagger=out,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_7_4_out",
+      "y": 90
+    },
+    "facing=east,half=true,reach=3,stagger=none,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_7_5",
+      "y": 90
+    },
+    "facing=east,half=true,reach=3,stagger=in,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_7_5_in",
+      "y": 90
+    },
+    "facing=east,half=true,reach=3,stagger=out,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_7_5_out",
+      "y": 90
+    },
+    "facing=east,half=true,reach=3,stagger=none,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_7_6",
+      "y": 90
+    },
+    "facing=east,half=true,reach=3,stagger=in,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_7_6_in",
+      "y": 90
+    },
+    "facing=east,half=true,reach=3,stagger=out,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_7_6_out",
+      "y": 90
+    },
+    "facing=south,half=false,reach=1,stagger=none,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_2_0",
+      "y": 180
+    },
+    "facing=south,half=false,reach=1,stagger=in,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_2_0_in",
+      "y": 180
+    },
+    "facing=south,half=false,reach=1,stagger=out,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_2_0_out",
+      "y": 180
+    },
+    "facing=south,half=false,reach=1,stagger=none,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_2_1",
+      "y": 180
+    },
+    "facing=south,half=false,reach=1,stagger=in,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_2_1_in",
+      "y": 180
+    },
+    "facing=south,half=false,reach=1,stagger=out,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_2_1_out",
+      "y": 180
+    },
+    "facing=south,half=false,reach=1,stagger=none,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_2_2",
+      "y": 180
+    },
+    "facing=south,half=false,reach=1,stagger=in,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_2_2_in",
+      "y": 180
+    },
+    "facing=south,half=false,reach=1,stagger=out,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_2_2_out",
+      "y": 180
+    },
+    "facing=south,half=false,reach=1,stagger=none,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_2_3",
+      "y": 180
+    },
+    "facing=south,half=false,reach=1,stagger=in,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_2_3_in",
+      "y": 180
+    },
+    "facing=south,half=false,reach=1,stagger=out,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_2_3_out",
+      "y": 180
+    },
+    "facing=south,half=false,reach=1,stagger=none,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_2_4",
+      "y": 180
+    },
+    "facing=south,half=false,reach=1,stagger=in,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_2_4_in",
+      "y": 180
+    },
+    "facing=south,half=false,reach=1,stagger=out,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_2_4_out",
+      "y": 180
+    },
+    "facing=south,half=false,reach=1,stagger=none,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_2_5",
+      "y": 180
+    },
+    "facing=south,half=false,reach=1,stagger=in,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_2_5_in",
+      "y": 180
+    },
+    "facing=south,half=false,reach=1,stagger=out,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_2_5_out",
+      "y": 180
+    },
+    "facing=south,half=false,reach=1,stagger=none,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_2_6",
+      "y": 180
+    },
+    "facing=south,half=false,reach=1,stagger=in,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_2_6_in",
+      "y": 180
+    },
+    "facing=south,half=false,reach=1,stagger=out,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_2_6_out",
+      "y": 180
+    },
+    "facing=south,half=true,reach=1,stagger=none,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_3_0",
+      "y": 180
+    },
+    "facing=south,half=true,reach=1,stagger=in,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_3_0_in",
+      "y": 180
+    },
+    "facing=south,half=true,reach=1,stagger=out,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_3_0_out",
+      "y": 180
+    },
+    "facing=south,half=true,reach=1,stagger=none,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_3_1",
+      "y": 180
+    },
+    "facing=south,half=true,reach=1,stagger=in,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_3_1_in",
+      "y": 180
+    },
+    "facing=south,half=true,reach=1,stagger=out,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_3_1_out",
+      "y": 180
+    },
+    "facing=south,half=true,reach=1,stagger=none,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_3_2",
+      "y": 180
+    },
+    "facing=south,half=true,reach=1,stagger=in,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_3_2_in",
+      "y": 180
+    },
+    "facing=south,half=true,reach=1,stagger=out,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_3_2_out",
+      "y": 180
+    },
+    "facing=south,half=true,reach=1,stagger=none,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_3_3",
+      "y": 180
+    },
+    "facing=south,half=true,reach=1,stagger=in,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_3_3_in",
+      "y": 180
+    },
+    "facing=south,half=true,reach=1,stagger=out,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_3_3_out",
+      "y": 180
+    },
+    "facing=south,half=true,reach=1,stagger=none,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_3_4",
+      "y": 180
+    },
+    "facing=south,half=true,reach=1,stagger=in,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_3_4_in",
+      "y": 180
+    },
+    "facing=south,half=true,reach=1,stagger=out,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_3_4_out",
+      "y": 180
+    },
+    "facing=south,half=true,reach=1,stagger=none,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_3_5",
+      "y": 180
+    },
+    "facing=south,half=true,reach=1,stagger=in,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_3_5_in",
+      "y": 180
+    },
+    "facing=south,half=true,reach=1,stagger=out,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_3_5_out",
+      "y": 180
+    },
+    "facing=south,half=true,reach=1,stagger=none,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_3_6",
+      "y": 180
+    },
+    "facing=south,half=true,reach=1,stagger=in,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_3_6_in",
+      "y": 180
+    },
+    "facing=south,half=true,reach=1,stagger=out,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_3_6_out",
+      "y": 180
+    },
+    "facing=south,half=false,reach=2,stagger=none,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_4_0",
+      "y": 180
+    },
+    "facing=south,half=false,reach=2,stagger=in,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_4_0_in",
+      "y": 180
+    },
+    "facing=south,half=false,reach=2,stagger=out,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_4_0_out",
+      "y": 180
+    },
+    "facing=south,half=false,reach=2,stagger=none,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_4_1",
+      "y": 180
+    },
+    "facing=south,half=false,reach=2,stagger=in,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_4_1_in",
+      "y": 180
+    },
+    "facing=south,half=false,reach=2,stagger=out,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_4_1_out",
+      "y": 180
+    },
+    "facing=south,half=false,reach=2,stagger=none,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_4_2",
+      "y": 180
+    },
+    "facing=south,half=false,reach=2,stagger=in,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_4_2_in",
+      "y": 180
+    },
+    "facing=south,half=false,reach=2,stagger=out,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_4_2_out",
+      "y": 180
+    },
+    "facing=south,half=false,reach=2,stagger=none,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_4_3",
+      "y": 180
+    },
+    "facing=south,half=false,reach=2,stagger=in,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_4_3_in",
+      "y": 180
+    },
+    "facing=south,half=false,reach=2,stagger=out,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_4_3_out",
+      "y": 180
+    },
+    "facing=south,half=false,reach=2,stagger=none,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_4_4",
+      "y": 180
+    },
+    "facing=south,half=false,reach=2,stagger=in,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_4_4_in",
+      "y": 180
+    },
+    "facing=south,half=false,reach=2,stagger=out,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_4_4_out",
+      "y": 180
+    },
+    "facing=south,half=false,reach=2,stagger=none,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_4_5",
+      "y": 180
+    },
+    "facing=south,half=false,reach=2,stagger=in,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_4_5_in",
+      "y": 180
+    },
+    "facing=south,half=false,reach=2,stagger=out,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_4_5_out",
+      "y": 180
+    },
+    "facing=south,half=false,reach=2,stagger=none,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_4_6",
+      "y": 180
+    },
+    "facing=south,half=false,reach=2,stagger=in,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_4_6_in",
+      "y": 180
+    },
+    "facing=south,half=false,reach=2,stagger=out,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_4_6_out",
+      "y": 180
+    },
+    "facing=south,half=true,reach=2,stagger=none,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_5_0",
+      "y": 180
+    },
+    "facing=south,half=true,reach=2,stagger=in,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_5_0_in",
+      "y": 180
+    },
+    "facing=south,half=true,reach=2,stagger=out,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_5_0_out",
+      "y": 180
+    },
+    "facing=south,half=true,reach=2,stagger=none,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_5_1",
+      "y": 180
+    },
+    "facing=south,half=true,reach=2,stagger=in,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_5_1_in",
+      "y": 180
+    },
+    "facing=south,half=true,reach=2,stagger=out,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_5_1_out",
+      "y": 180
+    },
+    "facing=south,half=true,reach=2,stagger=none,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_5_2",
+      "y": 180
+    },
+    "facing=south,half=true,reach=2,stagger=in,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_5_2_in",
+      "y": 180
+    },
+    "facing=south,half=true,reach=2,stagger=out,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_5_2_out",
+      "y": 180
+    },
+    "facing=south,half=true,reach=2,stagger=none,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_5_3",
+      "y": 180
+    },
+    "facing=south,half=true,reach=2,stagger=in,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_5_3_in",
+      "y": 180
+    },
+    "facing=south,half=true,reach=2,stagger=out,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_5_3_out",
+      "y": 180
+    },
+    "facing=south,half=true,reach=2,stagger=none,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_5_4",
+      "y": 180
+    },
+    "facing=south,half=true,reach=2,stagger=in,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_5_4_in",
+      "y": 180
+    },
+    "facing=south,half=true,reach=2,stagger=out,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_5_4_out",
+      "y": 180
+    },
+    "facing=south,half=true,reach=2,stagger=none,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_5_5",
+      "y": 180
+    },
+    "facing=south,half=true,reach=2,stagger=in,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_5_5_in",
+      "y": 180
+    },
+    "facing=south,half=true,reach=2,stagger=out,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_5_5_out",
+      "y": 180
+    },
+    "facing=south,half=true,reach=2,stagger=none,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_5_6",
+      "y": 180
+    },
+    "facing=south,half=true,reach=2,stagger=in,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_5_6_in",
+      "y": 180
+    },
+    "facing=south,half=true,reach=2,stagger=out,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_5_6_out",
+      "y": 180
+    },
+    "facing=south,half=false,reach=3,stagger=none,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_6_0",
+      "y": 180
+    },
+    "facing=south,half=false,reach=3,stagger=in,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_6_0_in",
+      "y": 180
+    },
+    "facing=south,half=false,reach=3,stagger=out,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_6_0_out",
+      "y": 180
+    },
+    "facing=south,half=false,reach=3,stagger=none,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_6_1",
+      "y": 180
+    },
+    "facing=south,half=false,reach=3,stagger=in,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_6_1_in",
+      "y": 180
+    },
+    "facing=south,half=false,reach=3,stagger=out,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_6_1_out",
+      "y": 180
+    },
+    "facing=south,half=false,reach=3,stagger=none,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_6_2",
+      "y": 180
+    },
+    "facing=south,half=false,reach=3,stagger=in,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_6_2_in",
+      "y": 180
+    },
+    "facing=south,half=false,reach=3,stagger=out,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_6_2_out",
+      "y": 180
+    },
+    "facing=south,half=false,reach=3,stagger=none,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_6_3",
+      "y": 180
+    },
+    "facing=south,half=false,reach=3,stagger=in,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_6_3_in",
+      "y": 180
+    },
+    "facing=south,half=false,reach=3,stagger=out,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_6_3_out",
+      "y": 180
+    },
+    "facing=south,half=false,reach=3,stagger=none,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_6_4",
+      "y": 180
+    },
+    "facing=south,half=false,reach=3,stagger=in,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_6_4_in",
+      "y": 180
+    },
+    "facing=south,half=false,reach=3,stagger=out,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_6_4_out",
+      "y": 180
+    },
+    "facing=south,half=false,reach=3,stagger=none,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_6_5",
+      "y": 180
+    },
+    "facing=south,half=false,reach=3,stagger=in,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_6_5_in",
+      "y": 180
+    },
+    "facing=south,half=false,reach=3,stagger=out,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_6_5_out",
+      "y": 180
+    },
+    "facing=south,half=false,reach=3,stagger=none,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_6_6",
+      "y": 180
+    },
+    "facing=south,half=false,reach=3,stagger=in,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_6_6_in",
+      "y": 180
+    },
+    "facing=south,half=false,reach=3,stagger=out,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_6_6_out",
+      "y": 180
+    },
+    "facing=south,half=true,reach=3,stagger=none,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_7_0",
+      "y": 180
+    },
+    "facing=south,half=true,reach=3,stagger=in,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_7_0_in",
+      "y": 180
+    },
+    "facing=south,half=true,reach=3,stagger=out,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_7_0_out",
+      "y": 180
+    },
+    "facing=south,half=true,reach=3,stagger=none,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_7_1",
+      "y": 180
+    },
+    "facing=south,half=true,reach=3,stagger=in,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_7_1_in",
+      "y": 180
+    },
+    "facing=south,half=true,reach=3,stagger=out,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_7_1_out",
+      "y": 180
+    },
+    "facing=south,half=true,reach=3,stagger=none,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_7_2",
+      "y": 180
+    },
+    "facing=south,half=true,reach=3,stagger=in,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_7_2_in",
+      "y": 180
+    },
+    "facing=south,half=true,reach=3,stagger=out,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_7_2_out",
+      "y": 180
+    },
+    "facing=south,half=true,reach=3,stagger=none,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_7_3",
+      "y": 180
+    },
+    "facing=south,half=true,reach=3,stagger=in,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_7_3_in",
+      "y": 180
+    },
+    "facing=south,half=true,reach=3,stagger=out,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_7_3_out",
+      "y": 180
+    },
+    "facing=south,half=true,reach=3,stagger=none,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_7_4",
+      "y": 180
+    },
+    "facing=south,half=true,reach=3,stagger=in,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_7_4_in",
+      "y": 180
+    },
+    "facing=south,half=true,reach=3,stagger=out,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_7_4_out",
+      "y": 180
+    },
+    "facing=south,half=true,reach=3,stagger=none,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_7_5",
+      "y": 180
+    },
+    "facing=south,half=true,reach=3,stagger=in,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_7_5_in",
+      "y": 180
+    },
+    "facing=south,half=true,reach=3,stagger=out,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_7_5_out",
+      "y": 180
+    },
+    "facing=south,half=true,reach=3,stagger=none,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_7_6",
+      "y": 180
+    },
+    "facing=south,half=true,reach=3,stagger=in,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_7_6_in",
+      "y": 180
+    },
+    "facing=south,half=true,reach=3,stagger=out,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_7_6_out",
+      "y": 180
+    },
+    "facing=west,half=false,reach=1,stagger=none,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_2_0",
+      "y": 270
+    },
+    "facing=west,half=false,reach=1,stagger=in,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_2_0_in",
+      "y": 270
+    },
+    "facing=west,half=false,reach=1,stagger=out,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_2_0_out",
+      "y": 270
+    },
+    "facing=west,half=false,reach=1,stagger=none,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_2_1",
+      "y": 270
+    },
+    "facing=west,half=false,reach=1,stagger=in,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_2_1_in",
+      "y": 270
+    },
+    "facing=west,half=false,reach=1,stagger=out,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_2_1_out",
+      "y": 270
+    },
+    "facing=west,half=false,reach=1,stagger=none,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_2_2",
+      "y": 270
+    },
+    "facing=west,half=false,reach=1,stagger=in,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_2_2_in",
+      "y": 270
+    },
+    "facing=west,half=false,reach=1,stagger=out,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_2_2_out",
+      "y": 270
+    },
+    "facing=west,half=false,reach=1,stagger=none,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_2_3",
+      "y": 270
+    },
+    "facing=west,half=false,reach=1,stagger=in,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_2_3_in",
+      "y": 270
+    },
+    "facing=west,half=false,reach=1,stagger=out,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_2_3_out",
+      "y": 270
+    },
+    "facing=west,half=false,reach=1,stagger=none,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_2_4",
+      "y": 270
+    },
+    "facing=west,half=false,reach=1,stagger=in,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_2_4_in",
+      "y": 270
+    },
+    "facing=west,half=false,reach=1,stagger=out,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_2_4_out",
+      "y": 270
+    },
+    "facing=west,half=false,reach=1,stagger=none,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_2_5",
+      "y": 270
+    },
+    "facing=west,half=false,reach=1,stagger=in,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_2_5_in",
+      "y": 270
+    },
+    "facing=west,half=false,reach=1,stagger=out,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_2_5_out",
+      "y": 270
+    },
+    "facing=west,half=false,reach=1,stagger=none,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_2_6",
+      "y": 270
+    },
+    "facing=west,half=false,reach=1,stagger=in,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_2_6_in",
+      "y": 270
+    },
+    "facing=west,half=false,reach=1,stagger=out,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_2_6_out",
+      "y": 270
+    },
+    "facing=west,half=true,reach=1,stagger=none,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_3_0",
+      "y": 270
+    },
+    "facing=west,half=true,reach=1,stagger=in,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_3_0_in",
+      "y": 270
+    },
+    "facing=west,half=true,reach=1,stagger=out,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_3_0_out",
+      "y": 270
+    },
+    "facing=west,half=true,reach=1,stagger=none,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_3_1",
+      "y": 270
+    },
+    "facing=west,half=true,reach=1,stagger=in,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_3_1_in",
+      "y": 270
+    },
+    "facing=west,half=true,reach=1,stagger=out,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_3_1_out",
+      "y": 270
+    },
+    "facing=west,half=true,reach=1,stagger=none,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_3_2",
+      "y": 270
+    },
+    "facing=west,half=true,reach=1,stagger=in,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_3_2_in",
+      "y": 270
+    },
+    "facing=west,half=true,reach=1,stagger=out,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_3_2_out",
+      "y": 270
+    },
+    "facing=west,half=true,reach=1,stagger=none,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_3_3",
+      "y": 270
+    },
+    "facing=west,half=true,reach=1,stagger=in,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_3_3_in",
+      "y": 270
+    },
+    "facing=west,half=true,reach=1,stagger=out,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_3_3_out",
+      "y": 270
+    },
+    "facing=west,half=true,reach=1,stagger=none,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_3_4",
+      "y": 270
+    },
+    "facing=west,half=true,reach=1,stagger=in,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_3_4_in",
+      "y": 270
+    },
+    "facing=west,half=true,reach=1,stagger=out,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_3_4_out",
+      "y": 270
+    },
+    "facing=west,half=true,reach=1,stagger=none,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_3_5",
+      "y": 270
+    },
+    "facing=west,half=true,reach=1,stagger=in,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_3_5_in",
+      "y": 270
+    },
+    "facing=west,half=true,reach=1,stagger=out,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_3_5_out",
+      "y": 270
+    },
+    "facing=west,half=true,reach=1,stagger=none,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_3_6",
+      "y": 270
+    },
+    "facing=west,half=true,reach=1,stagger=in,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_3_6_in",
+      "y": 270
+    },
+    "facing=west,half=true,reach=1,stagger=out,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_3_6_out",
+      "y": 270
+    },
+    "facing=west,half=false,reach=2,stagger=none,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_4_0",
+      "y": 270
+    },
+    "facing=west,half=false,reach=2,stagger=in,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_4_0_in",
+      "y": 270
+    },
+    "facing=west,half=false,reach=2,stagger=out,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_4_0_out",
+      "y": 270
+    },
+    "facing=west,half=false,reach=2,stagger=none,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_4_1",
+      "y": 270
+    },
+    "facing=west,half=false,reach=2,stagger=in,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_4_1_in",
+      "y": 270
+    },
+    "facing=west,half=false,reach=2,stagger=out,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_4_1_out",
+      "y": 270
+    },
+    "facing=west,half=false,reach=2,stagger=none,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_4_2",
+      "y": 270
+    },
+    "facing=west,half=false,reach=2,stagger=in,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_4_2_in",
+      "y": 270
+    },
+    "facing=west,half=false,reach=2,stagger=out,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_4_2_out",
+      "y": 270
+    },
+    "facing=west,half=false,reach=2,stagger=none,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_4_3",
+      "y": 270
+    },
+    "facing=west,half=false,reach=2,stagger=in,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_4_3_in",
+      "y": 270
+    },
+    "facing=west,half=false,reach=2,stagger=out,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_4_3_out",
+      "y": 270
+    },
+    "facing=west,half=false,reach=2,stagger=none,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_4_4",
+      "y": 270
+    },
+    "facing=west,half=false,reach=2,stagger=in,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_4_4_in",
+      "y": 270
+    },
+    "facing=west,half=false,reach=2,stagger=out,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_4_4_out",
+      "y": 270
+    },
+    "facing=west,half=false,reach=2,stagger=none,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_4_5",
+      "y": 270
+    },
+    "facing=west,half=false,reach=2,stagger=in,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_4_5_in",
+      "y": 270
+    },
+    "facing=west,half=false,reach=2,stagger=out,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_4_5_out",
+      "y": 270
+    },
+    "facing=west,half=false,reach=2,stagger=none,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_4_6",
+      "y": 270
+    },
+    "facing=west,half=false,reach=2,stagger=in,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_4_6_in",
+      "y": 270
+    },
+    "facing=west,half=false,reach=2,stagger=out,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_4_6_out",
+      "y": 270
+    },
+    "facing=west,half=true,reach=2,stagger=none,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_5_0",
+      "y": 270
+    },
+    "facing=west,half=true,reach=2,stagger=in,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_5_0_in",
+      "y": 270
+    },
+    "facing=west,half=true,reach=2,stagger=out,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_5_0_out",
+      "y": 270
+    },
+    "facing=west,half=true,reach=2,stagger=none,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_5_1",
+      "y": 270
+    },
+    "facing=west,half=true,reach=2,stagger=in,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_5_1_in",
+      "y": 270
+    },
+    "facing=west,half=true,reach=2,stagger=out,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_5_1_out",
+      "y": 270
+    },
+    "facing=west,half=true,reach=2,stagger=none,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_5_2",
+      "y": 270
+    },
+    "facing=west,half=true,reach=2,stagger=in,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_5_2_in",
+      "y": 270
+    },
+    "facing=west,half=true,reach=2,stagger=out,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_5_2_out",
+      "y": 270
+    },
+    "facing=west,half=true,reach=2,stagger=none,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_5_3",
+      "y": 270
+    },
+    "facing=west,half=true,reach=2,stagger=in,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_5_3_in",
+      "y": 270
+    },
+    "facing=west,half=true,reach=2,stagger=out,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_5_3_out",
+      "y": 270
+    },
+    "facing=west,half=true,reach=2,stagger=none,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_5_4",
+      "y": 270
+    },
+    "facing=west,half=true,reach=2,stagger=in,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_5_4_in",
+      "y": 270
+    },
+    "facing=west,half=true,reach=2,stagger=out,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_5_4_out",
+      "y": 270
+    },
+    "facing=west,half=true,reach=2,stagger=none,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_5_5",
+      "y": 270
+    },
+    "facing=west,half=true,reach=2,stagger=in,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_5_5_in",
+      "y": 270
+    },
+    "facing=west,half=true,reach=2,stagger=out,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_5_5_out",
+      "y": 270
+    },
+    "facing=west,half=true,reach=2,stagger=none,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_5_6",
+      "y": 270
+    },
+    "facing=west,half=true,reach=2,stagger=in,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_5_6_in",
+      "y": 270
+    },
+    "facing=west,half=true,reach=2,stagger=out,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_5_6_out",
+      "y": 270
+    },
+    "facing=west,half=false,reach=3,stagger=none,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_6_0",
+      "y": 270
+    },
+    "facing=west,half=false,reach=3,stagger=in,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_6_0_in",
+      "y": 270
+    },
+    "facing=west,half=false,reach=3,stagger=out,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_6_0_out",
+      "y": 270
+    },
+    "facing=west,half=false,reach=3,stagger=none,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_6_1",
+      "y": 270
+    },
+    "facing=west,half=false,reach=3,stagger=in,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_6_1_in",
+      "y": 270
+    },
+    "facing=west,half=false,reach=3,stagger=out,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_6_1_out",
+      "y": 270
+    },
+    "facing=west,half=false,reach=3,stagger=none,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_6_2",
+      "y": 270
+    },
+    "facing=west,half=false,reach=3,stagger=in,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_6_2_in",
+      "y": 270
+    },
+    "facing=west,half=false,reach=3,stagger=out,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_6_2_out",
+      "y": 270
+    },
+    "facing=west,half=false,reach=3,stagger=none,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_6_3",
+      "y": 270
+    },
+    "facing=west,half=false,reach=3,stagger=in,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_6_3_in",
+      "y": 270
+    },
+    "facing=west,half=false,reach=3,stagger=out,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_6_3_out",
+      "y": 270
+    },
+    "facing=west,half=false,reach=3,stagger=none,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_6_4",
+      "y": 270
+    },
+    "facing=west,half=false,reach=3,stagger=in,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_6_4_in",
+      "y": 270
+    },
+    "facing=west,half=false,reach=3,stagger=out,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_6_4_out",
+      "y": 270
+    },
+    "facing=west,half=false,reach=3,stagger=none,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_6_5",
+      "y": 270
+    },
+    "facing=west,half=false,reach=3,stagger=in,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_6_5_in",
+      "y": 270
+    },
+    "facing=west,half=false,reach=3,stagger=out,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_6_5_out",
+      "y": 270
+    },
+    "facing=west,half=false,reach=3,stagger=none,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_6_6",
+      "y": 270
+    },
+    "facing=west,half=false,reach=3,stagger=in,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_6_6_in",
+      "y": 270
+    },
+    "facing=west,half=false,reach=3,stagger=out,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_6_6_out",
+      "y": 270
+    },
+    "facing=west,half=true,reach=3,stagger=none,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_7_0",
+      "y": 270
+    },
+    "facing=west,half=true,reach=3,stagger=in,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_7_0_in",
+      "y": 270
+    },
+    "facing=west,half=true,reach=3,stagger=out,turn=0": {
+      "model": "powergrid_catenary:block/cantilever_7_0_out",
+      "y": 270
+    },
+    "facing=west,half=true,reach=3,stagger=none,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_7_1",
+      "y": 270
+    },
+    "facing=west,half=true,reach=3,stagger=in,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_7_1_in",
+      "y": 270
+    },
+    "facing=west,half=true,reach=3,stagger=out,turn=1": {
+      "model": "powergrid_catenary:block/cantilever_7_1_out",
+      "y": 270
+    },
+    "facing=west,half=true,reach=3,stagger=none,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_7_2",
+      "y": 270
+    },
+    "facing=west,half=true,reach=3,stagger=in,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_7_2_in",
+      "y": 270
+    },
+    "facing=west,half=true,reach=3,stagger=out,turn=2": {
+      "model": "powergrid_catenary:block/cantilever_7_2_out",
+      "y": 270
+    },
+    "facing=west,half=true,reach=3,stagger=none,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_7_3",
+      "y": 270
+    },
+    "facing=west,half=true,reach=3,stagger=in,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_7_3_in",
+      "y": 270
+    },
+    "facing=west,half=true,reach=3,stagger=out,turn=3": {
+      "model": "powergrid_catenary:block/cantilever_7_3_out",
+      "y": 270
+    },
+    "facing=west,half=true,reach=3,stagger=none,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_7_4",
+      "y": 270
+    },
+    "facing=west,half=true,reach=3,stagger=in,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_7_4_in",
+      "y": 270
+    },
+    "facing=west,half=true,reach=3,stagger=out,turn=4": {
+      "model": "powergrid_catenary:block/cantilever_7_4_out",
+      "y": 270
+    },
+    "facing=west,half=true,reach=3,stagger=none,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_7_5",
+      "y": 270
+    },
+    "facing=west,half=true,reach=3,stagger=in,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_7_5_in",
+      "y": 270
+    },
+    "facing=west,half=true,reach=3,stagger=out,turn=5": {
+      "model": "powergrid_catenary:block/cantilever_7_5_out",
+      "y": 270
+    },
+    "facing=west,half=true,reach=3,stagger=none,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_7_6",
+      "y": 270
+    },
+    "facing=west,half=true,reach=3,stagger=in,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_7_6_in",
+      "y": 270
+    },
+    "facing=west,half=true,reach=3,stagger=out,turn=6": {
+      "model": "powergrid_catenary:block/cantilever_7_6_out",
+      "y": 270
+    }
+  }
+}

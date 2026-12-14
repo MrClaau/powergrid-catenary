@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "powergrid_catenary:headlight",
+  "ingredients": [
+    {
+      "item": "powergrid_catenary:headlight"
+    },
+    {
+      "tag": "c:dyes/red"
+    }
+  ],
+  "result": {
+    "id": "powergrid_catenary:headlight",
+    "count": 1,
+    "components": {
+      "minecraft:block_state": {
+        "color": "red"
+      }
+    }
+  }
+}

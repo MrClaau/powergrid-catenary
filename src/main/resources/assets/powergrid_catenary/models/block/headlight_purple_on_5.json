@@ -1,0 +1,28 @@
+{
+  "loader": "neoforge:composite",
+  "textures": {
+    "particle": "minecraft:block/netherite_block"
+  },
+  "children": {
+    "base": {
+      "parent": "powergrid_catenary:block/headlight_base"
+    },
+    "head": {
+      "parent": "powergrid_catenary:block/headlight_head_on",
+      "textures": {
+        "lens": "powergrid_catenary:block/lens_purple_on"
+      },
+      "transform": {
+        "origin": "center",
+        "translation": [
+          0,
+          -0.07279285643508396,
+          0.009583361356199537
+        ],
+        "rotation": {
+          "x": -15
+        }
+      }
+    }
+  }
+}
