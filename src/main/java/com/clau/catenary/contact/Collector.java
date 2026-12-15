@@ -31,6 +31,8 @@ public abstract class Collector extends ElectricBlockEntity implements IHaveGogg
     private static final double CONTACT_RESISTANCE = 0.02;
     /** Current that draws an arc when it is interrupted, in amperes. */
     private static final double ARC_CURRENT = 1;
+    /** Below this it does not spark at all, and it never sparks on more than this share of ticks. */
+    private static final double SPARK_CURRENT = 0.5, MAX_SPARK_CHANCE = 0.3;
     private static final BehaviourType<ChoiceMenu<?>> SIGNAL_MENU = new BehaviourType<>("powergrid_catenary_pantograph_signal");
 
     private final SlidingContact contact;
@@ -146,6 +148,36 @@ public abstract class Collector extends ElectricBlockEntity implements IHaveGogg
         move();
         if (!level.isClientSide)
             updateContact();
+        else
+            spark();
+    }
+
+    private Vec3 lastTip;
+
+    /**
+     * Now and then a few sparks where it touches the conductor: more often the more current it takes and the faster it
+     * slides, and more again when the wire or rail is wet. Never more than a few at a time.
+     */
+    private void spark() {
+        Vec3 at = tip();
+        double speed = lastTip == null ? 0 : Math.min(at.distanceTo(lastTip), 2);
+        lastTip = at;
+        if (!readout.connected())
+            return;
+        double amperes = Math.abs(readout.current());
+        if (amperes < SPARK_CURRENT)
+            return;
+        boolean wet = level.isRainingAt(BlockPos.containing(at).above());
+        double chance = 0.012 * Math.log(1 + amperes) / Math.log(2) * (0.25 + Math.min(speed / 0.6, 1)) * (wet ? 2.5 : 1);
+        var random = level.getRandom();
+        if (random.nextDouble() >= Math.min(chance, MAX_SPARK_CHANCE))
+            return;
+        int sparks = 1 + random.nextInt(wet ? 4 : 3);
+        for (int i = 0; i < sparks; i++)
+            level.addParticle(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z,
+                    random.triangle(0, 0.12), random.nextDouble() * 0.08, random.triangle(0, 0.12));
+        if (random.nextInt(5) == 0)
+            level.playLocalSound(at.x, at.y, at.z, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.06f, 1.9f + random.nextFloat() * 0.1f, false);
     }
 
     /** The conductor it touches now, or null. */

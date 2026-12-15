@@ -655,6 +655,17 @@ public class CatenaryTests {
                 line.wire(arms.get(i - 1), arms.get(i));
         }
         BlockPos moved = arms.get(1);
+        // The girder it hangs from puts its beam out to it.
+        for (BlockPos arm : arms) {
+            var facing = level.getBlockState(arm).getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING);
+            BlockState girder = level.getBlockState(arm.relative(facing.getOpposite()));
+            var beam = facing.getAxis() == Direction.Axis.X ? com.simibubi.create.content.decoration.girder.GirderBlock.X : com.simibubi.create.content.decoration.girder.GirderBlock.Z;
+            System.out.println("RELOADARM girder " + girder);
+            t.assertTrue(girder.getValue(beam), "the girder has no beam towards the arm");
+            t.assertTrue(level.getBlockState(arm.relative(facing.getOpposite()).above()).getValue(beam), "the girder above the arm has no beam, though the arm reaches it");
+            t.assertFalse(level.getBlockState(arm.relative(facing.getOpposite()).above(2)).getValue(beam), "the girder two above the arm has a beam");
+            t.assertFalse(level.getBlockState(arm.relative(facing.getOpposite()).below()).getValue(beam), "the girder below the arm has a beam");
+        }
         BlockState turned = level.getBlockState(moved).setValue(CantileverBlock.TURN, 4);
         turned = turned.setValue(CantileverBlock.REACH, 2).setValue(CantileverBlock.HALF, true);
         level.setBlockAndUpdate(moved, turned);

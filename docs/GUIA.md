@@ -34,7 +34,7 @@ Con tercer raíl es lo mismo: el poste hace de ménsula, el raíl de catenaria y
 
 ## Montarlo
 
-1. Levanta **postes** al lado de la vía, cada 20 bloques más o menos (máximo 48 entre ménsulas).
+1. Levanta **postes** al lado de la vía, cada 20 bloques más o menos (máximo 48 entre ménsulas). Si el poste es de **vigas metálicas** de Create, las dos vigas que tocan la ménsula (la de su altura y la de encima) sacan su brazo hasta ella y quedan unidas sin hueco.
 2. Haz clic con la **ménsula** en el lado del poste que mira a la vía. Busca la vía y ajusta sola su alcance y su giro, también en curvas y diagonales. Para corregirla, **mantén clic derecho** sobre ella: en la mitad de arriba sale la barra del alcance (de 1 a 3,5 bloques) y en la de abajo la del giro (hasta 67,5° a cada lado).
 3. Con el **cable de catenaria**, clic en una ménsula y clic en la siguiente. Vale cualquier punto de la ménsula. Los hilos de contacto tienen que quedar entre 0,75 y 3,75 bloques por encima de la base del pantógrafo; cuelgan 0,25 bloques por encima de la base de la ménsula.
 4. Pon una **conexión a raíl** justo al lado de la vía y únela al negativo de la subestación. Con las gafas pone "Conectado a los raíles". Vale también al lado de una curva o en medio de un desvío.
@@ -298,6 +298,7 @@ Con 150 V va a 85 rpm y unos 9 bloques por segundo, y consume 1,39 A (208 W). Si
 - **Calor (I²·R).** El tercer raíl aguanta 2000 A, la catenaria 600 A y el hilo sencillo 200 A. Por encima se calienta y se quema, como cualquier cable de Power Grid.
 - **Circuito cerrado (Kirchhoff).** Sin retorno por raíl no circula nada, aunque el pantógrafo toque el hilo.
 - **Arco.** Si el contacto se pierde con más de 1 A, salta un chispazo. Es solo visual y sonoro.
+- **Chispas al rozar.** Mientras el pantógrafo o la zapata llevan corriente, de vez en cuando saltan unas chispas donde tocan: más cuanta más corriente y más rápido va el tren, y más con lluvia, porque el agua empeora el contacto. Nunca son más que unas pocas.
 
 ## Lo que todavía simplifica
 

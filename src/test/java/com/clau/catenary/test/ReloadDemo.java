@@ -78,6 +78,14 @@ public class ReloadDemo {
             double x = !reloaded ? -6 : ticks > 200 ? 118 : -90;
             mc.player.moveTo(x, Y + 9 - mc.player.getEyeHeight(), -10);
             mc.player.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, new Vec3(x + 25, Y + 4, 0));
+            if (!reloaded && ticks >= 100 && ticks < 140) {
+                // Close to the first arm and the girders it hangs from.
+                Vec3 eye = ticks < 120 ? new Vec3(6.5, Y + 7.5, -5) : new Vec3(-1.5, Y + 6.8, -4.5);
+                mc.player.moveTo(eye.x, eye.y - mc.player.getEyeHeight(), eye.z);
+                mc.player.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, new Vec3(2.5, Y + 6.8, -1));
+                if (ticks == 115 || ticks == 135)
+                    Screenshot.grab(mc.gameDirectory, "girder" + ticks + ".png", mc.getMainRenderTarget(), m -> {});
+            }
         }
         if (reloaded && ticks == 300) {
             // As when the wire reaches the client before the chunk with the far arm: Power Grid works out its ends without that arm.

@@ -38,6 +38,14 @@ public class Readout {
         return Math.abs(a - b) > Math.max(0.05, Math.abs(b) * 0.01);
     }
 
+    public boolean connected() {
+        return connected;
+    }
+
+    public double current() {
+        return current;
+    }
+
     public double power() {
         return Math.abs(voltage * current);
     }

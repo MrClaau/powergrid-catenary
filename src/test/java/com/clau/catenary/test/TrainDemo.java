@@ -70,6 +70,25 @@ public class TrainDemo {
     /** -Pdemo=roof: the same line at 3000 V, and a roof transformer that takes it down to 250 V for the motor. */
     private static final boolean LIGHTS = "lights".equals(System.getProperty("catenary.demo")),
             ROOF = LIGHTS || JUMPER || "roof".equals(System.getProperty("catenary.demo"));
+    /** -Dcatenary.sparks: the curve demo in the rain, close to the pantograph. */
+    private static final boolean SPARKS = Boolean.getBoolean("catenary.sparks");
+    private static int sparkShots;
+
+    /** How many electric sparks are in the air now. */
+    private static int sparks(Minecraft mc) {
+        try {
+            var field = net.minecraft.client.particle.ParticleEngine.class.getDeclaredField("particles");
+            field.setAccessible(true);
+            int n = 0;
+            for (var queue : ((java.util.Map<?, ? extends java.util.Collection<?>>) field.get(mc.particleEngine)).values())
+                for (var particle : queue)
+                    if (particle instanceof net.minecraft.client.particle.GlowParticle)
+                        n++;
+            return n;
+        } catch (ReflectiveOperationException e) {
+            throw new RuntimeException(e);
+        }
+    }
     private static final boolean ON = CURVED || ROOF || "train".equals(System.getProperty("catenary.demo"));
     private static final float VOLTS = Float.parseFloat(System.getProperty("catenary.volts", "150"));
     private static final int HALF = CURVED ? 20 : 300, Y = -60, RUN = JUMPER ? CURVED ? 260 : 220 : THIRD ? BEND ? 330 : 460 : CURVED ? 330 : LIGHTS ? 560 : ROOF ? 270 : 460, START = LIGHTS || THIRD ? 240 : 60, LOWER = THIRD ? 1000 : LIGHTS || JUMPER ? 1000 : CURVED ? 190 : 280, RAISE = LIGHTS || JUMPER ? 1000 : CURVED ? 235 : 340;
@@ -118,6 +137,8 @@ public class TrainDemo {
         clientTicks++;
         if (clientTicks == 40 && !reloaded) {
             mc.player.connection.sendCommand(LIGHTS ? "time set 18000" : "time set 6000");
+            if (SPARKS)
+                mc.player.connection.sendCommand("weather rain 100000");
             mc.player.connection.sendCommand("gamemode spectator");
             mc.player.connection.sendCommand(CURVED ? "forceload add -32 -32 110 80" : "forceload add -310 -16 310 16");
         }
@@ -173,7 +194,16 @@ public class TrainDemo {
                     default -> new Vec3(8, 14, 22);
                 });
             }
-            if (CURVED) {
+            if (SPARKS) {
+                // Close to the pantograph head, in the rain.
+                target = at.add(0, 3.2, 0);
+                eye = at.add(new Vec3(2.6, 3.6, -2.4));
+                int glowing = sparks(mc);
+                if (glowing > 0)
+                    System.out.println("SPARKS t=" + serverTicks + " " + glowing);
+                if (serverTicks > 60 && serverTicks < LOWER - 20 && glowing > 0 && sparkShots++ < 12)
+                    Screenshot.grab(mc.gameDirectory, "sparks" + serverTicks + ".png", mc.getMainRenderTarget(), m -> {});
+            } else if (CURVED) {
                 // Close by while the arm folds, then from above.
                 boolean folding = serverTicks > LOWER - 10 && serverTicks < RAISE + 50;
                 target = at.add(folding ? 0.8 : 0, folding ? 1.4 : 1, 0);

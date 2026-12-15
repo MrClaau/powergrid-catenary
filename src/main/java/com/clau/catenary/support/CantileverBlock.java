@@ -75,6 +75,28 @@ public class CantileverBlock extends HorizontalElectricBlock implements IBE<Cant
     }
 
     @Override
+    public void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moved) {
+        super.onPlace(state, level, pos, old, moved);
+        if (!state.is(old.getBlock()))
+            updateUpperGirder(state, level, pos);
+    }
+
+    @Override
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
+        super.onRemove(state, level, pos, newState, moved);
+        if (!state.is(newState.getBlock()))
+            updateUpperGirder(state, level, pos);
+    }
+
+    /** The arm is two blocks tall against the pole, and the girder above it is not beside it, so it is told by hand. */
+    private static void updateUpperGirder(BlockState state, Level level, BlockPos pos) {
+        BlockPos girder = pos.relative(state.getValue(HORIZONTAL_FACING).getOpposite()).above();
+        BlockState girderState = level.getBlockState(girder);
+        if (!level.isClientSide && girderState.getBlock() instanceof com.simibubi.create.content.decoration.girder.GirderBlock)
+            Block.updateOrDestroy(girderState, Block.updateFromNeighbourShapes(girderState, level, girder), level, girder, Block.UPDATE_ALL);
+    }
+
+    @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         Direction face = context.getClickedFace();
         Direction facing = face.getAxis().isHorizontal() ? face : context.getHorizontalDirection().getOpposite();

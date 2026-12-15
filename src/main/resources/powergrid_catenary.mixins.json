@@ -4,7 +4,7 @@
   "package": "com.clau.catenary.mixin",
   "plugin": "com.clau.catenary.mixin.MixinPlugin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["GaugeGroupMixin", "GaugeMetricMixin", "CordUnloadMixin", "PanelPartMixin", "PanelBlockItemMixin", "PanelBlockEntityMixin"],
+  "mixins": ["GaugeGroupMixin", "GaugeMetricMixin", "CordUnloadMixin", "PanelPartMixin", "PanelBlockItemMixin", "PanelBlockEntityMixin", "GirderMixin"],
   "client": ["ShaderMaterialMixin", "ChunkMeshMixin"],
   "injectors": {"defaultRequire": 1}
 }
