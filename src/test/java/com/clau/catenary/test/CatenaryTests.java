@@ -637,6 +637,65 @@ public class CatenaryTests {
     }
 
     /** Placed one after another, with posts on both sides of the track, and then changed with a wrench. */
+    /** An arm turned and moved by hand, and the wires on it saved and loaded again, as when the game is restarted. */
+    @GameTest(template = "curve", timeoutTicks = 120, batch = "reloadarm")
+    public static void armAfterReload(GameTestHelper t) {
+        var level = t.getLevel();
+        for (int x = 0; x < 48; x++)
+            for (int z = 0; z < 12; z++)
+                t.setBlock(x, 0, z, Blocks.STONE);
+        var line = new CurveLine(level, t.makeMockPlayer(GameType.CREATIVE));
+        BlockPos start = t.absolutePos(new BlockPos(1, 1, 6));
+        line.track(start, 1, 0, 45, TrackShape.XO);
+        var way = CurveLine.straight(start.getBottomCenter(), start.getBottomCenter().add(44, 0, 0));
+        List<BlockPos> arms = new ArrayList<>();
+        for (int i = 0; i < 3; i++) {
+            arms.add(line.arm(way, 40 + 150 * i, false, 6));
+            if (i > 0)
+                line.wire(arms.get(i - 1), arms.get(i));
+        }
+        BlockPos moved = arms.get(1);
+        BlockState turned = level.getBlockState(moved).setValue(CantileverBlock.TURN, 4);
+        turned = turned.setValue(CantileverBlock.REACH, 2).setValue(CantileverBlock.HALF, true);
+        level.setBlockAndUpdate(moved, turned);
+        ((CantileverBlock) turned.getBlock()).refreshConnectionEntities(level, moved);
+        Vec3 tip = new BlockWireEndpoint(moved, 0).getExactPosition(level);
+        java.util.function.Function<HangingWireEntity, Double> off = wire ->
+                Math.min(wire.terminalPos1.distanceTo(tip), wire.terminalPos2.distanceTo(tip));
+        t.runAtTickTime(5, () -> {
+            var wires = level.getEntitiesOfClass(HangingWireEntity.class, new AABB(moved).inflate(60, 20, 60), w -> moved.equals(((BlockWireEndpoint) w.getEndpoint1()).getPos()) || moved.equals(((BlockWireEndpoint) w.getEndpoint2()).getPos()));
+            t.assertTrue(wires.size() == 2, "two wires: " + wires.size());
+            for (var wire : wires) {
+                System.out.printf("RELOADARM before %.3f%n", off.apply(wire));
+                var tag = new net.minecraft.nbt.CompoundTag();
+                wire.save(tag);
+                wire.discard();
+                var again = net.minecraft.world.entity.EntityType.loadEntityRecursive(tag, level, e -> e);
+                level.addFreshEntity(again);
+            }
+        });
+        t.runAtTickTime(15, () -> {
+            var wires = level.getEntitiesOfClass(HangingWireEntity.class, new AABB(moved).inflate(60, 20, 60), w -> moved.equals(((BlockWireEndpoint) w.getEndpoint1()).getPos()) || moved.equals(((BlockWireEndpoint) w.getEndpoint2()).getPos()));
+            for (var wire : wires) {
+                System.out.printf("RELOADARM after %.3f%n", off.apply(wire));
+                t.assertTrue(off.apply(wire) < 0.01, "the wire no longer ends at the arm: " + off.apply(wire));
+                // As when a wire loads before the arm: that end at the middle of the block.
+                if (((BlockWireEndpoint) wire.getEndpoint1()).getPos().equals(moved))
+                    wire.terminalPos1 = moved.getCenter();
+                else
+                    wire.terminalPos2 = moved.getCenter();
+                wire.updateCurveParams();
+            }
+        });
+        t.runAtTickTime(70, () -> {
+            for (var wire : level.getEntitiesOfClass(HangingWireEntity.class, new AABB(moved).inflate(60, 20, 60), w -> moved.equals(((BlockWireEndpoint) w.getEndpoint1()).getPos()) || moved.equals(((BlockWireEndpoint) w.getEndpoint2()).getPos()))) {
+                System.out.printf("RELOADARM put back %.3f%n", off.apply(wire));
+                t.assertTrue(off.apply(wire) < 0.01, "the arm did not take the wire back: " + off.apply(wire));
+            }
+            t.succeed();
+        });
+    }
+
     @GameTest(template = "curve", timeoutTicks = 100, batch = "zigzag")
     public static void zigzag(GameTestHelper t) {
         var level = t.getLevel();
