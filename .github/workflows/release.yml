@@ -18,7 +18,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -35,15 +35,15 @@ jobs:
             echo "v$version is new: it will be released."
           fi
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 21
 
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v5
 
       - name: Cache the mods it builds against
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             run/mods
@@ -57,7 +57,7 @@ jobs:
         run: ./gradlew --console=plain build
 
       - name: Keep the jar
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: powergrid_catenary-${{ steps.version.outputs.version }}
           path: build/libs/powergrid_catenary-${{ steps.version.outputs.version }}.jar
