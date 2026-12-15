@@ -27,7 +27,7 @@ neoForge {
         // The same with the light mods and the shader pack of the player, in a folder of its own.
         clientShaders {
             client()
-            gameDirectory = file('../runc')
+            gameDirectory = file('run-shaders')
             systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
             if (project.hasProperty('demo')) systemProperty 'catenary.demo', project.property('demo')
         }
@@ -46,3 +46,5 @@ processResources {
     filesMatching('META-INF/neoforge.mods.toml') { expand(version: mod_version) }
 }
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+// The tests run inside the game, see runGameTestServer.
+tasks.named('test') { enabled = false }
