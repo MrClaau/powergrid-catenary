@@ -1,0 +1,128 @@
+{
+  "comment": "Mods the build compiles against. They are downloaded, never stored here.",
+  "mods": [
+    {
+      "name": "architectury",
+      "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/ZxYGwlk0/architectury-13.0.8-neoforge.jar",
+      "sha256": "5ec578f814e8cca87aeffa6e424032e78d9ea5ea6b603dd834c2dc13c31141ee",
+      "to": "run/mods"
+    },
+    {
+      "name": "create",
+      "url": "https://cdn.modrinth.com/data/LNytGWDc/versions/UjX6dr61/create-1.21.1-6.0.10.jar",
+      "sha256": "ef87fe5709f1ba1f5b8bb20a2925b5afb4669e178fd6d8bf10c167759eefe37a",
+      "to": "run/mods",
+      "extract": [
+        {
+          "path": "META-INF/jarjar/flywheel-neoforge-1.21.1-1.0.6.jar",
+          "sha256": "31dda15c205eb596d3b3449ef03f6af7363a6cd35b3da4bfe916b304f9e5337e",
+          "to": "libs"
+        },
+        {
+          "path": "META-INF/jarjar/ponder-neoforge-1.0.82+mc1.21.1.jar",
+          "sha256": "0cf4611ad853042b689ac386184c5bbe02950efcffddb49e5f604e82baddb0dc",
+          "to": "libs"
+        },
+        {
+          "path": "META-INF/jarjar/Registrate-MC1.21-1.3.0+67.jar",
+          "sha256": "510f4041c41739f1d8ea8850ab8364d3e3a5fada8529beed5d9f479e2523db52",
+          "to": "libs"
+        }
+      ]
+    },
+    {
+      "name": "aeronautics",
+      "url": "https://cdn.modrinth.com/data/oWaK0Q19/versions/44pLdPGg/create-aeronautics-bundled-1.21.1-1.3.2.jar",
+      "sha256": "a3f330d4757640f8715d991a43eedb826e4d0e51558d859c843ae6693bd35f1e",
+      "to": "run/mods",
+      "extract": [
+        {
+          "path": "META-INF/jarjar/dev.eriksonn.aeronautics.aeronautics-neoforge-1.21.1-1.3.2.jar",
+          "sha256": "97fbf1e27f38674145b8521b140613dc8258bea7efca456dc2686e22bd683933",
+          "to": "libs"
+        },
+        {
+          "path": "META-INF/jarjar/dev.ryanhcode.offroad.offroad-neoforge-1.21.1-1.3.2.jar",
+          "sha256": "8513726bc5a8383e11f4691f4dbe62d7d03bfc5f2835ec1ca1fbeffefe743f77",
+          "to": "libs"
+        },
+        {
+          "path": "META-INF/jarjar/dev.simulated_team.simulated.simulated-neoforge-1.21.1-1.3.2.jar",
+          "sha256": "fdf9d250996a084b52fced3a5b0089e879a5cac05dc7bcf295ac1f4ebe5e2bff",
+          "to": "libs"
+        }
+      ]
+    },
+    {
+      "name": "loconautics",
+      "url": "https://cdn.modrinth.com/data/VeDZqxHa/versions/UFlwCsft/loconautics-0.1.4BETA.jar",
+      "sha256": "f0e9733e1fa5c95c2386ae9feadab75fc1765caf96d126f8db32f0a2c44f8e9e",
+      "to": "run/mods"
+    },
+    {
+      "name": "powergrid",
+      "url": "https://cdn.modrinth.com/data/eWiBLJ9R/versions/jCkPHjmP/powergrid-mc1.21.1-0.6.2.jar",
+      "sha256": "e40d67a874431925d502af88e85064883c67936cfd689033d7df560cffcf19e7",
+      "to": "run/mods"
+    },
+    {
+      "name": "railways",
+      "url": "https://cdn.modrinth.com/data/L3Jv0QZI/versions/oQKsMKfj/railways-0.2.0%2Bneoforge-mc1.21.1.jar",
+      "sha256": "1bd19694cfc746f261afc2f00b87d1083e734e778d65b1481094931100fca1a9",
+      "to": "run/mods"
+    },
+    {
+      "name": "sable",
+      "url": "https://cdn.modrinth.com/data/T9PomCSv/versions/U678xqle/sable-neoforge-1.21.1-2.0.5.jar",
+      "sha256": "c8710f85bc780bbf523e6726ceaaf76dd0b8c61479db497b382c6bb34317e7ab",
+      "to": "run/mods",
+      "extract": [
+        {
+          "path": "META-INF/jarjar/dev.ryanhcode.sable.sable-sable_rapier-1.21.1-2.0.5.jar",
+          "sha256": "f7a89044a47bf0b766b460c8784e5f81b255f6806177d8d357a8c3c01362961b",
+          "to": "libs"
+        },
+        {
+          "path": "META-INF/jarjar/sable-companion-common-1.21.1-1.6.0.jar",
+          "sha256": "873633e35046e3761b277ff8a1ecad0d55d9a3014fa81a0b084c9aecba1f3bed",
+          "to": "libs"
+        },
+        {
+          "path": "META-INF/jarjar/veil-neoforge-1.21.1-4.3.2.jar",
+          "sha256": "774b83887d882dc47cd4d29d140cef0c8677747a6fe7799649f490926a4e0265",
+          "to": "libs"
+        }
+      ]
+    },
+    {
+      "name": "iris",
+      "url": "https://cdn.modrinth.com/data/YL57xq9U/versions/KduFYu4t/iris-neoforge-1.8.14-beta.1%2Bmc1.21.1.jar",
+      "sha256": "60d5f8bf52f25e9986440f4a4270a6bd986d9cff994510e1108ac1547063b314",
+      "to": "libs"
+    },
+    {
+      "name": "sodium",
+      "url": "https://cdn.modrinth.com/data/AANobbMI/versions/uMOpc5uV/sodium-neoforge-0.8.13%2Bmc1.21.1.jar",
+      "sha256": "575d187b15328d7bddd8a9b1bee64333c22c14735f5780ec49eac0cd5503c08d",
+      "extract": [
+        {
+          "path": "META-INF/jarjar/net.caffeinemc.sodium-neoforge-0.8.13+mc1.21.1-mod.jar",
+          "sha256": "d71acbffafd3d177add7624710114d8570cdd70d5553a2b5c8ab371852c59ce3",
+          "to": "libs"
+        }
+      ]
+    },
+    {
+      "name": "lambdynamiclights",
+      "url": "https://cdn.modrinth.com/data/yBW8D80W/versions/ksaGCvSu/lambdynamiclights-4.8.11%2B1.21.1.jar",
+      "sha256": "913b0358b1031828f1e060ea0ee361232dc2a1c82464f488a0a920739ce7c763",
+      "extract": [
+        {
+          "path": "META-INF/jars/lambdynamiclights-4.8.11+1.21.1-neoforge.jar/META-INF/jars/lambdynamiclights-api-4.8.11+1.21.1-mojmap.jar",
+          "sha256": "b5f2224f1c0a5dd3d94009bd4d559e7560b5acc80d68525f10482d1b2dd25c18",
+          "to": "libs"
+        }
+      ]
+    }
+  ]
+}

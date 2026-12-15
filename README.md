@@ -42,9 +42,13 @@ Si juegas en servidor, el mod va en el servidor y en el cliente.
 
 Hace falta Java 21. Los mods en los que se apoya no se incluyen aquí: descárgalos de sus páginas oficiales.
 
-1. En `run/mods`, pon los `.jar` de Create, Power Grid, Sable, Create Aeronautics, Loconautics, Architectury y Steam 'n' Rails.
-2. En `libs`, pon los que varios de ellos llevan dentro, en `META-INF/jarjar`: Flywheel, Ponder, Registrate, Veil, Sable Companion, `sable_rapier`, Simulated, Aeronautics y Offroad. También los de Iris, Sodium y la API de LambDynamicLights.
-3. Ejecuta:
+1. Descarga de Modrinth las versiones exactas de los mods en los que se apoya. El script comprueba cada archivo:
+
+```
+python tools/fetch_dependencies.py
+```
+
+2. Compila:
 
 ```
 ./gradlew build
@@ -57,6 +61,10 @@ El mod queda en `build/libs`. Otras tareas útiles:
 | `./gradlew runGameTestServer` | Pasa las pruebas |
 | `./gradlew runClient -Pdemo=thirdplay` | Abre un mundo con un tren ya montado sobre tercer raíl |
 | `python tools/generate_resources.py` | Vuelve a generar modelos, texturas, recetas y traducciones |
+
+## Publicar una versión
+
+Cada push a `main` se compila en GitHub Actions. Para sacar una release, cambia `mod_version` en `gradle.properties` y sube ese commit: el workflow compila el mod, crea la etiqueta `vX.Y.Z` y publica la release con el jar y la lista de commits desde la anterior. Los commits que no cambian la versión solo se compilan. Una versión con `alpha`, `beta` o `rc` sale como prerelease.
 
 ## Licencia
 

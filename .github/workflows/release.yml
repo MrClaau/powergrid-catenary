@@ -1,0 +1,86 @@
+# Publishes a release whenever mod_version in gradle.properties changes to a version that has none yet.
+# Other commits only check that the mod still builds.
+name: Build and release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Read the version
+        id: version
+        run: |
+          version=$(grep -E '^mod_version=' gradle.properties | cut -d= -f2 | tr -d '[:space:]')
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if git rev-parse -q --verify "refs/tags/v$version" > /dev/null; then
+            echo "release=false" >> "$GITHUB_OUTPUT"
+            echo "v$version is already released: this commit is only built."
+          else
+            echo "release=true" >> "$GITHUB_OUTPUT"
+            echo "v$version is new: it will be released."
+          fi
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Cache the mods it builds against
+        uses: actions/cache@v4
+        with:
+          path: |
+            run/mods
+            libs
+          key: deps-${{ hashFiles('tools/dependencies.json') }}
+
+      - name: Download the mods it builds against
+        run: python3 tools/fetch_dependencies.py
+
+      - name: Build
+        run: ./gradlew --console=plain build
+
+      - name: Keep the jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: powergrid_catenary-${{ steps.version.outputs.version }}
+          path: build/libs/powergrid_catenary-${{ steps.version.outputs.version }}.jar
+
+      - name: Publish the release
+        if: steps.version.outputs.release == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          previous=$(git tag --list 'v*' --sort=-v:refname | head -n 1)
+          {
+            echo "## Changes"
+            echo
+            if [ -n "$previous" ]; then
+              git log --no-merges --format='- %s' "$previous..HEAD"
+            else
+              git log --no-merges --format='- %s'
+            fi
+            echo
+            echo "Minecraft 1.21.1, NeoForge. Needs Create 6.0, Create: Power Grid 0.6 and Create: Loconautics."
+          } > notes.md
+          prerelease=""
+          case "$VERSION" in *alpha*|*beta*|*rc*) prerelease="--prerelease" ;; esac
+          gh release create "v$VERSION" "build/libs/powergrid_catenary-$VERSION.jar" \
+            --target "$GITHUB_SHA" --title "Power Grid Catenary $VERSION" --notes-file notes.md $prerelease
