@@ -44,6 +44,31 @@ public final class Tracks {
         return false;
     }
 
+    /**
+     * The tracks that pass this close to a point: up to {@code side} away across, {@code below} under it and {@code above}
+     * over it. It goes by their shape, so it also finds curves where Create could not put its invisible blocks, as where
+     * the curve runs into ballast or crosses another track.
+     */
+    public static List<TrackPiece> piecesNear(Level level, Vec3 point, double side, double below, double above) {
+        AABB box = new AABB(point.x - side, point.y - below, point.z - side, point.x + side, point.y + above, point.z + side);
+        List<TrackPiece> near = new ArrayList<>();
+        for (TrackPiece piece : piecesIn(level, box))
+            if (passes(piece, point, side, below, above))
+                near.add(piece);
+        return near;
+    }
+
+    /** Whether the piece comes this close to the point, as in {@link #piecesNear}. */
+    public static boolean passes(TrackPiece piece, Vec3 point, double side, double below, double above) {
+        int steps = Math.max(2, (int) Math.ceil(piece.length() * 8));
+        for (int i = 0; i <= steps; i++) {
+            Vec3 at = piece.at((double) i / steps);
+            if (at.subtract(point).horizontalDistanceSqr() <= side * side && at.y >= point.y - below && at.y <= point.y + above)
+                return true;
+        }
+        return false;
+    }
+
     /** Every track that may come into the box, straight, diagonal and curved ones alike. */
     public static List<TrackPiece> piecesIn(Level level, AABB box) {
         List<TrackPiece> pieces = new ArrayList<>();

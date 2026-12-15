@@ -8,6 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import org.patryk3211.powergrid.electricity.base.ElectricBlockEntity;
 
 import java.util.List;
@@ -26,8 +27,17 @@ public class RailBondBlockEntity extends ElectricBlockEntity implements IHaveGog
         builder.setTerminalCount(1);
     }
 
+    private boolean bonded;
+    private long checked = -1000;
+
     private boolean isBonded() {
-        return Tracks.isTrackNear(level, worldPosition, TRACK_REACH);
+        long now = level.getGameTime();
+        if (now - checked >= 20) {
+            checked = now;
+            bonded = Tracks.isTrackNear(level, worldPosition, TRACK_REACH)
+                    || !Tracks.piecesNear(level, Vec3.atCenterOf(worldPosition), TRACK_REACH + 0.5, TRACK_REACH + 0.5, TRACK_REACH + 0.5).isEmpty();
+        }
+        return bonded;
     }
 
     @Override

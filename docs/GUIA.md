@@ -1,10 +1,10 @@
-# Catenaria de Power Grid 0.11.1
+# Catenaria de Power Grid 0.11.2
 
 Minecraft 1.21.1, NeoForge, Power Grid 0.6.2, Create 6.0.x.
 
 ## Instalar
 
-Cierra el juego, quita la versión anterior de la carpeta `mods` y copia `powergrid_catenary-0.11.1.jar`. Lo que ya tengas colocado se queda como está. Haz antes una copia de tu mundo. Si juegas en servidor, va en el servidor y en el cliente.
+Cierra el juego, quita la versión anterior de la carpeta `mods` y copia `powergrid_catenary-0.11.2.jar`. Lo que ya tengas colocado se queda como está. Haz antes una copia de tu mundo. Si juegas en servidor, va en el servidor y en el cliente.
 
 ## Las piezas
 
@@ -37,7 +37,7 @@ Con tercer raíl es lo mismo: el poste hace de ménsula, el raíl de catenaria y
 1. Levanta **postes** al lado de la vía, cada 20 bloques más o menos (máximo 48 entre ménsulas).
 2. Haz clic con la **ménsula** en el lado del poste que mira a la vía. Busca la vía y ajusta sola su alcance y su giro, también en curvas y diagonales. Para corregirla, **mantén clic derecho** sobre ella: en la mitad de arriba sale la barra del alcance (de 1 a 3,5 bloques) y en la de abajo la del giro (hasta 67,5° a cada lado).
 3. Con el **cable de catenaria**, clic en una ménsula y clic en la siguiente. Vale cualquier punto de la ménsula. Los hilos de contacto tienen que quedar entre 0,75 y 3,75 bloques por encima de la base del pantógrafo; cuelgan 0,25 bloques por encima de la base de la ménsula.
-4. Pon una **conexión a raíl** justo al lado de la vía y únela al negativo de la subestación. Con las gafas pone "Conectado a los raíles".
+4. Pon una **conexión a raíl** justo al lado de la vía y únela al negativo de la subestación. Con las gafas pone "Conectado a los raíles". Vale también al lado de una curva o en medio de un desvío.
 5. En el tren: **pantógrafo** en el techo, mirando hacia donde avanza el tren. El codo sale hacia delante: deja libres los 2 bloques de delante, porque ahí se tumba el brazo al plegarse. Mejor encima de un bogie, donde menos se sale de la vía en las curvas. Pon también el **contacto de retorno** debajo.
 6. Cablea pantógrafo → motor → contacto de retorno. El motor de Power Grid mueve con ejes el Bearing Axle de Loconautics.
 7. Ensambla el tren. El pantógrafo sube solo. Clic derecho con la mano vacía lo baja o lo sube, y una señal de redstone lo mantiene bajado. **Mantén clic derecho** y sale un menú para elegir qué hace la señal: bajarlo o subirlo. También se puede llevar desde la cabina (mira *Mandos del panel*).

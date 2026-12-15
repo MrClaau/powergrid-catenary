@@ -49,6 +49,13 @@ public class RailContactBlockEntity extends ElectricBlockEntity implements IHave
 
     private static final int MAX_BONDS = 12;
 
+    /** How far across the track may be, where Create left no track blocks. */
+    private static final double SIDE_REACH = 1.5;
+    private static final int SEARCH_EVERY = 4;
+
+    private List<TrackPiece> curves = List.of();
+    private long searched = -1000;
+
     private final SlidingContact contact;
     private final Map<BlockPos, SlidingContact> further = new HashMap<>();
     private final Readout readout = new Readout();
@@ -170,7 +177,17 @@ public class RailContactBlockEntity extends ElectricBlockEntity implements IHave
             for (int side = -1; side <= 1; side++)
                 if (Tracks.isTrack(level, BlockPos.containing(frame.at(0, -down, side))))
                     return true;
-        return false;
+        // Curves have their invisible track blocks only where there was room for them. The curves found last time are
+        // checked every tick, looking for them again costs more.
+        Vec3 here = frame.base();
+        if (curves.stream().anyMatch(piece -> Tracks.passes(piece, here, SIDE_REACH, TRACK_REACH + 0.5, 0.5)))
+            return true;
+        long now = level.getGameTime();
+        if (now - searched < SEARCH_EVERY)
+            return false;
+        searched = now;
+        curves = Tracks.piecesNear(level, here, SIDE_REACH, TRACK_REACH + 0.5, 0.5);
+        return !curves.isEmpty();
     }
 
     @Override

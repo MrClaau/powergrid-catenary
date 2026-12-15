@@ -290,6 +290,51 @@ public class ThirdRailTests {
     }
 
     /** A turnout and a bend of Steam 'n' Rails track: gaps only where another track is in the way, always at the same distance. */
+    /**
+     * The branch of a turnout where Create could not put its invisible track blocks, as where the curve runs into ballast or
+     * into the other track: the rail return still finds the rails there, and so does a rail bond beside the curve.
+     */
+    @GameTest(template = "curve", timeoutTicks = 100, batch = "returncurve")
+    public static void railReturnOnBranch(GameTestHelper t) {
+        home = BlockPos.ZERO;
+        floor(t, 48, 48);
+        var level = t.getLevel();
+        var line = new CurveLine(level, t.makeMockPlayer(GameType.CREATIVE));
+        BlockPos start = t.absolutePos(new BlockPos(0, 1, 6)), turnout = start.east(8), branchEnd = turnout.offset(15, 0, 15);
+        line.track(start, 1, 0, 48, TrackShape.XO);
+        line.track(branchEnd, 0, 1, 20, TrackShape.ZO);
+        var branch = line.curve(turnout, new Vec3(1, 0, 0), branchEnd, new Vec3(0, 0, 1), true);
+        int fakes = 0;
+        for (BlockPos pos : BlockPos.betweenClosed(start.offset(0, -1, -4), branchEnd.offset(4, 3, 0)))
+            if (AllBlocks.FAKE_TRACK.has(level.getBlockState(pos))) {
+                level.setBlockAndUpdate(pos, Blocks.GRAVEL.defaultBlockState());
+                fakes++;
+            }
+        int buried = fakes;
+        Vec3 middle = branch.get(branch.size() / 2), across = branch.get(branch.size() / 2 + 3).subtract(middle).multiply(1, 0, 1).normalize();
+        across = new Vec3(-across.z, 0, across.x);
+        BlockPos contact = BlockPos.containing(middle).above(2), bond = BlockPos.containing(middle.add(across.scale(1.8)));
+        level.setBlockAndUpdate(contact, PowerGridCatenary.RAIL_CONTACT.get().defaultBlockState());
+        level.setBlockAndUpdate(bond, PowerGridCatenary.RAIL_BOND.get().defaultBlockState());
+        BlockPos source = source(t, new BlockPos(2, 1, 1), VOLTS), load = t.absolutePos(new BlockPos(4, 1, 1));
+        level.setBlockAndUpdate(load, ModdedBlocks.CREATIVE_RESISTOR.getDefaultState());
+        ((ResistorBlockEntity) level.getBlockEntity(load)).setValue((float) LOAD);
+        join(t, source, 0, load, 0, FEEDER);
+        join(t, load, 1, contact, 0, FEEDER);
+        join(t, source, 1, bond, 0, FEEDER);
+        t.runAtTickTime(60, () -> {
+            boolean bonded = com.clau.catenary.rail.RailBonds.of(level).positions().contains(bond.asLong());
+            boolean connected = ((com.clau.catenary.rail.RailContactBlockEntity) level.getBlockEntity(contact)).isConnected();
+            double volts = new BlockWireEndpoint(load, 0).getNode(level).getVoltage() - new BlockWireEndpoint(load, 1).getNode(level).getVoltage();
+            System.out.printf("RETURNCURVE %d fake blocks buried, bond %s, contact %s, %.2f V on the load%n", buried, bonded, connected, volts);
+            t.assertTrue(buried > 3, "the curve should have had invisible blocks");
+            t.assertTrue(bonded, "the bond beside the curve should find the rails");
+            t.assertTrue(connected, "the return contact over the curve should touch the rails");
+            t.assertTrue(volts > VOLTS * 0.5, "current should flow: " + volts);
+            t.succeed();
+        });
+    }
+
     @GameTest(template = "curve", timeoutTicks = 100, batch = "thirdcurve")
     public static void thirdRailTurnout(GameTestHelper t) {
         home = BlockPos.ZERO;
