@@ -22,7 +22,7 @@ import java.util.Arrays;
 import java.util.List;
 
 /** See {@link PointMachineBlock}. */
-public class PointMachineBlockEntity extends LinesideBlockEntity implements com.clau.catenary.linking.Linkable {
+public class PointMachineBlockEntity extends LinesideBlockEntity implements com.clau.catenary.linking.Linkable, TurnoutView {
     private static final BehaviourType<ChoiceMenu<?>> SETTING_MENU = new BehaviourType<>("powergrid_catenary_points_setting");
     private static final BehaviourType<com.clau.catenary.menu.BarMenu> CHANNEL_MENU = new BehaviourType<>("powergrid_catenary_points_channel");
     private static final int[] CONTROL = {PointMachineBlock.CONTROL};
@@ -44,6 +44,28 @@ public class PointMachineBlockEntity extends LinesideBlockEntity implements com.
     private Junction junction;
     private Route normalRoute = Route.STRAIGHT, reverseRoute = Route.LEFT;
     private boolean found;
+    /** On the client: whether a route holds it, for the goggles. */
+    private boolean routeLocked;
+    /**
+     * The middle of each way from the fork on, for the first blocks: what its blades are drawn along. From the corner
+     * of this block: x, y, z and so on.
+     */
+    private float[] normalLine = new float[0], reverseLine = new float[0];
+    /** From the middle of the track to the middle of a rail, in blocks; 0 for a track with no rails to move. */
+    private float gauge;
+    /** On the client: how far the blades are over, from 0 for the normal way to 1 for the other, now and a tick ago. */
+    private float thrown, thrownBefore;
+    private boolean toldOnce;
+    private boolean drawn;
+    /** The blades it draws and the rails of the track they stand for; none on a track that is not of this mod. */
+    private BladeRails blades = BladeRails.NONE;
+    /** On the client: what is done when the blades of a machine change or it goes; the place, and the blades or {@code null}. */
+    public static java.util.function.BiConsumer<BlockPos, BladeRails> bladesTold = (pos, blades) -> {
+    };
+
+    /** On the client: the shape of its switch, worked out when it is first drawn. */
+    private Turnout turnout;
+    private AABB reach;
 
     public PointMachineBlockEntity(BlockPos pos, BlockState state) {
         super(PowerGridCatenary.POINT_MACHINE_BE.get(), pos, state);
@@ -82,8 +104,25 @@ public class PointMachineBlockEntity extends LinesideBlockEntity implements com.
         }, c -> c == 0 ? "-" : String.valueOf(c + 1)));
     }
 
+    /** What an interlocking cabinet that has a route over it sets it to, and when it last said so. */
+    private Route.Setting commanded;
+    private long commandedAt = Long.MIN_VALUE;
+
+    /** From an interlocking cabinet, every tick while a route over it is set: nothing else can move it then. */
+    public void command(Route.Setting setting) {
+        commanded = setting;
+        commandedAt = level.getGameTime();
+    }
+
+    /** Whether an interlocking holds it now. */
+    public boolean locked() {
+        return commanded != null && level != null && level.getGameTime() - commandedAt <= 2;
+    }
+
     /** What it is asked for now. */
     public Route.Setting wanted() {
+        if (locked())
+            return commanded;
         if (code == 1)
             return Route.Setting.NORMAL;
         if (code == 2)
@@ -136,8 +175,14 @@ public class PointMachineBlockEntity extends LinesideBlockEntity implements com.
     @Override
     public void tick() {
         super.tick();
-        if (level.isClientSide)
+        if (level.isClientSide) {
+            // The blades go over in the time the machine takes to throw.
+            float to = position == Route.Setting.REVERSE ? 1 : 0;
+            thrownBefore = drawn ? thrown : to;
+            thrown = drawn ? Math.clamp(to, thrown - 1f / THROW, thrown + 1f / THROW) : to;
+            drawn = true;
             return;
+        }
         if (junction == null || level.getGameTime() % 20 == 0)
             locate();
         occupied = junction != null && Occupancy.taken(level, new AABB(junction.position(), junction.position()).inflate(GUARD, 3, GUARD));
@@ -186,16 +231,77 @@ public class PointMachineBlockEntity extends LinesideBlockEntity implements com.
         boolean nowFound = junction != null;
         if (nowFound) {
             Route n = junction.normal().route(), r = junction.reverse().route();
-            if (n != normalRoute || r != reverseRoute || !found) {
+            TurnoutLines.Shape shape = TurnoutLines.of(level, junction, worldPosition);
+            float[] normal = shape.normal(), reverse = shape.reverse();
+            float rails = shape.gauge();
+            BladeRails nowBlades = shape.blades();
+            if (n != normalRoute || r != reverseRoute || !found || rails != gauge || !Arrays.equals(normal, normalLine) || !Arrays.equals(reverse, reverseLine)
+                    || !nowBlades.equals(blades)) {
+                blades = nowBlades;
                 normalRoute = n;
                 reverseRoute = r;
+                normalLine = normal;
+                reverseLine = reverse;
+                gauge = rails;
                 found = true;
                 notifyUpdate();
             }
         } else if (found || was != null) {
             found = false;
+            normalLine = reverseLine = new float[0];
+            blades = BladeRails.NONE;
             notifyUpdate();
         }
+    }
+
+    /** The middle of the normal way and of the other one from the fork on, from the corner of this block; empty if it has no fork. */
+    public float[] line(Route.Setting way) {
+        return way == Route.Setting.NORMAL ? normalLine : reverseLine;
+    }
+
+    public float gauge() {
+        return gauge;
+    }
+
+    /** The blades it draws; none where the track is not of this mod. */
+    public BladeRails blades() {
+        return blades;
+    }
+
+    @Override
+    public BlockPos origin() {
+        return worldPosition;
+    }
+
+    @Override
+    public net.minecraft.world.level.Level world() {
+        return level;
+    }
+
+    /** On the client: the shape of its switch, from the two ways it was told; {@code null} if it draws none. */
+    public Turnout turnout() {
+        if (turnout == null && !blades.none() && normalLine.length >= 6 && reverseLine.length >= 6)
+            turnout = new Turnout(normalLine, reverseLine, blades.side());
+        return blades.none() ? null : turnout;
+    }
+
+    /** All that it draws lies in this box: the machine itself and its switch, which may be blocks away. */
+    public AABB reach() {
+        if (reach == null)
+            reach = createRenderBoundingBox();
+        return reach;
+    }
+
+    @Override
+    public void invalidate() {
+        super.invalidate();
+        if (level != null && level.isClientSide)
+            bladesTold.accept(worldPosition, null);
+    }
+
+    /** On the client: how far its blades are over, from 0 for the normal way to 1 for the other. */
+    public float thrown(float partialTicks) {
+        return thrownBefore + (thrown - thrownBefore) * partialTicks;
     }
 
     @Override
@@ -209,7 +315,12 @@ public class PointMachineBlockEntity extends LinesideBlockEntity implements com.
 
     @Override
     protected AABB createRenderBoundingBox() {
-        return new AABB(worldPosition).inflate(24);
+        AABB box = new AABB(worldPosition).inflate(24, 3, 24);
+        // Its switch is drawn where the fork is, which may be farther, and its long sleepers reach under both ways.
+        for (float[] line : new float[][]{normalLine, reverseLine})
+            for (int i = 0; i + 2 < line.length; i += 3)
+                box = box.minmax(new AABB(worldPosition).move(line[i], line[i + 1], line[i + 2]).inflate(4, 2, 4));
+        return box;
     }
 
     @Override
@@ -241,6 +352,11 @@ public class PointMachineBlockEntity extends LinesideBlockEntity implements com.
         if (clientPacket) {
             tag.putBoolean("Occupied", occupied);
             tag.putInt("Code", code);
+            tag.putBoolean("RouteLocked", locked());
+            tag.putFloat("Gauge", gauge);
+            tag.put("NormalLine", floats(normalLine));
+            tag.put("ReverseLine", floats(reverseLine));
+            tag.put("Blades", blades.write());
         }
     }
 
@@ -257,7 +373,39 @@ public class PointMachineBlockEntity extends LinesideBlockEntity implements com.
         if (clientPacket) {
             occupied = tag.getBoolean("Occupied");
             code = tag.getInt("Code");
+            routeLocked = tag.getBoolean("RouteLocked");
+            gauge = tag.getFloat("Gauge");
+            float[] normal = floats(tag, "NormalLine"), reverse = floats(tag, "ReverseLine");
+            if (!Arrays.equals(normal, normalLine) || !Arrays.equals(reverse, reverseLine)) {
+                normalLine = normal;
+                reverseLine = reverse;
+                turnout = null;
+                reach = null;
+                invalidateRenderBoundingBox();
+            }
+            BladeRails told = BladeRails.read(tag.getCompound("Blades"));
+            if (!told.equals(blades) || !toldOnce) {
+                blades = told;
+                turnout = null;
+                toldOnce = true;
+                bladesTold.accept(worldPosition, blades);
+            }
         }
+    }
+
+    private static net.minecraft.nbt.ListTag floats(float[] values) {
+        var list = new net.minecraft.nbt.ListTag();
+        for (float value : values)
+            list.add(net.minecraft.nbt.FloatTag.valueOf(value));
+        return list;
+    }
+
+    private static float[] floats(CompoundTag tag, String name) {
+        var list = tag.getList(name, net.minecraft.nbt.Tag.TAG_FLOAT);
+        float[] values = new float[list.size()];
+        for (int i = 0; i < values.length; i++)
+            values[i] = list.getFloat(i);
+        return values;
     }
 
     private static Route.Setting setting(String name) {
@@ -283,6 +431,8 @@ public class PointMachineBlockEntity extends LinesideBlockEntity implements com.
             tooltip.add(points(moving > 0 ? "throwing" : "set", Component.translatable(open.key())).withStyle(ChatFormatting.AQUA));
             if (occupied)
                 tooltip.add(points("locked").withStyle(ChatFormatting.GOLD));
+            if (routeLocked)
+                tooltip.add(points("route_locked").withStyle(ChatFormatting.AQUA));
             if (wanted() != position && moving == 0)
                 tooltip.add(points("waiting").withStyle(ChatFormatting.GOLD));
         }
