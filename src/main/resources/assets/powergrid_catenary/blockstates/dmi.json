@@ -1,18 +1,33 @@
 {
   "variants": {
-    "facing=north": {
+    "facing=north,half=bottom": {
       "model": "powergrid_catenary:block/dmi"
     },
-    "facing=east": {
+    "facing=east,half=bottom": {
       "model": "powergrid_catenary:block/dmi",
       "y": 90
     },
-    "facing=south": {
+    "facing=south,half=bottom": {
       "model": "powergrid_catenary:block/dmi",
       "y": 180
     },
-    "facing=west": {
+    "facing=west,half=bottom": {
       "model": "powergrid_catenary:block/dmi",
+      "y": 270
+    },
+    "facing=north,half=top": {
+      "model": "powergrid_catenary:block/dmi_top"
+    },
+    "facing=east,half=top": {
+      "model": "powergrid_catenary:block/dmi_top",
+      "y": 90
+    },
+    "facing=south,half=top": {
+      "model": "powergrid_catenary:block/dmi_top",
+      "y": 180
+    },
+    "facing=west,half=top": {
+      "model": "powergrid_catenary:block/dmi_top",
       "y": 270
     }
   }

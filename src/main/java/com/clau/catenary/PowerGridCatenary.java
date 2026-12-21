@@ -134,9 +134,8 @@ public class PowerGridCatenary {
     public static final DeferredBlock<com.clau.catenary.onboard.OnboardBlock<com.clau.catenary.onboard.EvcBlockEntity>> EVC =
             BLOCKS.registerBlock("evc", p -> new com.clau.catenary.onboard.OnboardBlock<>(p, com.clau.catenary.onboard.EvcBlockEntity.class,
                     () -> PowerGridCatenary.EVC_BE.get(), d -> com.clau.catenary.onboard.Shapes.EVC.get(d), true), metal());
-    public static final DeferredBlock<com.clau.catenary.onboard.OnboardBlock<com.clau.catenary.onboard.DmiBlockEntity>> DMI =
-            BLOCKS.registerBlock("dmi", p -> new com.clau.catenary.onboard.OnboardBlock<>(p, com.clau.catenary.onboard.DmiBlockEntity.class,
-                    () -> PowerGridCatenary.DMI_BE.get(), d -> com.clau.catenary.onboard.Shapes.DMI.get(d), false), metal().lightLevel(s -> 3));
+    public static final DeferredBlock<com.clau.catenary.onboard.DmiBlock> DMI =
+            BLOCKS.registerBlock("dmi", com.clau.catenary.onboard.DmiBlock::new, metal().lightLevel(s -> 3).noOcclusion());
     public static final com.simibubi.create.content.trains.graph.EdgePointType<com.clau.catenary.interlocking.PointsEdgePoint> POINTS_POINT =
             com.simibubi.create.content.trains.graph.EdgePointType.register(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(ID, "points"),
                     com.clau.catenary.interlocking.PointsEdgePoint::new);
