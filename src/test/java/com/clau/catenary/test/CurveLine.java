@@ -33,6 +33,10 @@ final class CurveLine {
     final ServerLevel level;
     final Player player;
     double worstOffset;
+    /** Which of the catenary wires it hangs. */
+    net.minecraft.world.item.Item wireItem = PowerGridCatenary.CATENARY_WIRE.get();
+    /** And which arms. */
+    com.clau.catenary.support.CantileverBlock cantilever = PowerGridCatenary.CANTILEVER.get();
 
     CurveLine(ServerLevel level, Player player) {
         this.level = level;
@@ -92,9 +96,9 @@ final class CurveLine {
         BlockPos post = arm.relative(facing.getOpposite());
         for (int y = -height; y <= 2; y++)
             level.setBlockAndUpdate(post.above(y), com.simibubi.create.AllBlocks.METAL_GIRDER.getDefaultState());
-        var place = new BlockPlaceContext(level, null, InteractionHand.MAIN_HAND, new ItemStack(PowerGridCatenary.CANTILEVER),
+        var place = new BlockPlaceContext(level, null, InteractionHand.MAIN_HAND, new ItemStack(cantilever),
                 new BlockHitResult(post.getCenter().relative(facing, 0.5), facing, post, false));
-        BlockState state = PowerGridCatenary.CANTILEVER.get().getStateForPlacement(place);
+        BlockState state = cantilever.getStateForPlacement(place);
         level.setBlockAndUpdate(arm, state);
         Vec3 wire = new BlockWireEndpoint(arm, 0).getExactPosition(level);
         double offset = Tracks.pointsIn(level, new AABB(wire, wire).inflate(2, 12, 2)).stream().mapToDouble(p -> p.at().subtract(wire).horizontalDistance()).min().orElseThrow();
@@ -105,7 +109,7 @@ final class CurveLine {
     }
 
     HangingWireEntity wire(BlockPos a, BlockPos b) {
-        var wire = HangingWireEntity.create(level, new BlockWireEndpoint(a, 0), new BlockWireEndpoint(b, 0), new ItemStack(PowerGridCatenary.CATENARY_WIRE.get(), 10), null);
+        var wire = HangingWireEntity.create(level, new BlockWireEndpoint(a, 0), new BlockWireEndpoint(b, 0), new ItemStack(wireItem, 10), null);
         level.addFreshEntity(wire);
         return wire;
     }

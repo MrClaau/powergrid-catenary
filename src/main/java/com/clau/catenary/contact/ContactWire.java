@@ -35,7 +35,7 @@ public final class ContactWire {
     }
 
     public static boolean isContactWire(Item wire) {
-        return wire == PowerGridCatenary.CONTACT_WIRE.get() || wire == PowerGridCatenary.CATENARY_WIRE.get();
+        return wire == PowerGridCatenary.CONTACT_WIRE.get() || wire == PowerGridCatenary.RIGID_CATENARY.get() || PowerGridCatenary.isCatenaryWire(wire);
     }
 
     @Nullable

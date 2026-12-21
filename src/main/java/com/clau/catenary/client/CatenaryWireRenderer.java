@@ -10,6 +10,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.phys.Vec3;
@@ -36,7 +37,7 @@ public class CatenaryWireRenderer extends HangingWireRenderer {
     }
 
     private static boolean isCatenary(HangingWireEntity wire) {
-        return wire.getItem() == PowerGridCatenary.CATENARY_WIRE.get();
+        return PowerGridCatenary.isCatenaryWire(wire.getItem());
     }
 
     @Override
@@ -49,6 +50,11 @@ public class CatenaryWireRenderer extends HangingWireRenderer {
 
     @Override
     public void render(HangingWireEntity wire, float yaw, float partialTicks, PoseStack pose, MultiBufferSource buffers, int light) {
+        if (wire.getItem() == PowerGridCatenary.RIGID_CATENARY.get()) {
+            if (!wire.isOverheated())
+                rigid(wire, pose, buffers);
+            return;
+        }
         var curve = wire.curveParams;
         if (!isCatenary(wire) || curve == null || curve.isVertical() || !curve.valid) {
             super.render(wire, yaw, partialTicks, pose, buffers, light);
@@ -62,8 +68,7 @@ public class CatenaryWireRenderer extends HangingWireRenderer {
         double span = curve.getCurveSpan();
         Vec3 along = curve.getNormal();
         Vec3 side = new Vec3(-along.z, 0, along.x).scale(APART);
-        var brush = new Brush(level, origin, pose,
-                buffers.getBuffer(RenderType.entityCutoutNoCull(getTextureLocation(wire))), wire.getColor() | 0xFF000000);
+        int colour = wire.getColor() | 0xFF000000;
 
         double startHeight = messengerHeight(level, wire.getEndpoint1());
         double endHeight = messengerHeight(level, wire.getEndpoint2());
@@ -73,20 +78,26 @@ public class CatenaryWireRenderer extends HangingWireRenderer {
         var camera = entityRenderDispatcher.camera.getPosition();
         boolean far = wire.getBoundingBox().distanceToSqr(camera) > FAR * FAR;
         int segments = Math.max(4, (int) Math.round(span / (far ? 4 : 1)));
-        Vec3 lastContact = null, lastMessenger = null;
         boolean messenger = startHeight > 0 || endHeight > 0;
+        Vec3[] contacts = new Vec3[segments + 1], tops = new Vec3[segments + 1];
         for (int i = 0; i <= segments; i++) {
             double t = (double) i / segments;
-            Vec3 contact = contact(wire, t, span, along);
-            Vec3 top = contact.add(0, height(t, startHeight, endHeight, sag), 0);
-            if (i > 0) {
-                brush.line(lastContact.add(side), contact.add(side), CONTACT);
-                brush.line(lastContact.subtract(side), contact.subtract(side), CONTACT);
-                if (messenger)
-                    brush.line(lastMessenger, top, MESSENGER);
-            }
-            lastContact = contact;
-            lastMessenger = top;
+            contacts[i] = contact(wire, t, span, along);
+            tops[i] = contacts[i].add(0, height(t, startHeight, endHeight, sag), 0);
+        }
+        // One texture at a time: asking for the next buffer can close the one before. The iron line has a black
+        // messenger, and contact wires and droppers of bare steel, polished by the pantographs.
+        ResourceLocation texture = getTextureLocation(wire);
+        if (messenger) {
+            var top = new Brush(level, origin, pose, buffers.getBuffer(RenderType.entityCutoutNoCull(texture)), colour);
+            for (int i = 1; i <= segments; i++)
+                top.line(tops[i - 1], tops[i], MESSENGER);
+        }
+        ResourceLocation lower = wire.getItem() == PowerGridCatenary.IRON_CATENARY_WIRE.get() ? STEEL : texture;
+        var brush = new Brush(level, origin, pose, buffers.getBuffer(RenderType.entityCutoutNoCull(lower)), colour);
+        for (int i = 1; i <= segments; i++) {
+            brush.line(contacts[i - 1].add(side), contacts[i].add(side), CONTACT);
+            brush.line(contacts[i - 1].subtract(side), contacts[i].subtract(side), CONTACT);
         }
         if (!messenger || far)
             return;
@@ -99,6 +110,38 @@ public class CatenaryWireRenderer extends HangingWireRenderer {
                 // They hold the two contact wires by turns.
                 brush.line(contact.add(i % 2 == 0 ? side : side.scale(-1)), contact.add(0, height, 0), DROPPER);
         }
+    }
+
+    private static final ResourceLocation STEEL = ResourceLocation.fromNamespaceAndPath(PowerGridCatenary.ID, "textures/special/steel_contact_wire.png");
+    private static final ResourceLocation POLISHED = ResourceLocation.withDefaultNamespace("textures/block/iron_block.png");
+
+    /**
+     * A rigid catenary: a black steel beam shaped like a rail upside down, straight from mount to mount. Its flange is
+     * held by the clamps and the pantograph runs on the head, which it polishes bright.
+     */
+    private void rigid(HangingWireEntity wire, PoseStack pose, MultiBufferSource buffers) {
+        if (wire.terminalPos1 == null || wire.terminalPos2 == null)
+            return;
+        Level level = wire.level();
+        Vec3 origin = wire.position();
+        Vec3 a = wire.terminalPos1.subtract(origin), b = wire.terminalPos2.subtract(origin);
+        Vec3 along = b.subtract(a).multiply(1, 0, 1).normalize();
+        Vec3 across = new Vec3(-along.z, 0, along.x);
+        int pieces = Math.max(1, (int) Math.ceil(a.distanceTo(b)));
+        var beam = new Brush(level, origin, pose, buffers.getBuffer(RenderType.entityCutoutNoCull(getTextureLocation(wire))), 0xFFFFFFFF);
+        // Head at the bottom, web, and the wide flange on top: {height of the middle, offset across, size}.
+        double[][] parts = {{0.035, -0.035, 0.07}, {0.035, 0.035, 0.07}, {0.095, 0, 0.055}, {0.135, 0, 0.055},
+                {0.18, -0.07, 0.05}, {0.18, 0, 0.05}, {0.18, 0.07, 0.05}};
+        for (int i = 0; i < pieces; i++) {
+            Vec3 from = a.lerp(b, (double) i / pieces), to = a.lerp(b, (double) (i + 1) / pieces);
+            for (double[] part : parts) {
+                Vec3 shift = across.scale(part[1]).add(0, part[0], 0);
+                beam.line(from.add(shift), to.add(shift), (float) part[2]);
+            }
+        }
+        var shine = new Brush(level, origin, pose, buffers.getBuffer(RenderType.entityCutoutNoCull(POLISHED)), 0xFFFFFFFF);
+        for (int i = 0; i < pieces; i++)
+            shine.line(a.lerp(b, (double) i / pieces).add(0, 0.008, 0), a.lerp(b, (double) (i + 1) / pieces).add(0, 0.008, 0), 0.03f);
     }
 
     private static Vec3 contact(HangingWireEntity wire, double t, double span, Vec3 along) {

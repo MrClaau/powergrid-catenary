@@ -1,0 +1,14 @@
+{
+  "resistancePerItem": 0.0012,
+  "itemsPerMeter": 0.5,
+  "maximumLength": 48.0,
+  "thermalMass": 14.0,
+  "maximumCurrent": 400.0,
+  "texture": "powergrid_catenary:textures/special/iron_catenary_wire.png",
+  "horizontalCoefficient": 1.0001,
+  "verticalCoefficient": 1.0001,
+  "wireThickness": 0.045,
+  "colorable": false,
+  "cord": false,
+  "insulated": false
+}
