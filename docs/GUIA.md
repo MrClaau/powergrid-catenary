@@ -1,4 +1,4 @@
-# Catenaria de Power Grid 0.14.0
+# Catenaria de Power Grid 0.15.0
 
 Minecraft 1.21.1, NeoForge, Power Grid 0.6.2, Create 6.0.x.
 
@@ -319,7 +319,7 @@ Con 150 V va a 85 rpm y unos 9 bloques por segundo, y consume 1,39 A (208 W). Si
 
 ### Señalización (ETCS, primera fase)
 
-Esta primera fase pone en la vía lo que un tren europeo leerá: señales luminosas, balizas y la LEU que las une. El equipo del tren (antena, EVC y pantalla en cabina) llega en la siguiente fase; de momento los trenes obedecen a las señales como a las de Create.
+Esta primera fase pone en la vía lo que un tren europeo lee: señales luminosas, balizas y la LEU que las une. Los trenes obedecen a las señales como a las de Create. El equipo del tren y los desvíos están en el apartado siguiente.
 
 | Pieza | Qué hace | Receta |
 |---|---|---|
@@ -350,6 +350,51 @@ Esta primera fase pone en la vía lo que un tren europeo leerá: señales lumino
 - **El 0 es siempre lo más restrictivo.** Un cable cortado o sin nadie que escriba se lee como parada.
 - **Con las gafas** ves la tensión, el aspecto, el estado del cantón y lo que lee y envía cada bloque.
 
+### Desvíos, velocidad y equipo de a bordo (ETCS, segunda fase)
+
+| Pieza | Qué hace | Receta |
+|---|---|---|
+| **Vinculador de señalización** | Une dos bloques de señalización: clic en uno y luego en el otro | Tubo de electrones arriba, chapa de hierro abajo en diagonal |
+| **Señal de velocidad** | Un disco blanco con borde rojo y un número. No necesita corriente | Tinte rojo, hormigón blanco, chapa de hierro (en columna) → 2 |
+| **Señal de velocidad dinámica** | Una pantalla con dos velocidades, normal y reducida | Chapas, cristal negro, tubo de electrones y redstone |
+| **Motor de agujas** | Mueve un desvío y cierra el camino que no toca | Chapas, pistón y tubo de electrones |
+| **Indicador de dirección** | Pantalla que dibuja con luces hacia dónde va el desvío | Chapas, cristal negro y polvo de piedra luminosa |
+| **Antena de balizas** | Va debajo del tren y lee las balizas al pasar | Chapas, tubo de electrones y 3 chapas de cobre |
+| **EVC** | El ordenador del tren: guarda lo que dicen las balizas y frena si hace falta | Chapas, 3 tubos de electrones y un mecanismo de precisión |
+| **DMI** | La pantalla de cabina | Chapas, panel de cristal y tubo de electrones |
+
+**Unidades de velocidad.** Cada jugador elige si ve km/h, mph o bloques por segundo: en la lista de mods, botón de configuración de este mod, o en `config/powergrid_catenary-client.toml`. Cambia lo que ves en las señales, en la pantalla de cabina y en los menús; a los demás jugadores no les afecta. Por dentro todo va en km/h (1 bloque/s = 3,6 km/h).
+
+**Las señales de velocidad** se cuelgan de una viga de Create, como la señal luminosa: sus soportes se agarran a la viga de detrás.
+
+- **Solas solo informan:** el maquinista las ve, pero el tren no sabe nada.
+- **Para que el tren se entere**, pon una baliza fija en la vía y vincúlala con la señal: clic con el vinculador en la baliza y luego en la señal. La baliza da entonces la velocidad de la señal, y si la cambias, cambia también lo que dice.
+- **Informar o actuar:** cada baliza tiene un modo, que se cambia con la llave. *Informar* solo lo muestra en la pantalla de cabina. *Actuar* hace que el EVC lo haga cumplir y frene si el maquinista no lo hace.
+- **La fija** se ajusta con la llave, de 5 en 5 km/h (hasta 320).
+- **La dinámica** necesita 120 V (bornes abajo por detrás) y tiene dos velocidades. Vincúlala (clic en ella y luego en lo otro, o al revés) con señales luminosas y motores de agujas. Muestra la reducida, en amarillo, si una señal vinculada está en rojo o apagada, o si un desvío vinculado está en posición invertida o moviéndose. Si se queda sin corriente se apaga, y su baliza da la reducida, por seguridad.
+
+**El motor de agujas** se coloca como la señal: clic con él en la vía, antes del desvío (en el tramo común, la *punta*), y luego junto a la vía.
+
+- **Encuentra solo el desvío** más cercano en esa vía, hasta 48 bloques, y sabe qué camino es recto y cuál va a la izquierda o a la derecha, visto desde la punta.
+- **Posición normal** es el camino más recto; **invertida**, el otro. Lo cambias con la llave, con una señal de redstone (que lo pone al revés de lo que diga la llave) o por un canal de control (1 = normal, 2 = invertida; elige el canal con la llave).
+- **Cierra el camino que no toca para todos los trenes**: los que llevas a mano y los que van por horario. Un tren con horario que necesita el otro camino espera a que lo cambies.
+- **Tarda 1,5 s en moverse**, necesita 120 V y gasta 60 W. Mientras se mueve sigue abierto el camino de antes. Sin corriente se queda donde está.
+- **Enclavamiento:** no se mueve si hay un tren a menos de 4 bloques del desvío. Ve los trenes de Create y los de Loconautics.
+- **No depende de los desvíos de Steam 'n' Rails**: trabaja sobre la vía de Create, así que vale con o sin ese mod.
+
+**El indicador de dirección** es una pantalla negra que se cuelga de una viga y necesita 120 V. Vincúlalo con un motor de agujas. Una línea recta hacia arriba es *recto*; una diagonal a la derecha o a la izquierda, ese camino. Apagado mientras el desvío se mueve, sin corriente o sin vincular.
+
+**El equipo del tren** va en el tren de Loconautics. No lleva cables: se une con el vinculador.
+
+- **La antena** va debajo del suelo, como mucho a 3,5 bloques de los raíles. Vincúlala con el EVC. Lee cada baliza al pasar por encima, solo si va en el sentido que marca la flecha de la baliza en la vía.
+- **El EVC** calcula la velocidad del tren y la permitida. Tiene un interruptor de aislamiento (con la llave): aislado no hace nada y el maquinista va por su cuenta.
+  - **Límite de velocidad:** a 3 km/h por encima avisa con un pitido; a 8 km/h por encima frena hasta bajar del límite.
+  - **Anuncio de parada** (baliza en amarillo): limita a 30 km/h hasta la siguiente baliza de vía libre.
+  - **Parada** (baliza de una señal en rojo, o conmutable sin LEU): frena hasta parar. Tras 3 s parado deja seguir a 30 km/h.
+  - **Para frenar da una señal de redstone** por todos sus lados. Ponlo junto al freno de mano de Loconautics, o a lo que quieras que reaccione.
+  - Modos: **IS** aislado, **UN** línea sin ETCS, **FS** supervisión total (tras una baliza de inicio de ETCS), **TR** disparo.
+- **La DMI** se vincula con el EVC y muestra la velocidad en grande, la permitida con ▸, una barra y el modo. Se pone roja al frenar y naranja al avisar.
+
 ## Qué ley ves en cada sitio
 
 - **Caída de tensión (Ohm, V = I·R).** Cable de catenaria: 0,00015 Ω por bloque. Hilo sencillo: 0,0005 Ω, más del triple, porque lleva un conductor en vez de tres en paralelo. Tercer raíl: 0,00005 Ω por bloque, la tercera parte que la catenaria, porque es una barra de acero y no un cable. Raíl: 0,0002 Ω por bloque. Cada contacto: 0,02 Ω. Un motor a plena carga pide unos 10 A: a 500 bloques pierdes 500 × 0,00035 × 10 = 1,75 V con la catenaria, más 0,4 V en los contactos. Con 20 motores a la vez serían unos 35 V en la línea.
@@ -370,6 +415,9 @@ Esta primera fase pone en la vía lo que un tren europeo leerá: señales lumino
 - El motor de Power Grid no regenera: al frenar no devuelve energía a la red.
 - El tercer raíl queda donde lo pusiste: si cambias la vía, quítalo y vuelve a colocarlo.
 - El pantógrafo toca el hilo hasta 1 bloque a cada lado del centro.
+- El EVC no calcula curvas de frenado: los límites valen desde la baliza, no antes. Un tren rápido que pasa una baliza de 30 km/h frena después de pasarla.
+- La velocidad del tren se mide por lo que se mueve el EVC en el mundo, así que tarda un momento en estabilizarse.
+- El enclavamiento mira si hay un tren cerca del desvío, no si la ruta entera está libre.
 
 ## Código
 
