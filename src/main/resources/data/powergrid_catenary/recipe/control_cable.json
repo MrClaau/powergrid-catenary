@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "KCK"
+  ],
+  "key": {
+    "K": {
+      "item": "minecraft:dried_kelp"
+    },
+    "C": {
+      "item": "powergrid:insulated_copper_wire"
+    }
+  },
+  "result": {
+    "id": "powergrid_catenary:control_cable",
+    "count": 4
+  }
+}
