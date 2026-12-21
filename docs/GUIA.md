@@ -11,9 +11,14 @@ Cierra el juego, quita la versión anterior de la carpeta `mods` y copia `powerg
 | Pieza | Dónde va | Receta |
 |---|---|---|
 | **Cable de catenaria** | Entre ménsulas: sustentador, péndolas y dos hilos de contacto | 3 cables de cobre, 1 pepita de cobre, 3 hilos de contacto → 3 |
+| **Cable de catenaria de hierro** | Igual que el de cobre, pero negro. Conduce 4 veces peor y aguanta 400 A | 6 chapas de hierro, 1 pepita de hierro en el centro → 3 |
+| **Ménsula de catenaria oscura** | La misma ménsula pintada de oscuro, con aisladores marrones | Ménsula + tinte negro |
+| **Soporte de catenaria rígida** | Colgado del techo de un túnel, girado a lo largo de la vía | Chapa de hierro, aleación de andesita y conector pesado en columna → 2 |
+| **Catenaria rígida** | Entre soportes, hasta 12 bloques: viga negra como un raíl del revés | 3 chapas de hierro sobre 3 hilos de contacto → 3 |
 | **Ménsula de catenaria** | En el lateral del poste, hasta 3,5 bloques de la vía | 2 conectores pesados, 3 chapas de hierro → 2 |
 | Hilo de contacto | La versión sencilla, de un solo hilo, entre conectores | 6 cables de cobre → 2 |
 | Pantógrafo | En el techo del tren | 2 carbones, chapa y lingote de hierro, 2 aleaciones de andesita, conector pesado |
+| **Pantógrafo de rombo** | Igual que el otro: funciona igual, solo cambia la forma | Como el pantógrafo, pero con 2 lingotes de hierro, uno a cada lado del centro |
 | **Transformador de techo** | En el techo, entre el pantógrafo y el motor | 2 conectores pesados, hélice de Create, 3 núcleos de transformador, 3 chapas de hierro |
 | **Tercer raíl** | En el suelo, pegado a la vía | 3 lingotes de hierro / ladrillo, chapa de hierro, ladrillo → 12 |
 | **Patín de tercer raíl** | En el lateral bajo del tren | Conector pesado, aleación de andesita / lingote de hierro, chapa de hierro |
@@ -21,7 +26,11 @@ Cierra el juego, quita la versión anterior de la carpeta `mods` y copia `powerg
 | Conexión a raíl | En el suelo, junto a la vía (hasta 2 bloques del centro) | Conector pesado, chapa de hierro |
 | **Manguera entre vagones** | En la pared del extremo de cada vagón, junto al knuckle | Chapa, *cord* de cobre, chapa / conector pesado debajo en el centro → 2 |
 
-**Colores del pantógrafo.** Se fabrica en blanco. En la mesa de trabajo, un pantógrafo más un tinte da cualquiera de los 16 colores. Si ya está puesto, haz clic derecho con el tinte, que se gasta. La banda que toca el hilo es plana hasta 1 bloque a cada lado del centro, y después bajan las puntas.
+**Pantógrafo de rombo.** El clásico de dos brazos, uno hacia delante y otro hacia atrás, que forman un rombo. Sube y baja, toca el hilo y se maneja exactamente igual que el de un brazo. Al plegarse los codos salen unos 2 bloques hacia delante y hacia atrás.
+
+![Pantógrafo de rombo](img/pantografo_rombo.png)
+
+**Colores del pantógrafo.** Los dos se fabrican en blanco. En la mesa de trabajo, un pantógrafo más un tinte da cualquiera de los 16 colores. Si ya está puesto, haz clic derecho con el tinte, que se gasta. La banda que toca el hilo es plana hasta 1 bloque a cada lado del centro, y después bajan las puntas.
 
 ![Colores del pantógrafo](img/pantografo_colores.png)
 
@@ -43,6 +52,24 @@ Con tercer raíl es lo mismo: el poste hace de ménsula, el raíl de catenaria y
 7. Ensambla el tren. El pantógrafo sube solo. Clic derecho con la mano vacía lo baja o lo sube, y una señal de redstone lo mantiene bajado. **Mantén clic derecho** y sale un menú para elegir qué hace la señal: bajarlo o subirlo. También se puede llevar desde la cabina (mira *Mandos del panel*).
 
 Con las gafas de ingeniero, el pantógrafo y el contacto de retorno muestran tensión y corriente.
+
+### Estilos y túneles
+
+**Catenaria de hierro.** Se monta igual que la de cobre y el pantógrafo la toca igual. El sustentador es negro y los hilos de contacto y las péndolas son de acero desnudo. Queda bien con la **ménsula oscura** (ménsula + tinte negro): tubos gris oscuro con aisladores de porcelana y herrajes galvanizados. El hierro conduce unas seis veces peor que el cobre; con alma de aleación de cobre se queda en unas cuatro: 0,0006 Ω por bloque frente a 0,00015, y aguanta 400 A en vez de 600. Para un ramal secundario va bien; en una línea larga y cargada notarás más caída de tensión.
+
+![Cobre y hierro](img/catenarias.png)
+
+![Ménsula normal y oscura](img/mensula_oscura.png)
+
+**Catenaria rígida, para túneles.** En un túnel no cabe una catenaria colgante, así que se usa una viga negra de acero fija al techo, con forma de raíl puesto del revés, como en el metro de Madrid. El pantógrafo roza la cara de abajo, que se ve pulida.
+
+![Catenaria rígida en un túnel](img/catenaria_rigida.png)
+
+1. Pon un **soporte de catenaria rígida** (gris oscuro, como los del metro de Madrid) bajo el techo, encima de la vía, cada 12 bloques como mucho. Mira a lo largo de la vía al ponerlo. Solo se sostiene debajo de un bloque sólido.
+2. Con la **catenaria rígida**, clic en un soporte y clic en el siguiente. No cuelga: va recta.
+3. Alimenta cualquier soporte con un cable, como las ménsulas.
+
+El hilo queda en la parte de abajo del soporte, así que pon el soporte con su base entre 0,75 y 3,75 bloques por encima del pantógrafo. Conduce muy bien (0,0001 Ω por bloque) y aguanta 1500 A, porque la viga tiene mucha más sección que un hilo. Puedes empalmarla con la catenaria normal en la boca del túnel: une la última ménsula con el primer soporte con un cable.
 
 ### El zigzag
 
@@ -203,8 +230,12 @@ También vale para la subestación, al revés: 18 vueltas en el lado de 250 V y 
 
 | Luz | Para qué | Tensión | Consumo | Receta |
 |---|---|---|---|---|
-| **Luz de posición** | Brilla y se ve de lejos, pero apenas ilumina | 120 V | 10 W | En columna: panel de cristal, bombilla de Power Grid, chapa de hierro (salen 2) |
-| **Faro de tren** | Haz hacia delante, hasta 32 bloques | 240 V | 120 W | Chapa, cristal, chapa / chapa, bombilla, chapa / cable de Power Grid abajo en el centro |
+| **Luz de posición** | Brilla y se ve de lejos, pero apenas ilumina | 120 V | 10 W | 2 paneles de cristal encima de 2 chapas de hierro (salen 2) |
+| **Faro de tren** | Haz hacia delante, hasta 32 bloques | 240 V | 120 W | Chapa, cristal, chapa / chapa, hueco, chapa / cable de Power Grid abajo en el centro |
+
+**La bombilla.** Las luces salen de la mesa **sin bombilla**: se ve el casquillo vacío detrás del cristal y no encienden. Clic derecho con una **bombilla de Power Grid** para ponerla. Clic derecho con la mano vacía la saca y te la devuelve. Si se funde por sobretensión, el cristal se ve negro por dentro: clic derecho con la mano vacía la tira, o directamente con una bombilla nueva la cambias. Si rompes la luz o la recoges con la llave de Create con una bombilla buena dentro, sale la bombilla también.
+
+![Fundida, con bombilla y sin bombilla](img/bombillas.png)
 
 **Conectarlas.** Dos cables a los bornes + y −, o un solo cable *cord* en cualquier parte de la luz. La polaridad da igual.
 

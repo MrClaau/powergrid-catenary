@@ -8,8 +8,9 @@ Trenes eléctricos de verdad para [Create: Power Grid](https://modrinth.com/mod/
 
 ## Qué añade
 
-- **Catenaria:** ménsulas, cable con péndolas y doble hilo, y zigzag.
-- **Pantógrafo** en 16 colores, que sigue el hilo y se pliega.
+- **Catenaria:** ménsulas, cable con péndolas y doble hilo, y zigzag. De cobre, o de hierro negro con ménsulas oscuras.
+- **Catenaria rígida** para túneles, colgada del techo.
+- **Pantógrafo** de un brazo o de rombo, en 16 colores, que sigue el hilo y se pliega.
 - **Tercer raíl** que se coloca con dos clics y sigue curvas, cuestas y desvíos, con un patín para el tren.
 - **Retorno por los raíles** con su resistencia.
 - **Transformador de techo** con las vueltas que tú elijas.
