@@ -1,4 +1,4 @@
-# Catenaria de Power Grid 0.11.2
+# Catenaria de Power Grid 0.14.0
 
 Minecraft 1.21.1, NeoForge, Power Grid 0.6.2, Create 6.0.x.
 
@@ -316,6 +316,39 @@ Es el que he usado en la prueba. Todo va en fila sobre el eje de la vía:
 - **Ménsulas** 6 bloques por encima de la vía, cada 20 bloques, en postes a 3 bloques del eje.
 
 Con 150 V va a 85 rpm y unos 9 bloques por segundo, y consume 1,39 A (208 W). Si sube la tensión, la velocidad sube con el cuadrado. Para ir en sentido contrario, cruza los dos cables del motor.
+
+### Señalización (ETCS, primera fase)
+
+Esta primera fase pone en la vía lo que un tren europeo leerá: señales luminosas, balizas y la LEU que las une. El equipo del tren (antena, EVC y pantalla en cabina) llega en la siguiente fase; de momento los trenes obedecen a las señales como a las de Create.
+
+| Pieza | Qué hace | Receta |
+|---|---|---|
+| **Cable de control** | Lleva números de 0 a 15 entre bornes de control. No sirve para corriente | Kelp seco, cable de cobre aislado, kelp seco → 4 |
+| **Señal luminosa** | Un panel de 1 × 2 bloques con luces grandes, que se ven de lejos. Corta el cantón y para los trenes, como la señal de Create | Chapas de hierro con cristal rojo, amarillo y lima en la columna central |
+| **LEU** | Lee lo que muestra una señal y se lo pasa a una baliza conmutable | Chapas de hierro, 2 tubos de electrones y un comparador |
+| **Baliza fija** | Dice siempre lo mismo: un límite de velocidad, inicio o fin de ETCS | Chapa, tinte amarillo, chapa / chapa de cobre debajo → 2 |
+| **Baliza conmutable** | Dice lo que le manda la LEU por el cable de control | Baliza fija + tubo de electrones |
+
+**La señal luminosa** se coloca como la de Create: haz clic con ella en la vía y luego en el sitio donde va, mirando en el sentido de la marcha. Funciona sola, no necesita la señal de Create.
+
+- **No trae poste:** ponle detrás una viga (*girder*) de Create, y sus dos soportes se agarran a ella. Así la subes a la altura que quieras.
+
+- **Necesita 120 V** entre sus bornes rojo (+) y azul (−), abajo por detrás. Gasta 20 W.
+- **La luz encendida brilla de día y de noche**, ilumina el suelo como una antorcha y tiene un halo de su color. Con *shaders* se ve como una luz más.
+- **Sin corriente se apaga, y una señal apagada es una parada:** retiene a los trenes igual que en rojo.
+- **Rojo** si el cantón de detrás está ocupado. **Amarillo** si está libre pero la señal siguiente está en rojo o apagada. **Verde** si las dos dejan pasar.
+- **Para saber qué muestra la siguiente**, une con cable de control su borne gris (salida, a un lado) con el borne verde (entrada, al otro lado) de esta.
+
+**Las balizas** se colocan como la señal: clic en la vía y luego junto a ella. En la vía aparecen dos cajas amarillas sobre las traviesas; el tren sabrá en qué sentido va por cuál pisa primero. El bloque de al lado es la caja de conexión.
+
+- **La fija** se configura con la llave: el mensaje y, si es un límite, la velocidad, de 10 en 10 km/h.
+- **La conmutable** necesita un cable de control desde una LEU. Sin él, o si la LEU se queda sin corriente, da el telegrama por defecto: parada. Es lo que haría una real.
+
+**La LEU** necesita 120 V y gasta 30 W. Tiene un solo borne de control, pero lee de un canal y escribe en otro, que eliges con la llave (de serie, 0 y 1). Así puedes llevar por el mismo cable lo que dice la señal y lo que va a la baliza.
+
+- **Canales:** un cable de control lleva 16 canales a la vez, como un cable de redstone de colores. Si dos bloques escriben en el mismo canal, gana el número más alto.
+- **El 0 es siempre lo más restrictivo.** Un cable cortado o sin nadie que escriba se lee como parada.
+- **Con las gafas** ves la tensión, el aspecto, el estado del cantón y lo que lee y envía cada bloque.
 
 ## Qué ley ves en cada sitio
 

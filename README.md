@@ -15,6 +15,7 @@ Trenes eléctricos de verdad para [Create: Power Grid](https://modrinth.com/mod/
 - **Retorno por los raíles** con su resistencia.
 - **Transformador de techo** con las vueltas que tú elijas.
 - **Luces de tren** de colores, y **mangueras** para pasar la corriente de un vagón a otro.
+- **Señalización ETCS (primera fase):** señales luminosas con corriente, LEU, balizas fijas y conmutables, y cable de control.
 - **Indicadores y mandos** de Loconautics para verlo y controlarlo todo desde la cabina.
 
 | | |
