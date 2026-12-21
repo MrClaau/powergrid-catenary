@@ -1,0 +1,183 @@
+package com.clau.catenary.balise;
+
+import com.clau.catenary.PowerGridCatenary;
+import com.clau.catenary.control.ControlNetworks;
+import com.clau.catenary.control.ControlNode;
+import com.clau.catenary.menu.BarMenu;
+import com.clau.catenary.menu.ChoiceMenu;
+import com.clau.catenary.menu.MenuSlot;
+import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
+import com.simibubi.create.content.trains.track.TrackTargetingBehaviour;
+import com.simibubi.create.foundation.blockEntity.behaviour.BehaviourType;
+import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import org.patryk3211.powergrid.electricity.base.ElectricBlockEntity;
+
+import java.util.Arrays;
+import java.util.List;
+
+/** See {@link BaliseBlock}. */
+public class BaliseBlockEntity extends ElectricBlockEntity implements ControlNode, IHaveGoggleInformation {
+    private static final BehaviourType<ChoiceMenu<?>> MESSAGE_MENU = new BehaviourType<>("powergrid_catenary_balise_message");
+    private static final BehaviourType<BarMenu> SPEED_MENU = new BehaviourType<>("powergrid_catenary_balise_speed");
+    private static final BehaviourType<BarMenu> CHANNEL_MENU = new BehaviourType<>("powergrid_catenary_balise_channel");
+    /** Speeds go in tens of km/h, from 10 to 320. */
+    public static final int SPEED_STEPS = 32, SPEED_STEP = 10;
+
+    public TrackTargetingBehaviour<BaliseEdgePoint> edgePoint;
+    private FixedMessage message = FixedMessage.SPEED;
+    private int speed = 7;
+    /** For a switchable one: the channel the LEU puts its message on, and what is there. */
+    private int channel = 1;
+    private int code;
+    private boolean wired;
+
+    public BaliseBlockEntity(BlockPos pos, BlockState state) {
+        super(PowerGridCatenary.BALISE_BE.get(), pos, state);
+        setLazyTickRate(10);
+    }
+
+    public boolean switchable() {
+        return ((BaliseBlock) getBlockState().getBlock()).switchable;
+    }
+
+    @Override
+    public void buildCircuit(CircuitBuilder builder) {
+        builder.setTerminalCount(switchable() ? 1 : 0);
+    }
+
+    @Override
+    public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
+        super.addBehaviours(behaviours);
+        edgePoint = new TrackTargetingBehaviour<>(this, PowerGridCatenary.BALISE_POINT);
+        behaviours.add(edgePoint);
+        if (switchable()) {
+            behaviours.add(new BarMenu("powergrid_catenary.menu.channel", this, CHANNEL_MENU, 0, new MenuSlot(0, () -> 1),
+                    ControlNetworks.CHANNELS - 1, 4, () -> channel, c -> {
+                channel = c;
+                notifyUpdate();
+            }, c -> String.valueOf(c + 1)));
+            return;
+        }
+        behaviours.add(new ChoiceMenu<>("powergrid_catenary.menu.message", this, MESSAGE_MENU, new MenuSlot(0, this::menus),
+                () -> Arrays.asList(FixedMessage.values()), () -> message, m -> {
+            message = m;
+            notifyUpdate();
+        }));
+        behaviours.add(new BarMenu("powergrid_catenary.menu.speed", this, SPEED_MENU, 1, new MenuSlot(1, this::menus),
+                SPEED_STEPS - 1, 4, () -> speed, s -> {
+            speed = s;
+            notifyUpdate();
+        }, s -> (s + 1) * SPEED_STEP + " km/h").onlyWhen(() -> message == FixedMessage.SPEED));
+    }
+
+    private int menus() {
+        return message == FixedMessage.SPEED ? 2 : 1;
+    }
+
+    @Override
+    public void initialize() {
+        super.initialize();
+        ControlNetworks.join(this);
+    }
+
+    @Override
+    public void invalidate() {
+        super.invalidate();
+        ControlNetworks.leave(this);
+    }
+
+    /** What it says now. */
+    public Telegram telegram() {
+        if (switchable())
+            return Telegram.ofLeu(code);
+        return new Telegram(message.kind, message == FixedMessage.SPEED ? (speed + 1) * SPEED_STEP : 0);
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (level.isClientSide)
+            return;
+        var point = edgePoint.getEdgePoint();
+        if (point != null)
+            point.telegram = telegram();
+    }
+
+    @Override
+    public void lazyTick() {
+        super.lazyTick();
+        if (!level.isClientSide && switchable())
+            sendData();
+    }
+
+    @Override
+    public int[] controlTerminals() {
+        return switchable() ? BaliseBlock.CONTROL : BaliseBlock.NONE;
+    }
+
+    @Override
+    public void emit(int terminal, int[] channels) {
+    }
+
+    @Override
+    public void receive(int terminal, int[] channels, int members) {
+        code = channels[channel];
+        wired = members > 1;
+    }
+
+    @Override
+    protected AABB createRenderBoundingBox() {
+        // The balises are drawn on the track, which may be some blocks away.
+        return new AABB(worldPosition).inflate(24);
+    }
+
+    @Override
+    protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+        super.write(tag, registries, clientPacket);
+        tag.putString("Message", message.name());
+        tag.putInt("Speed", speed);
+        tag.putInt("Channel", channel);
+        if (clientPacket) {
+            tag.putInt("Code", code);
+            tag.putBoolean("Wired", wired);
+        }
+    }
+
+    @Override
+    protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+        super.read(tag, registries, clientPacket);
+        message = Arrays.stream(FixedMessage.values()).filter(m -> m.name().equals(tag.getString("Message"))).findAny().orElse(FixedMessage.SPEED);
+        speed = tag.contains("Speed") ? Math.clamp(tag.getInt("Speed"), 0, SPEED_STEPS - 1) : 7;
+        channel = tag.contains("Channel") ? Math.clamp(tag.getInt("Channel"), 0, 15) : 1;
+        if (clientPacket) {
+            code = tag.getInt("Code");
+            wired = tag.getBoolean("Wired");
+        }
+    }
+
+    @Override
+    public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
+        tooltip.add(Component.literal("    ").append(telegram().describe()).withStyle(ChatFormatting.AQUA));
+        if (!edgePoint.hasValidTrack())
+            tooltip.add(line("no_track").withStyle(ChatFormatting.RED));
+        if (switchable()) {
+            if (!wired)
+                tooltip.add(line("no_cable").withStyle(ChatFormatting.GOLD));
+            else if (code == 0)
+                tooltip.add(line("no_leu").withStyle(ChatFormatting.GOLD));
+            tooltip.add(line("channel", channel + 1).withStyle(ChatFormatting.DARK_GRAY));
+        }
+        return true;
+    }
+
+    private static net.minecraft.network.chat.MutableComponent line(String key, Object... args) {
+        return Component.literal("     ").append(Component.translatable("powergrid_catenary.balise." + key, args));
+    }
+}

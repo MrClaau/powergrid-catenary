@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SYS",
+    " C "
+  ],
+  "key": {
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "Y": {
+      "tag": "c:dyes/yellow"
+    },
+    "C": {
+      "item": "create:copper_sheet"
+    }
+  },
+  "result": {
+    "id": "powergrid_catenary:fixed_balise",
+    "count": 2
+  }
+}
