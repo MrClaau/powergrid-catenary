@@ -46,7 +46,8 @@ public class PointsDemo {
     private static final boolean ON = "points".equals(System.getProperty("catenary.demo"));
     private static final int Y = -60;
     private static final BlockPos MACHINE = new BlockPos(-1, Y, 2), INDICATOR = new BlockPos(-3, Y + 2, 2), SIGN = new BlockPos(-8, Y + 2, 2),
-            DYNAMIC = new BlockPos(-13, Y + 2, 2), DMI = new BlockPos(0, Y + 1, -8), EVC = new BlockPos(2, Y, -8), ANTENNA = new BlockPos(-2, Y, -8);
+            DYNAMIC = new BlockPos(-13, Y + 2, 2), DMI = new BlockPos(0, Y + 1, -8), EVC = new BlockPos(2, Y, -8), ANTENNA = new BlockPos(-2, Y, -8),
+            DMI_TOP = new BlockPos(-1, Y + 1, -8), BALISE = new BlockPos(6, Y, -12), LIGHT = new BlockPos(8, Y, -12);
     private static boolean started;
     private static int ticks;
 
@@ -87,13 +88,14 @@ public class PointsDemo {
                 {new Vec3(-11.5, Y + 2.6, 1.2), new Vec3(-8, Y + 2.5, 2.5)},
                 {new Vec3(-16.5, Y + 2.6, 1.2), new Vec3(-13, Y + 2.5, 2.5)},
                 {new Vec3(-6.5, Y + 2.6, 1.2), new Vec3(-3, Y + 2.5, 2.5)},
-                {new Vec3(0.5, Y + 1.6, -10.6), new Vec3(0.5, Y + 1.5, -7.6)},
+                {new Vec3(0.5, Y + 2.0, -9.8), new Vec3(0.5, Y + 1.2, -8.4)},
                 {new Vec3(-17, Y + 5, -5), new Vec3(2, Y + 1, 5)},
                 {new Vec3(-6.5, Y + 2.6, 1.2), new Vec3(-3, Y + 2.5, 2.5)},
                 {new Vec3(-11.5, Y + 2.6, 1.2), new Vec3(-8, Y + 2.5, 2.5)},
                 {new Vec3(-16.5, Y + 2.6, 1.2), new Vec3(-13, Y + 2.5, 2.5)},
-                {new Vec3(0.5, Y + 1.6, -10.6), new Vec3(0.5, Y + 1.5, -7.6)},
+                {new Vec3(0.5, Y + 2.0, -9.8), new Vec3(0.5, Y + 1.2, -8.4)},
                 {new Vec3(-30, Y + 3, 1.5), new Vec3(0, Y + 2, 2.5)},
+                {new Vec3(-3.5, Y + 2.2, -11.5), new Vec3(0, Y + 1.3, -8)},
         };
         if (ticks == 100 + 30 * 4 + 26) {
             SpeedUnit.choose(SpeedUnit.MPH);
@@ -133,7 +135,9 @@ public class PointsDemo {
         BlockPos supply = new BlockPos(-6, Y, 6);
         level.setBlockAndUpdate(supply, ModdedBlocks.CREATIVE_VOLTAGE_SOURCE.get().defaultBlockState());
         ((CreativeSourceBlockEntity) level.getBlockEntity(supply)).setValue(120);
-        for (BlockPos load : new BlockPos[]{MACHINE, INDICATOR, DYNAMIC})
+        level.setBlockAndUpdate(BALISE, PowerGridCatenary.FIXED_BALISE.get().defaultBlockState().setValue(facing, Direction.WEST));
+        level.setBlockAndUpdate(LIGHT, PowerGridCatenary.LINE_SIGNAL.get().defaultBlockState().setValue(facing, Direction.WEST));
+        for (BlockPos load : new BlockPos[]{MACHINE, INDICATOR, DYNAMIC, LIGHT})
             for (int i = 0; i < 2; i++)
                 level.addFreshEntity(HangingWireEntity.create(level, new BlockWireEndpoint(supply, i), new BlockWireEndpoint(load, i),
                         new net.minecraft.world.item.ItemStack(ModdedItems.WIRE.get(), 32), null));
@@ -141,6 +145,11 @@ public class PointsDemo {
         for (int x = -3; x <= 3; x++)
             for (int y = Y; y <= Y + 2; y++)
                 level.setBlockAndUpdate(new BlockPos(x, y, -7), Blocks.LIGHT_GRAY_CONCRETE.defaultBlockState());
+        level.setBlockAndUpdate(DMI.below(), Blocks.LIGHT_GRAY_CONCRETE.defaultBlockState());
+        // A second screen in the upper half of its block, as it hangs under a shelf.
+        level.setBlockAndUpdate(DMI_TOP.above(), Blocks.LIGHT_GRAY_CONCRETE.defaultBlockState());
+        level.setBlockAndUpdate(DMI_TOP, PowerGridCatenary.DMI.get().defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH)
+                .setValue(com.clau.catenary.onboard.DmiBlock.HALF, net.minecraft.world.level.block.state.properties.Half.TOP));
         level.setBlockAndUpdate(DMI, PowerGridCatenary.DMI.get().defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH));
         level.setBlockAndUpdate(EVC, PowerGridCatenary.EVC.get().defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH));
         level.setBlockAndUpdate(ANTENNA, PowerGridCatenary.BALISE_ANTENNA.get().defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH));
@@ -156,8 +165,17 @@ public class PointsDemo {
         ((RouteIndicatorBlockEntity) level.getBlockEntity(INDICATOR)).link(MACHINE, be);
         ((DynamicSpeedSignBlockEntity) level.getBlockEntity(DYNAMIC)).link(MACHINE, be);
         ((DmiBlockEntity) level.getBlockEntity(DMI)).link(EVC, level.getBlockEntity(EVC));
+        ((DmiBlockEntity) level.getBlockEntity(DMI_TOP)).link(EVC, level.getBlockEntity(EVC));
         EvcBlockEntity evc = (EvcBlockEntity) level.getBlockEntity(EVC);
         evc.take(new Telegram(Telegram.Kind.ETCS_START, 0));
-        evc.take(new Telegram(Telegram.Kind.SPEED, 120));
+        // What a balise would tell of the line ahead: a switch, a limit of 80 and a signal at stop.
+        var balise = level.getBlockEntity(BALISE);
+        var btag = balise.saveWithoutMetadata(level.registryAccess());
+        btag.putInt("Speed", 7);
+        balise.loadWithComponents(btag, level.registryAccess());
+        evc.take(new Telegram(Telegram.Kind.SPEED, 120), java.util.List.of(
+                new com.clau.catenary.onboard.LookAhead.Target(com.clau.catenary.onboard.LookAhead.Kind.SWITCH, 140, MACHINE, false),
+                new com.clau.catenary.onboard.LookAhead.Target(com.clau.catenary.onboard.LookAhead.Kind.BALISE, 260, BALISE, true),
+                new com.clau.catenary.onboard.LookAhead.Target(com.clau.catenary.onboard.LookAhead.Kind.SIGNAL, 380, LIGHT, true)));
     }
 }

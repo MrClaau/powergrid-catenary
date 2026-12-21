@@ -274,7 +274,7 @@ public class InterlockingTests {
      * The antenna goes over a balise linked to a speed sign, the way it looks and the other way; the EVC takes the limit
      * from the first, warns and brakes over it, trips at a balise of stop, and does nothing when isolated.
      */
-    @GameTest(template = "line", timeoutTicks = 200, batch = "evc")
+    @GameTest(template = "line", timeoutTicks = 240, batch = "evc")
     public static void onboard(GameTestHelper t) {
         straightTrack(t);
         var player = t.makeMockPlayer(GameType.CREATIVE);
@@ -306,7 +306,8 @@ public class InterlockingTests {
             reader.sweep(second.spot().add(way.scale(1.5)).add(0, 1, 0), second.spot().subtract(way.scale(1.5)).add(0, 1, 0));
             t.assertTrue(unit.permitted() == 0, "read the wrong way, the limit is " + unit.permitted());
             reader.sweep(first.spot().subtract(way.scale(1.5)).add(0, 1, 0), first.spot().add(way.scale(1.5)).add(0, 1, 0));
-            System.out.printf("EVC after the balise: %s, permitted %s, enforced %s%n", unit.mode(), unit.permitted(), unit.enforced());
+            System.out.printf("EVC after the balise: %s, permitted %s, enforced %s; facing %s; ahead %s; shown %s%n", unit.mode(), unit.permitted(), unit.enforced(),
+                    first.facing(), com.clau.catenary.onboard.LookAhead.from(first), unit.shown());
             t.assertTrue(unit.permitted() == 80 && unit.enforced() == 80, "the limit is " + unit.permitted() + ", enforced " + unit.enforced());
             unit.supervise(84);
             t.assertTrue(unit.warning() && !unit.braking(), "at 84 km/h: warning " + unit.warning() + ", braking " + unit.braking());
@@ -331,6 +332,37 @@ public class InterlockingTests {
             unit.take(new Telegram(Telegram.Kind.STOP, 0));
             unit.supervise(100);
             t.assertTrue(unit.mode() == EvcBlockEntity.Mode.IS && !unit.braking(), "isolated it still acts: " + unit.mode());
+            edit(t, evc, tag -> tag.putString("Switch", "IN_SERVICE"));
+            // Further on: a balise of 30 km/h, and a light signal with no power, so at stop.
+            t.setBlock(new BlockPos(4, 1, 6), PowerGridCatenary.FIXED_BALISE.get().defaultBlockState().setValue(facing, Direction.WEST));
+            t.setBlock(new BlockPos(1, 1, 6), PowerGridCatenary.LINE_SIGNAL.get().defaultBlockState().setValue(facing, Direction.WEST));
+        });
+        t.runAtTickTime(54, () -> {
+            aim(t, new BlockPos(4, 1, 6), new BlockPos(4, 1, TRACK_Z));
+            edit(t, new BlockPos(4, 1, 6), tag -> tag.putInt("Speed", 5));
+            aim(t, new BlockPos(1, 1, 6), new BlockPos(1, 1, TRACK_Z));
+        });
+        t.runAtTickTime(80, () -> {
+            EvcBlockEntity unit = t.getBlockEntity(evc);
+            BaliseBlockEntity first = t.getBlockEntity(balise);
+            var ahead = com.clau.catenary.onboard.LookAhead.from(first);
+            System.out.println("LOOK AHEAD from the first balise: " + ahead);
+            var slow = ahead.stream().filter(x -> x.kind() == com.clau.catenary.onboard.LookAhead.Kind.BALISE).findFirst();
+            t.assertTrue(slow.isPresent() && Math.abs(slow.get().distance() - 6) < 1, "the balise ahead is not seen: " + ahead);
+            t.assertTrue(ahead.stream().anyMatch(x -> x.kind() == com.clau.catenary.onboard.LookAhead.Kind.SIGNAL), "the signal ahead is not seen: " + ahead);
+            unit.take(new Telegram(Telegram.Kind.CLEAR, 0));
+            unit.take(new Telegram(Telegram.Kind.SPEED, 80), ahead);
+            unit.supervise(50);
+            var shown = unit.shown();
+            int next = ((BaliseBlockEntity) t.getBlockEntity(new BlockPos(4, 1, 6))).telegram().speed();
+            System.out.printf("CURVE: permitted %s, enforced %s (curve to %s at %.1f: %.1f), shown %s%n", unit.permitted(), unit.enforced(),
+                    next, slow.get().distance(), EvcBlockEntity.curve(next, slow.get().distance()), shown);
+            t.assertTrue(shown.nextLimit() == next && shown.signal() == Aspect.OFF.ordinal() && shown.target() == 0, "the screen shows " + shown);
+            // The signal at stop 9 blocks on rules: the curve to it is lower than the one to the limit, down to the creep speed.
+            t.assertTrue(unit.lineLimit() == 80 && unit.permitted() == EvcBlockEntity.CREEP && unit.enforced() == EvcBlockEntity.CREEP,
+                    "permitted " + unit.permitted() + ", enforced " + unit.enforced());
+            t.assertTrue(unit.braking(), "at 50 km/h, so near a signal at stop, it does not brake");
+            t.assertTrue(Math.abs(EvcBlockEntity.curve(0, 100) - 42.6) < 0.5 && EvcBlockEntity.curve(80, 0) == 80, "curve " + EvcBlockEntity.curve(0, 100));
             t.succeed();
         });
     }

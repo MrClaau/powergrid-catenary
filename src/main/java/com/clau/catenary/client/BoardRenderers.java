@@ -2,6 +2,7 @@ package com.clau.catenary.client;
 
 import com.clau.catenary.onboard.DmiBlockEntity;
 import com.clau.catenary.onboard.EvcBlockEntity;
+import com.clau.catenary.onboard.LookAhead;
 import com.clau.catenary.speed.DynamicSpeedSignBlockEntity;
 import com.clau.catenary.speed.SpeedSign;
 import com.clau.catenary.speed.SpeedUnit;
@@ -25,7 +26,6 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
  * player sees the speeds in the unit he chose.
  */
 public final class BoardRenderers {
-    private static final ResourceLocation RING = ResourceLocation.fromNamespaceAndPath("powergrid_catenary", "textures/block/speed_ring_led.png");
     private static final ResourceLocation WHITE = ResourceLocation.withDefaultNamespace("textures/block/white_concrete.png");
 
     private BoardRenderers() {
@@ -81,16 +81,11 @@ public final class BoardRenderers {
             pose.pushPose();
             face(pose, sign, 8 / 16.0 - 0.004);
             double cy = 8 / 16.0;
-            if (lit) {
-                // A red ring of lamps and the number in white, as the screens of the lines with variable limits.
-                var ring = buffers.getBuffer(RenderType.eyes(RING));
-                rect(ring, pose, -6 / 16.0, cy - 6 / 16.0, 6 / 16.0, cy + 6 / 16.0, 0.001, 0xFFFFFFFF, LightTexture.FULL_BRIGHT);
-            }
             String number = String.valueOf(unit.of(kmh));
             boolean label = unit != SpeedUnit.KMH;
             int colour = lit ? (((DynamicSpeedSignBlockEntity) sign).reduced() ? 0xFFFFD040 : 0xFFFFFFFF) : 0xFF101010;
             int glow = lit ? LightTexture.FULL_BRIGHT : light;
-            text(font, pose, buffers, number, 0, cy + (label ? 0.5 / 16 : 0), number.length() > 2 ? 4.2 / 16 : 5 / 16.0, 7.5 / 16, colour, glow);
+            text(font, pose, buffers, number, 0, cy + (label ? 0.7 / 16 : 0), number.length() > 2 ? 4.2 / 16 : 5.5 / 16.0, 9 / 16.0, colour, glow);
             if (label)
                 text(font, pose, buffers, unit.symbol, 0, cy - 3.2 / 16, 1.6 / 16, 5 / 16.0, colour, glow);
             pose.popPose();
@@ -102,7 +97,28 @@ public final class BoardRenderers {
         }
     }
 
-    /** The screen in the cab: the speed, the highest speed allowed, the mode and a bar of the two. */
+    /**
+     * Turns the pose onto the slanted screen of the cab display: centred on it, looking up and towards the driver,
+     * with y going up the slope.
+     */
+    private static void slanted(PoseStack pose, BlockEntity be) {
+        pose.translate(0.5, 0, 0.5);
+        pose.mulPose(Axis.YP.rotationDegrees(-be.getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot() + 180));
+        pose.translate(-0.5, 0, -0.5);
+        pose.translate(0.5, 4.3 / 16 + com.clau.catenary.onboard.DmiBlock.lift(be.getBlockState()), 8.5 / 16);
+        // The screen leans back 22.5 degrees from flat, so its face looks 67.5 degrees up from the horizon.
+        pose.mulPose(Axis.XP.rotationDegrees(67.5f));
+        pose.translate(0, 0, -0.57 / 16);
+        pose.mulPose(Axis.YP.rotationDegrees(180));
+    }
+
+    private static final int GREY = 0xFF8090A0, PALE = 0xFFB0C0D0, RED = 0xFFFF4040, AMBER = 0xFFFFB020, GREEN = 0xFF40E060;
+
+    /**
+     * The screen in the cab, laid out as the DMI of ETCS with what LZB adds: the speed and the speed allowed now, the
+     * limit of the line, the next limit and how far it is, the braking curve to the nearest place to slow down, and the
+     * next signal and switch.
+     */
     public static class Dmi implements BlockEntityRenderer<DmiBlockEntity> {
         private final Font font;
 
@@ -110,42 +126,112 @@ public final class BoardRenderers {
             font = context.getFont();
         }
 
+        private void line(PoseStack pose, MultiBufferSource buffers, String text, double x, double y, double h, double w, int colour) {
+            text(font, pose, buffers, text, x, y, h, w, colour, LightTexture.FULL_BRIGHT);
+        }
+
+        private static String metres(double distance) {
+            return Math.round(distance) + " m";
+        }
+
         @Override
         public void render(DmiBlockEntity dmi, float partialTicks, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
             EvcBlockEntity evc = dmi.evc();
             int full = LightTexture.FULL_BRIGHT;
             pose.pushPose();
-            face(pose, dmi, 12 / 16.0 - 0.004);
+            slanted(pose, dmi);
+            double u = 1 / 16.0;
             if (evc == null) {
-                text(font, pose, buffers, Component.translatable("powergrid_catenary.dmi.no_evc").getString(), 0, 7.5 / 16, 1.2 / 16, 12 / 16.0, 0xFF808890, full);
+                line(pose, buffers, Component.translatable("powergrid_catenary.dmi.no_evc").getString(), 0, 0, 1.2 * u, 11 * u, GREY);
                 pose.popPose();
                 return;
             }
             SpeedUnit unit = SpeedUnit.current();
             var mode = evc.mode();
-            text(font, pose, buffers, mode.name(), -4.0 / 16, 2.9 / 16, 1.8 / 16, 4 / 16.0, mode == EvcBlockEntity.Mode.TR ? 0xFFFF4040 : 0xFFB0C0D0, full);
+            // Top row: the mode, and the brake when it acts.
+            line(pose, buffers, mode.name(), -5.2 * u, 4.9 * u, 1.3 * u, 3 * u, mode == EvcBlockEntity.Mode.TR ? RED : PALE);
+            if (evc.braking())
+                line(pose, buffers, "\u25A0", 5.6 * u, 4.9 * u, 1.3 * u, 2 * u, RED);
+            else if (evc.warning())
+                line(pose, buffers, "\u25B2", 5.6 * u, 4.9 * u, 1.3 * u, 2 * u, AMBER);
             if (mode == EvcBlockEntity.Mode.IS) {
                 pose.popPose();
                 return;
             }
             double speed = evc.speed();
-            int permitted = evc.permitted();
-            int enforced = evc.enforced();
-            int colour = evc.braking() ? 0xFFFF4040 : evc.warning() ? 0xFFFFA020 : 0xFFFFFFFF;
-            text(font, pose, buffers, String.valueOf(unit.of(speed)), 0, 9.5 / 16, 4.5 / 16, 10 / 16.0, colour, full);
-            text(font, pose, buffers, unit.symbol, 4.6 / 16, 7.1 / 16, 1.2 / 16, 4 / 16.0, 0xFFB0C0D0, full);
-            String limit = permitted > 0 ? "\u25B8 " + unit.of(permitted) : "\u25B8 --";
-            text(font, pose, buffers, limit, 0, 5.6 / 16, 1.7 / 16, 10 / 16.0, enforced >= 0 ? 0xFFFFFFFF : 0xFF8090A0, full);
-            if (evc.braking())
-                text(font, pose, buffers, "\u25A0", 4.0 / 16, 2.9 / 16, 1.8 / 16, 4 / 16.0, 0xFFFF4040, full);
-            // The bar: grey up to the limit, the speed over it in the colour of the warning.
-            var bar = buffers.getBuffer(RenderType.entityCutoutNoCull(WHITE));
-            double left = -6 / 16.0, right = 6 / 16.0, y0 = 3.9 / 16, y1 = 4.5 / 16;
-            double top = Math.max(permitted > 0 ? permitted * 1.25 : 0, Math.max(speed * 1.1, 40));
-            rect(bar, pose, left, y0, right, y1, 0.0005, 0xFF283040, full);
+            int permitted = evc.permitted(), enforced = evc.enforced(), lineLimit = evc.lineLimit();
+            var ahead = evc.shown();
+            int colour = evc.braking() ? RED : evc.warning() ? AMBER : 0xFFFFFFFF;
+
+            // Left: the speed, large, and under it the speed allowed now, braking curve included.
+            line(pose, buffers, String.valueOf(unit.of(speed)), -3 * u, 2.0 * u, 3.4 * u, 7 * u, colour);
+            line(pose, buffers, unit.symbol, -3 * u, -0.4 * u, 0.9 * u, 4 * u, GREY);
+            line(pose, buffers, permitted > 0 ? "\u25B8 " + unit.of(permitted) : "\u25B8 --", -3 * u, -1.9 * u, 1.4 * u, 7 * u,
+                    enforced >= 0 ? 0xFFFFFFFF : GREY);
+
+            // Right: the limit of the line on a white board, as the boards by the track, and under it the next one.
+            double rx = 4.2 * u, ry = 2.4 * u;
+            if (lineLimit > 0) {
+                rect(buffers.getBuffer(RenderType.entityCutoutNoCull(WHITE)), pose, rx - 2.2 * u, ry - 2.2 * u, rx + 2.2 * u, ry + 2.2 * u, -0.002, 0xFF181818, full);
+                rect(buffers.getBuffer(RenderType.entityCutoutNoCull(WHITE)), pose, rx - 1.8 * u, ry - 1.8 * u, rx + 1.8 * u, ry + 1.8 * u, -0.001, 0xFFECECE6, full);
+                line(pose, buffers, String.valueOf(unit.of(lineLimit)), rx, ry, 1.8 * u, 3.2 * u, 0xFF101010);
+            } else
+                line(pose, buffers, "--", rx, ry, 1.6 * u, 3 * u, GREY);
+            if (ahead.nextLimit() >= 0) {
+                line(pose, buffers, (ahead.nextLimit() < lineLimit || lineLimit == 0 ? "\u2193" : "\u2191") + unit.of(ahead.nextLimit()), rx, -0.6 * u, 1.3 * u, 4 * u, AMBER);
+                line(pose, buffers, metres(ahead.limitDistance()), rx, -1.9 * u, 0.9 * u, 4 * u, PALE);
+            }
+
+            // The braking curve of LZB: a bar as long as the way to the target, which shrinks as the train comes near.
+            double left = -6.4 * u, right = 6.4 * u, y0 = -4.0 * u, y1 = -3.4 * u;
+            rect(buffers.getBuffer(RenderType.entityCutoutNoCull(WHITE)), pose, left, y0, right, y1, 0.0005, 0xFF283040, full);
+            if (ahead.target() >= 0) {
+                double share = Math.min(1, ahead.targetDistance() / LookAhead.REACH);
+                rect(buffers.getBuffer(RenderType.entityCutoutNoCull(WHITE)), pose, left, y0, left + (right - left) * share, y1, 0.001, ahead.target() == 0 ? 0xFFD03030 : 0xFFD09020, full);
+                String label = (ahead.target() == 0 ? "0" : String.valueOf(unit.of(ahead.target()))) + "  " + metres(ahead.targetDistance());
+                line(pose, buffers, label, 0, -4.8 * u, 0.85 * u, 10 * u, PALE);
+            }
+            // The speed against the speed allowed.
+            double top = Math.max(lineLimit > 0 ? lineLimit * 1.25 : 0, Math.max(speed * 1.1, Math.max(permitted * 1.1, 40)));
+            double b0 = -2.9 * u, b1 = -2.6 * u;
+            rect(buffers.getBuffer(RenderType.entityCutoutNoCull(WHITE)), pose, left, b0, right, b1, 0.0005, 0xFF283040, full);
             if (permitted > 0)
-                rect(bar, pose, left, y0, left + (right - left) * permitted / top, y1, 0.001, 0xFF607080, full);
-            rect(bar, pose, left, y0 + 0.1 / 16, left + (right - left) * Math.min(1, speed / top), y1 - 0.1 / 16, 0.0015, colour, full);
+                rect(buffers.getBuffer(RenderType.entityCutoutNoCull(WHITE)), pose, left, b0, left + (right - left) * permitted / top, b1, 0.001, 0xFF607080, full);
+            rect(buffers.getBuffer(RenderType.entityCutoutNoCull(WHITE)), pose, left, b0 + 0.08 * u, left + (right - left) * Math.min(1, speed / top), b1 - 0.08 * u, 0.0015, colour, full);
+
+            // The next signal and switch, if the balises told of them.
+            double sy = 4.9 * u;
+            if (ahead.signal() >= 0) {
+                int lamp = switch (com.clau.catenary.signal.Aspect.values()[ahead.signal()]) {
+                    case CLEAR -> GREEN;
+                    case CAUTION -> AMBER;
+                    case STOP -> RED;
+                    case OFF -> GREY;
+                };
+                line(pose, buffers, "\u25CF", -2 * u, sy, 1.3 * u, 2 * u, lamp);
+                line(pose, buffers, metres(ahead.signalDistance()), 0 * u, sy, 0.9 * u, 3 * u, PALE);
+            }
+            if (ahead.route() >= 0) {
+                var route = com.clau.catenary.interlocking.Route.values()[ahead.route()];
+                // As the route indicator draws it: a stem, and from it a stroke straight on or slanted to its side.
+                double x = 2.4 * u, base = sy - 0.6 * u, w = 0.13 * u;
+                if (route == com.clau.catenary.interlocking.Route.OFF)
+                    line(pose, buffers, "-", x, sy, 1.2 * u, 2 * u, GREY);
+                else {
+                    rect(buffers.getBuffer(RenderType.entityCutoutNoCull(WHITE)), pose, x - w, base, x + w, base + 0.5 * u, 0.001, 0xFFFFFFFF, full);
+                    pose.pushPose();
+                    pose.translate(x, base + 0.5 * u, 0);
+                    double angle = switch (route) {
+                        case LEFT -> 35;
+                        case RIGHT -> -35;
+                        default -> 0;
+                    };
+                    pose.mulPose(Axis.ZP.rotationDegrees((float) angle));
+                    rect(buffers.getBuffer(RenderType.entityCutoutNoCull(WHITE)), pose, -w, 0, w, 0.75 * u, 0.001, 0xFFFFFFFF, full);
+                    pose.popPose();
+                }
+                line(pose, buffers, metres(ahead.routeDistance()), 4.2 * u, sy, 0.9 * u, 2.6 * u, PALE);
+            }
             pose.popPose();
         }
     }

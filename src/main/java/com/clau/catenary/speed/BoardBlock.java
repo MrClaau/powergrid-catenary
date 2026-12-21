@@ -14,13 +14,13 @@ import org.patryk3211.powergrid.electricity.base.TerminalBoundingBox;
 /** A lit board by the track, hung on a girder like the {@link MountedBlock}s, with its supply at the back. */
 public abstract class BoardBlock extends HorizontalElectricBlock {
     private static final TerminalBoundingBox[] TERMINALS = {
-            new TerminalBoundingBox(IDecoratedTerminal.POSITIVE, 2, 1.5, 9.5, 4, 3.5, 11).withColor(IDecoratedTerminal.RED),
-            new TerminalBoundingBox(IDecoratedTerminal.NEGATIVE, 12, 1.5, 9.5, 14, 3.5, 11).withColor(IDecoratedTerminal.BLUE)
+            new TerminalBoundingBox(IDecoratedTerminal.POSITIVE, 2, 1.5, 10.5, 4, 3.5, 11.5).withColor(IDecoratedTerminal.RED),
+            new TerminalBoundingBox(IDecoratedTerminal.NEGATIVE, 12, 1.5, 10.5, 14, 3.5, 11.5).withColor(IDecoratedTerminal.BLUE)
     };
 
     protected BoardBlock(Properties properties) {
         super(properties);
-        setTerminalCollection(horizontalNorthTerminals(this, TERMINALS, box(1, 1, 8, 15, 15, 12)));
+        setTerminalCollection(horizontalNorthTerminals(this, TERMINALS, box(1, 1, 5, 15, 15.5, 12)));
     }
 
     @Override

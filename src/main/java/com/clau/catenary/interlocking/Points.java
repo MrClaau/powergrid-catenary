@@ -19,6 +19,7 @@ public final class Points {
     }
 
     private static final Map<Object, List<Closed>> BY_MACHINE = new ConcurrentHashMap<>();
+    private static final Map<TrackNodeLocation, net.minecraft.core.BlockPos> MACHINES = new ConcurrentHashMap<>();
 
     private Points() {
     }
@@ -29,6 +30,19 @@ public final class Points {
             BY_MACHINE.remove(machine);
         else
             BY_MACHINE.put(machine, List.copyOf(closed));
+    }
+
+    /** Which machine works a fork, so that a train can be told where it goes. */
+    public static void machine(TrackNodeLocation fork, net.minecraft.core.BlockPos machine) {
+        MACHINES.put(fork, machine.immutable());
+    }
+
+    public static void forget(net.minecraft.core.BlockPos machine) {
+        MACHINES.values().removeIf(machine::equals);
+    }
+
+    public static net.minecraft.core.BlockPos machineAt(TrackNodeLocation fork) {
+        return MACHINES.get(fork);
     }
 
     /** Whether a train going along one edge can go on to the next. */

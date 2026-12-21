@@ -102,7 +102,7 @@ public class AntennaBlockEntity extends SmartBlockEntity implements Linkable, IH
         count++;
         var unit = evc();
         if (unit != null)
-            unit.take(balise.telegram());
+            unit.take(balise.telegram(), LookAhead.from(balise));
     }
 
     @Override

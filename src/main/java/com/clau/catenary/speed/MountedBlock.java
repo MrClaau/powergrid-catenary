@@ -15,7 +15,7 @@ import static net.minecraft.world.level.block.Block.box;
  */
 public final class MountedBlock {
     /** A board one block square, with its face to the north and its brackets to the south. */
-    public static final VoxelShaper BOARD = VoxelShaper.forHorizontal(box(1, 1, 8, 15, 15, 12), Direction.NORTH);
+    public static final VoxelShaper BOARD = VoxelShaper.forHorizontal(box(1, 1, 5, 15, 15.5, 12), Direction.NORTH);
 
     private MountedBlock() {
     }

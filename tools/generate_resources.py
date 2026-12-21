@@ -861,16 +861,9 @@ def disc(fill,ring,ringw=1.7,edge=None):
             else: row.append(fill+(255,))
         px.append(row)
     return px
-raw_png(R+f'assets/{N}/textures/block/speed_sign_face.png',disc((236,236,232),(196,32,30)))
-led=[]
-for y in range(16):
-    row=[]
-    for x in range(16):
-        r=math.hypot(x-7.5,y-7.5)
-        on=6.2<r<7.6 and (x+y)%2==0
-        row.append((255,52,40,255) if on else (60,8,6,255) if 6.2<r<7.6 else (0,0,0,255))
-    led.append(row)
-raw_png(R+f'assets/{N}/textures/block/speed_ring_led.png',led)
+# a white board with a black line round it, as the speed boards of the railways
+sface=[[((24,24,26) if x in (2,13) and 2<=y<=13 or y in (2,13) and 2<=x<=13 else (236,236,230))+(255,) for x in range(16)] for y in range(16)]
+raw_png(R+f'assets/{N}/textures/block/speed_sign_face.png',sface)
 screen=[]
 for y in range(16):
     row=[]
@@ -898,18 +891,19 @@ raw_png(R+f'assets/{N}/textures/block/point_machine_case.png',plate((92,96,88),5
 btex={**stex,"face":f"{N}:block/speed_sign_face","screen":f"{N}:block/led_screen","dmi":f"{N}:block/dmi_screen","evc":f"{N}:block/evc_front",
   "machine":f"{N}:block/point_machine_case","dot":"minecraft:block/white_concrete","particle":f"{N}:block/signal_case"}
 def brackets(): return [el([6,y,9.5],[10,y+2.5,20],"#bracket") for y in (3,10.5)]+[el([4,y-0.5,19.4],[12,y+3,20],"#bracket") for y in (3,10.5)]
-fixed_sign=[face([1,1,8],[15,15,8.5],"#bracket","#face"),el([2.5,2.5,8.5],[13.5,13.5,9.5],"#bracket")]+brackets()
-for e in fixed_sign[:1]:
-    e["faces"]["south"]={"texture":"#bracket","uv":[0,0,14,14]}
-board=[face([1,1,8],[15,15,9.5],"#case","#screen"),el([2.5,2.5,9.5],[13.5,13.5,10.5],"#case")]+brackets()+\
-  [el([2,1.5,9.5],[4,3.5,11],"#copper"),el([12,1.5,9.5],[14,3.5,11],"#copper")]
+# every board sits in a case: a box with a frame round the face and a hood over it against the sun
+def housing(): return [el([1,1,6],[2,14,8],"#case"),el([14,1,6],[15,14,8],"#case"),el([2,1,6.5],[14,2,8],"#case"),
+    el([0.5,14,5],[15.5,15.5,8],"#case"),el([1,1,8.5],[15,15,11],"#case")]
+fixed_sign=[face([1,1,8],[15,15,8.5],"#case","#face")]+housing()+brackets()
+board=[face([1,1,8],[15,15,8.5],"#case","#screen")]+housing()+brackets()+\
+  [el([2,1.5,10.5],[4,3.5,11.5],"#copper"),el([12,1.5,10.5],[14,3.5,11.5],"#copper")]
 def dots(route):
     pts=[]
     if route=="straight": pts=[(8,3+2*i) for i in range(6)]
     elif route in ("left","right"):
         # straight up from the bottom, then slanting; the left is the +x side, as the driver who faces the board sees it
         sx=1 if route=="left" else -1
-        pts=[(8,3),(8,5)]+[(8+sx*1.4*i,5+1.75*i) for i in range(1,5)]+[(8+sx*6.4,12.4)]
+        pts=[(8,3),(8,5)]+[(8+sx*1.2*i,5+1.6*i) for i in range(1,5)]+[(8+sx*5.2,12)]
     out=[]
     for x,y in pts:
         e=el([x-0.75,y-0.75,7.85],[x+0.75,y+0.75,8.0],"#dot"); e["shade"]=False; e["neoforge_data"]={"block_light":15,"sky_light":15}
@@ -919,16 +913,29 @@ machine=[el([1,0,3],[15,6,13],"#machine"),el([0.5,6,2.5],[15.5,7,13.5],"#bracket
   el([3,7,4],[5,9,6],"#copper"),el([11,7,4],[13,9,6],"#copper"),el([7,7,4],[9,9,6],"#copper"),el([2,1,2.8],[5,4,3],"#yellow"),el([11,1,2.8],[14,4,3],"#yellow")]
 antenna=[el([2,12,2],[14,13,14],"#black"),el([3,13,3],[13,14.5,13],"#case"),el([5,14.5,5],[11,16,11],"#bracket")]
 evc=[face([2,0,4],[14,12,14],"#case","#evc"),el([2.5,12,4.5],[13.5,12.5,13.5],"#bracket")]
-dmi=[face([1,1,12],[15,14,16],"#case","#dmi"),el([0.5,0.5,15.5],[15.5,14.5,16],"#case")]
+# the cab screen lies low and slanted on the desk, so that it does not hide the line ahead
+dmi_plate=el([1,3.8,1.5],[15,4.8,15.5],"#case"); dmi_plate["faces"]["up"]={"texture":"#dmi","uv":[0,0,16,16]}
+dmi_plate["rotation"]={"origin":[8,4.3,8.5],"axis":"x","angle":-22.5}
+# a wedge no higher than half a block: a foot, steps kept under the slope, and the slanted screen
+dmi=[el([1,0,1.5],[15,1,15.5],"#case"),el([1.5,1,6],[14.5,2.5,15.5],"#case"),el([1.5,2.5,10],[14.5,4,15.5],"#case"),el([1.5,4,13.5],[14.5,5.5,15.5],"#case"),dmi_plate]
+def lifted(elements,dy):
+    out=json.loads(json.dumps(elements))
+    for e in out:
+        e["from"][1]+=dy; e["to"][1]+=dy
+        if "rotation" in e: e["rotation"]["origin"][1]+=dy
+    return out
+w(f'assets/{N}/models/block/dmi_top.json',{"parent":"minecraft:block/block","render_type":"minecraft:cutout","textures":btex,"elements":lifted(dmi,8)})
 blocks15={"speed_sign":fixed_sign,"dynamic_speed_sign":board,"point_machine":machine,"balise_antenna":antenna,"evc":evc,"dmi":dmi}
 for k,e in blocks15.items():
     w(f'assets/{N}/models/block/{k}.json',{"parent":"minecraft:block/block","render_type":"minecraft:cutout","textures":btex,"elements":e})
     w(f'assets/{N}/models/item/{k}.json',{"parent":f"{N}:block/{k}"})
+    if k=="dmi": continue
     w(f'assets/{N}/blockstates/{k}.json',{"variants":{f"facing={d}":({"model":f"{N}:block/{k}","y":y} if y else {"model":f"{N}:block/{k}"}) for d,y in (("north",0),("east",90),("south",180),("west",270))}})
 for r in ("off","straight","left","right"):
     w(f'assets/{N}/models/block/route_indicator_{r}.json',{"parent":"minecraft:block/block","render_type":"minecraft:cutout","textures":btex,"elements":board+dots(r)})
 w(f'assets/{N}/models/item/route_indicator.json',{"parent":f"{N}:block/route_indicator_left"})
 w(f'assets/{N}/blockstates/route_indicator.json',{"variants":{f"facing={d},route={r}":({"model":f"{N}:block/route_indicator_{r}","y":y} if y else {"model":f"{N}:block/route_indicator_{r}"}) for r in ("off","straight","left","right") for d,y in (("north",0),("east",90),("south",180),("west",270))}})
+w(f'assets/{N}/blockstates/dmi.json',{"variants":{f"facing={d},half={h}":({"model":f"{N}:block/dmi"+("_top" if h=="top" else ""),"y":y} if y else {"model":f"{N}:block/dmi"+("_top" if h=="top" else "")}) for h in ("bottom","top") for d,y in (("north",0),("east",90),("south",180),("west",270))}})
 for k in [*blocks15,"route_indicator"]:
     w(f'data/{N}/loot_table/blocks/{k}.json',{"type":"minecraft:block","pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":f"{N}:{k}"}],"conditions":[{"condition":"minecraft:survives_explosion"}]}]})
 # the linker: an iron sheet with a tube on top, drawn as an item

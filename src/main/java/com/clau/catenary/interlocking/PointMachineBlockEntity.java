@@ -165,6 +165,7 @@ public class PointMachineBlockEntity extends LinesideBlockEntity implements com.
         Route.Setting open = moving > 0 ? other(position) : position;
         var shut = junction.branch(other(open));
         Points.set(key(), List.of(new Points.Closed(junction.fork().getLocation(), shut.next().getLocation())));
+        Points.machine(junction.fork().getLocation(), worldPosition);
     }
 
     private Object key() {
@@ -200,8 +201,10 @@ public class PointMachineBlockEntity extends LinesideBlockEntity implements com.
     @Override
     public void remove() {
         super.remove();
-        if (level != null && !level.isClientSide)
+        if (level != null && !level.isClientSide) {
             Points.set(key(), List.of());
+            Points.forget(worldPosition);
+        }
     }
 
     @Override
