@@ -26,6 +26,8 @@ public final class CatenaryClient {
         event.registerEntityRenderer(PowerGridCatenary.THIRD_RAIL_ENTITY.get(), ThirdRailRenderer::new);
         event.registerBlockEntityRenderer(PowerGridCatenary.TRAIN_LIGHT_BE.get(), TrainLightRenderer::new);
         event.registerBlockEntityRenderer(PowerGridCatenary.JUMPER_BE.get(), JumperRenderer::new);
+        event.registerBlockEntityRenderer(PowerGridCatenary.LINE_SIGNAL_BE.get(), SignalRenderers.Lamps::new);
+        event.registerBlockEntityRenderer(PowerGridCatenary.BALISE_BE.get(), SignalRenderers.Balises::new);
     }
 
     @SubscribeEvent

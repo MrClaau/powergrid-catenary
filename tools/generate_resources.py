@@ -130,7 +130,7 @@ for y in range(16):
 raw=b''.join(b'\0'+bytes(v for p in row for v in p) for row in px)
 def ch(t,d): return struct.pack('>I',len(d))+t+d+struct.pack('>I',zlib.crc32(t+d))
 os.makedirs(R+f'assets/{N}/textures/item',exist_ok=True)
-open(R+f'assets/{N}/textures/item/contact_wire.png','wb').write(b'\x89PNG\r\n\x1a\n'+ch(b'IHDR',struct.pack('>IIBBBBB',16,16,8,6,0,0,0))+ch(b'IDAT',zlib.compress(raw))+ch(b'IEND',b''))
+open(R+f'assets/{N}/textures/item/contact_wire.png','wb').write(b'\x89PNG\r\n\x1a\n'+ch(b'IHDR',struct.pack('>IIBBBBB',len(px[0]),len(px),8,6,0,0,0))+ch(b'IDAT',zlib.compress(raw))+ch(b'IEND',b''))
 # a messenger wire in a curve, droppers and the two contact wires
 qx=[[(0,0,0,0)]*16 for _ in range(16)]
 for x in range(16):
@@ -139,7 +139,7 @@ for x in (3,7,12):
     for y in range(3+round(5*(1-((x-7.5)/7.5)**2)),12): qx[y][x]=(130,130,134,255)
 for x in range(16): qx[12][x]=(232,146,104,255); qx[14][x]=(196,108,74,255)
 raw=b''.join(b'\0'+bytes(v for p in row for v in p) for row in qx)
-open(R+f'assets/{N}/textures/item/catenary_wire.png','wb').write(b'\x89PNG\r\n\x1a\n'+ch(b'IHDR',struct.pack('>IIBBBBB',16,16,8,6,0,0,0))+ch(b'IDAT',zlib.compress(raw))+ch(b'IEND',b''))
+open(R+f'assets/{N}/textures/item/catenary_wire.png','wb').write(b'\x89PNG\r\n\x1a\n'+ch(b'IHDR',struct.pack('>IIBBBBB',len(px[0]),len(px),8,6,0,0,0))+ch(b'IDAT',zlib.compress(raw))+ch(b'IEND',b''))
 # lights: a marker and a headlight, with a lens for each colour
 colors=[("white",(244,248,255),"white","White","blanca","blanco"),("warm",(255,192,112),"yellow","Warm","cálida","cálido"),("orange",(255,122,30),"orange","Orange","naranja","naranja"),("red",(255,32,20),"red","Red","roja","rojo"),("green",(48,255,80),"green","Green","verde","verde"),("blue",(48,96,255),"blue","Blue","azul","azul"),("purple",(176,80,255),"purple","Purple","morada","morado")]
 def png(path,n,f):
@@ -437,7 +437,55 @@ icons=["""
 ...........###..
 ..........#####.
 ...........###..
-.........#######"""]
+.........#######""","""
+................
+................
+.....######.....
+....#......#....
+...#..#..#..#...
+..#...#..#...#..
+..#...#..#...#..
+..#...#..#...#..
+..#...#..#...#..
+..#...#..#...#..
+..#...#..#...#..
+...#..#..#..#...
+....#......#....
+.....######.....
+................
+................""","""
+................
+.##############.
+.#............#.
+.#.##########.#.
+.#.#..........#.
+.#.#..........#.
+.#.#######....#.
+.#.#..........#.
+.#.#..........#.
+.#.##########.#.
+.#............#.
+.##############.
+.......##.......
+.......##.......
+.......##.......
+.....######.....""","""
+................
+.##############.
+.#............#.
+.#.##########.#.
+.#.#..........#.
+.#.#.#....#...#.
+.#.#######.#..#.
+.#.#.....#..#.#.
+.#.#....#....##.
+.#.##########.#.
+.#............#.
+.##############.
+.......##.......
+.......##.......
+.......##.......
+.....######....."""]
 icons=[g.strip("\n").split("\n") for g in icons]
 assert all(len(g)==16 and all(len(r)==16 for r in g) for g in icons)
 os.makedirs(R+f"assets/{N}/textures/gui",exist_ok=True)
@@ -489,7 +537,7 @@ for k,e,v in (("third_rail.help","Click beside a track, then farther along it","
 def raw_png(path,px):
     os.makedirs(os.path.dirname(path),exist_ok=True)
     raw=b''.join(b'\0'+bytes(v for p in row for v in p) for row in px)
-    open(path,'wb').write(b'\x89PNG\r\n\x1a\n'+ch(b'IHDR',struct.pack('>IIBBBBB',16,16,8,6,0,0,0))+ch(b'IDAT',zlib.compress(raw))+ch(b'IEND',b''))
+    open(path,'wb').write(b'\x89PNG\r\n\x1a\n'+ch(b'IHDR',struct.pack('>IIBBBBB',len(px[0]),len(px),8,6,0,0,0))+ch(b'IDAT',zlib.compress(raw))+ch(b'IEND',b''))
 def speckle(shades): return [[shades[[0,1,0,2,0,1,3,2][(x*7+y*13+x*y*3)%8]]+(255,) for x in range(16)] for y in range(16)]
 def wire_icon(mess,light,dark,dropper=(130,130,134)):
     icon=[[(0,0,0,0)]*16 for _ in range(16)]
@@ -561,3 +609,159 @@ for P in ("pantograph","diamond_pantograph"):
   w(f'assets/{N}/models/item/{P}.json',{"parent":f"{N}:item/{P}_white","overrides":[{"predicate":{f"{N}:color":i/16-.01},"model":f"{N}:item/{P}_{c}"} for i,c in enumerate(DYES) if i]})
   w(f'assets/{N}/blockstates/{P}.json',{"variants":{f"color={c},facing={d}":({"model":f"{N}:block/{P}_{c}","y":y} if y else {"model":f"{N}:block/{P}_{c}"}) for c in DYES for d,y in (("north",0),("east",90),("south",180),("west",270))}})
   w(f'data/{N}/loot_table/blocks/{P}.json',{"type":"minecraft:block","pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":f"{N}:{P}","functions":[{"function":"minecraft:copy_state","block":f"{N}:{P}","properties":["color"]}]}],"conditions":[{"condition":"minecraft:survives_explosion"}]}]})
+
+# signalling: a control cable, a light signal, the LEU and the two balises
+def coil(base,stripe):
+    px=[[(0,0,0,0)]*16 for _ in range(16)]
+    for y in range(16):
+        for x in range(16):
+            d=math.hypot(x-7.5,y-7.5)
+            if 4.2<d<7.2: px[y][x]=(stripe if (x+y)%5==0 else base)+(255,)
+            elif 2.6<d<4.2 and x>7: px[y][x]=tuple(max(0,c-18) for c in base)+(255,)
+    return px
+raw_png(R+f'assets/{N}/textures/item/control_cable.png',coil((54,56,60),(70,160,90)))
+w(f'assets/{N}/models/item/control_cable.json',{"parent":"minecraft:item/generated","textures":{"layer0":f"{N}:item/control_cable"}})
+# thin, and it burns at once if it is made to carry power
+w(f'data/{N}/powergrid/wire_types/control_cable.json',{"resistancePerItem":0.05,"itemsPerMeter":0.5,"maximumLength":32.0,"thermalMass":0.3,"maximumCurrent":5.0,"texture":"powergrid:textures/special/insulated_wire.png","horizontalCoefficient":1.01,"verticalCoefficient":1.05,"wireThickness":0.045,"colorable":True,"cord":False,"insulated":True})
+rec('control_cable',["KCK"],{"K":"minecraft:dried_kelp","C":"powergrid:insulated_copper_wire"},'control_cable',4)
+# the lenses: round, with the rings of a Fresnel lens; dark glass when off, a bright lamp with a hot centre when lit
+LAMPS={"red":(235,40,25),"yellow":(255,185,30),"green":(40,225,95)}
+def lens_px(rgb,on):
+    px=[]
+    for y in range(16):
+        row=[]
+        for x in range(16):
+            r=math.hypot(x-7.5,y-7.5)
+            if r>7.6: row.append((0,0,0,0)); continue
+            d=r/7.5; ring=1 if int(r)%2==0 else 0
+            if on:
+                k=max(0,1-d)**0.6; c=[min(255,int(v*(0.62+0.38*k)+(255-v)*k*k*0.85+ring*10)) for v in rgb]
+            else:
+                k=0.2+0.1*max(0,1-d)+0.05*ring; c=[int(v*k)+10 for v in rgb]
+                if 2<=x<=4 and 3<=y<=5 and (x+y)%2==0: c=[min(255,v+60) for v in c]
+            if r>6.6: c=[int(v*0.7) for v in c]
+            row.append(tuple(c)+(255,))
+        px.append(row)
+    return px
+for c,rgb in LAMPS.items():
+    raw_png(R+f'assets/{N}/textures/block/signal_lamp_{c}.png',lens_px(rgb,False))
+    raw_png(R+f'assets/{N}/textures/block/signal_lamp_{c}_on.png',lens_px(rgb,True))
+# the halo around a lit lamp: black adds nothing, so it fades out to black
+for c,rgb in LAMPS.items():
+    glow=[]
+    for y in range(32):
+        row=[]
+        for x in range(32):
+            r=math.hypot(x-15.5,y-15.5)/15.5; k=max(0,1-r)**1.5*0.9
+            row.append(tuple(int(v*k) for v in rgb)+(255,))
+        glow.append(row)
+    raw_png(R+f'assets/{N}/textures/block/signal_glow_{c}.png',glow)
+import random
+rnd=random.Random(7)
+def plate(base,var,border=None,top=None,rivets=None):
+    px=[]
+    for y in range(16):
+        row=[]
+        for x in range(16):
+            n=rnd.randint(-var,var); c=[max(0,min(255,v+n)) for v in base]
+            if border and (x in (0,15) or y in (0,15)): c=list(border)
+            if top and y==1 and 0<x<15: c=list(top)
+            if rivets and (x,y) in ((2,2),(13,2),(2,13),(13,13)): c=list(rivets)
+            if rivets and (x,y) in ((3,3),(14,3),(3,14),(14,14)): c=[max(0,v-12) for v in base]
+            row.append(tuple(c)+(255,))
+        px.append(row)
+    return px
+raw_png(R+f'assets/{N}/textures/block/signal_case.png',plate((44,46,50),4,(28,29,32),(62,64,68),(92,94,98)))
+raw_png(R+f'assets/{N}/textures/block/signal_board.png',plate((24,25,27),3))
+raw_png(R+f'assets/{N}/textures/block/signal_bracket.png',plate((146,149,152),9,(112,114,118)))
+# a round bezel around each lens, with its edge catching the light
+rim=[]
+for y in range(16):
+    row=[]
+    for x in range(16):
+        r=math.hypot(x-7.5,y-7.5)
+        if r>7.8 or r<6.0: row.append((0,0,0,0))
+        else:
+            c=(78,80,85) if (r<6.8 and y<8) else (36,37,41) if r<6.8 else (52,54,58)
+            row.append(c+(255,))
+    rim.append(row)
+raw_png(R+f'assets/{N}/textures/block/signal_rim.png',rim)
+stex={**tex,"mast":"minecraft:block/gray_concrete","black":"minecraft:block/black_concrete","lr":f"{N}:block/signal_lamp_red","ly":f"{N}:block/signal_lamp_yellow","lg":f"{N}:block/signal_lamp_green","yellow":"minecraft:block/yellow_concrete","particle":"minecraft:block/gray_concrete"}
+# the signal: a black board two blocks tall with a white edge, three cases one over the other, each with its round
+# lens in a bezel and a hood; no mast, but two brackets that reach back to a girder of Create in the block behind
+def face(a,b,t,front):
+    e=el(a,b,t); e["faces"]["north"]={"texture":front,"uv":[0,0,16,16]}; return e
+foot=[el([1,0,11],[15,32,12],"#board")]+[el(a,b,"#white") for a,b in (([1,0,10.8],[1.6,32,11]),([14.4,0,10.8],[15,32,11]),([1.6,0,10.8],[14.4,0.6,11]),([1.6,31.4,10.8],[14.4,32,11]))]
+for y,lamp in ((1,"#lg"),(11,"#ly"),(21,"#lr")):
+    b=y+2
+    foot+=[face([3,y+0.2,6.2],[13,y+9.8,11],"#case","#case"),
+        face([5,b,5.9],[11,b+6,6.05],lamp,lamp),face([4,b-1,5.6],[12,b+7,5.9],"#rim","#rim"),
+        el([3.6,b+7,2.6],[12.4,b+7.6,5.6],"#board"),el([3.6,b+2.5,3.6],[4.2,b+7,5.6],"#board"),el([11.8,b+2.5,3.6],[12.4,b+7,5.6],"#board"),
+        el([3.6,b+5,2.6],[4.2,b+7,3.6],"#board"),el([11.8,b+5,2.6],[12.4,b+7,3.6],"#board")]
+foot+=[el([4,y,6.4],[12,y+0.4,10.8],"#board") for y in (10.8,20.8)]+[el([6,y,12],[10,y+3,19.5],"#bracket") for y in (5,24)]+\
+  [el([3.5,y-1,19.4],[12.5,y+4,20],"#bracket") for y in (5,24)]+[el([x,y+0.5,19.2],[x+1,y+1.5,19.4],"#fin") for y in (5,24) for x in (4,11)]+\
+  [el([3,1,12],[5.5,3.5,13.5],"#copper"),el([10.5,1,12],[13,3.5,13.5],"#copper"),el([1.5,1,7.5],[3,3.5,9.5],"#copper"),el([13,1,7.5],[14.5,3.5,9.5],"#copper")]
+head=[]
+# the LEU, a yellow box on a grey post; the junction box of a balise, a smaller one
+leu=[el([4,0,4],[12,1.5,12],"#stone"),el([6.5,1.5,6.5],[9.5,9,9.5],"#fin"),el([5,1.5,5.5],[11,7.5,6.5],"#fin"),
+  el([3,9,4.5],[13,14,11.5],"#yellow"),el([2.5,14,4],[13.5,15,12],"#yellow"),el([3,10,4.4],[13,10.5,4.5],"#fin")]+\
+  [el([x,4.5,4.5],[x+2,6.5,5.5],"#copper") for x in (5.5,8.5)]+[el([7,2,4.5],[9,4,5.5],"#copper")]
+def balise_box(top): return [el([5,0,5],[11,1,11],"#stone"),el([7,1,7],[9,8,9],"#fin"),el([5,8,5],[11,10.5,11],"#yellow"),el([4.5,10.5,4.5],[11.5,11,11.5],"#yellow")]+([el([7,3,9],[9,5,10.5],"#copper")] if top else [])
+stex={**stex,"white":"minecraft:block/white_concrete","stone":"minecraft:block/smooth_stone","particle":"minecraft:block/black_concrete"}
+stex={**stex,"board":f"{N}:block/signal_board","case":f"{N}:block/signal_case","rim":f"{N}:block/signal_rim","bracket":f"{N}:block/signal_bracket"}
+w(f'assets/{N}/models/block/line_signal_head.json',{"textures":{"particle":"minecraft:block/black_concrete"},"elements":[]})
+w(f'assets/{N}/blockstates/line_signal_head.json',{"variants":{f"facing={d},lit={l}":({"model":f"{N}:block/line_signal_head","y":y} if y else {"model":f"{N}:block/line_signal_head"}) for l in ("true","false") for d,y in (("north",0),("east",90),("south",180),("west",270))}})
+w(f'data/{N}/loot_table/blocks/line_signal_head.json',{"type":"minecraft:block","pools":[]})
+# in the hand, the whole signal at half size
+w(f'assets/{N}/models/item/line_signal.json',{"parent":"minecraft:block/block","render_type":"minecraft:cutout","textures":stex,"elements":foot,
+  "display":{"gui":{"rotation":[30,225,0],"translation":[0,-3,0],"scale":[0.36,0.36,0.36]},"ground":{"translation":[0,2,0],"scale":[0.2,0.2,0.2]},"fixed":{"scale":[0.4,0.4,0.4],"translation":[0,-4,0]},
+  "thirdperson_righthand":{"rotation":[75,45,0],"translation":[0,2.5,0],"scale":[0.3,0.3,0.3]},"firstperson_righthand":{"rotation":[0,45,0],"scale":[0.3,0.3,0.3],"translation":[0,-2,0]}}})
+signal=foot
+import copy
+for asp,lit in (("off",None),("stop","#lr"),("caution","#ly"),("clear","#lg")):
+    els=copy.deepcopy(foot)
+    for e in els:
+        if lit and e["faces"]["north"]["texture"]==lit and e["from"][2]==5.9:
+            for f in e["faces"].values(): f["texture"]=lit+"_on"
+            e["shade"]=False; e["neoforge_data"]={"block_light":15,"sky_light":15}
+    w(f'assets/{N}/models/block/line_signal_{asp}.json',{"parent":"minecraft:block/block","render_type":"minecraft:cutout","textures":{**stex,"lr_on":f"{N}:block/signal_lamp_red_on","ly_on":f"{N}:block/signal_lamp_yellow_on","lg_on":f"{N}:block/signal_lamp_green_on"},"elements":els})
+for k,e in (("line_signal",signal),("leu",leu),("fixed_balise",balise_box(False)),("switchable_balise",balise_box(True))):
+    w(f'assets/{N}/models/block/{k}.json',{"parent":"minecraft:block/block","render_type":"minecraft:cutout","textures":stex,"elements":e})
+    if k!="line_signal": w(f'assets/{N}/models/item/{k}.json',{"parent":f"{N}:block/{k}"})
+    w(f'data/{N}/loot_table/blocks/{k}.json',{"type":"minecraft:block","pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":f"{N}:{k}"}],"conditions":[{"condition":"minecraft:survives_explosion"}]}]})
+    if k!="line_signal":
+        w(f'assets/{N}/blockstates/{k}.json',{"variants":{f"facing={d}":({"model":f"{N}:block/{k}","y":y} if y else {"model":f"{N}:block/{k}"}) for d,y in (("north",0),("east",90),("south",180),("west",270))}})
+w(f'assets/{N}/blockstates/line_signal.json',{"variants":{f"aspect={a},facing={d}":({"model":f"{N}:block/line_signal_{a}","y":y} if y else {"model":f"{N}:block/line_signal_{a}"}) for a in ("off","stop","caution","clear") for d,y in (("north",0),("east",90),("south",180),("west",270))}})
+rec('line_signal',["SRS","SYS","SGS"],{"S":"create:iron_sheet","R":"minecraft:red_stained_glass","Y":"minecraft:yellow_stained_glass","G":"minecraft:lime_stained_glass"},'line_signal',1)
+rec('leu',["SSS","ECE","SSS"],{"S":"create:iron_sheet","E":"create:electron_tube","C":"minecraft:comparator"},'leu',1)
+rec('fixed_balise',["SYS"," C "],{"S":"create:iron_sheet","Y":"#c:dyes/yellow","C":"create:copper_sheet"},'fixed_balise',2)
+w(f'data/{N}/recipe/switchable_balise.json',{"type":"minecraft:crafting_shapeless","category":"misc","ingredients":[{"item":f"{N}:fixed_balise"},{"item":"create:electron_tube"}],"result":{"id":f"{N}:switchable_balise","count":1}})
+w('data/minecraft/tags/block/mineable/pickaxe.json',{"values":[f"{N}:{k}" for k in [*models,"diamond_pantograph","cantilever","dark_cantilever","rigid_catenary_mount",*lights,"jumper",*third,"line_signal","line_signal_head","leu","fixed_balise","switchable_balise"]]})
+for k,e,v in (
+  ("item.control_cable","Control Cable","Cable de control"),("block.line_signal","Light Signal","Señal luminosa"),
+  ("block.leu","Lineside Electronic Unit (LEU)","LEU (unidad electrónica de vía)"),("block.fixed_balise","Fixed Balise","Baliza fija"),("block.switchable_balise","Switchable Balise","Baliza conmutable"),
+  ("control.only_cable","Only a control cable goes on this terminal","En este borne solo va cable de control"),
+  ("control.not_power","A control cable only goes on a control terminal","El cable de control solo va en un borne de control"),
+  ("menu.channel","Channel","Canal"),("menu.channel_in","Input channel","Canal de entrada"),("menu.channel_out","Output channel","Canal de salida"),
+  ("menu.message","Message","Mensaje"),("menu.speed","Speed","Velocidad"),
+  ("signal.aspect.off","Dark: no power","Apagada: sin corriente"),("signal.aspect.stop","Stop","Parada"),
+  ("signal.aspect.caution","Caution: next signal at stop","Anuncio de parada"),("signal.aspect.clear","Line clear","Vía libre"),
+  ("signal.voltage","Voltage","Tensión"),("signal.no_power","Not enough power","Le falta corriente"),
+  ("signal.no_track","Not aimed at a track","No apunta a ninguna vía"),("block.line_signal_head","Light Signal","Señal luminosa"),
+  ("signal.block_free","Block of track: free","Cantón: libre"),("signal.block_taken","Block of track: taken","Cantón: ocupado"),
+  ("signal.ahead","Signal ahead: %s","Señal siguiente: %s"),("signal.ahead_none","No cable to a signal ahead","Sin cable a una señal siguiente"),
+  ("signal.channel","Channel %s","Canal %s"),("signal.same_channel","It reads and writes on the same channel","Lee y escribe en el mismo canal"),
+  ("signal.no_cable","No control cable","Sin cable de control"),("signal.reads","Reads: %s (channel %s)","Lee: %s (canal %s)"),
+  ("signal.sends","Sends: %s (channel %s)","Envía: %s (canal %s)"),
+  ("telegram.default","Default message: stop","Telegrama por defecto: parada"),("telegram.stop","End of authority: stop here","Fin de autorización: parada aquí"),
+  ("telegram.caution","Authority to the next signal, stopping there","Autorización hasta la siguiente señal, con parada en ella"),
+  ("telegram.clear","Authority beyond the next signal","Autorización más allá de la siguiente señal"),
+  ("telegram.speed","Speed limit: %s km/h","Límite de velocidad: %s km/h"),("telegram.etcs_start","Start of ETCS level 1","Inicio de ETCS nivel 1"),("telegram.etcs_end","End of ETCS","Fin de ETCS"),
+  ("balise.fixed.speed","Speed limit","Límite de velocidad"),("balise.fixed.etcs_start","Start of ETCS","Inicio de ETCS"),("balise.fixed.etcs_end","End of ETCS","Fin de ETCS"),
+  ("balise.no_track","Not aimed at a track","No apunta a ninguna vía"),("balise.no_cable","No control cable: default message","Sin cable de control: telegrama por defecto"),
+  ("balise.no_leu","No working LEU on the cable","No hay una LEU funcionando en el cable"),("balise.channel","Channel %s","Canal %s")):
+    a,b=k.split('.',1)
+    key=f"{a}.{N}.{b}" if a in ("item","block") else f"{N}.{k}"
+    E_[key]=e; S_[key]=v
+w(f'assets/{N}/lang/en_us.json',E_)
+for l in ("es_es","es_mx","es_ar"): w(f'assets/{N}/lang/{l}.json',S_)

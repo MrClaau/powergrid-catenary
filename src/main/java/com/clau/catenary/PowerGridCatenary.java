@@ -104,6 +104,21 @@ public class PowerGridCatenary {
     public static final DeferredBlock<TrainLightBlock> HEADLIGHT =
             BLOCKS.registerBlock("headlight", HeadlightBlock::new, metal());
 
+    /** Signalling, see {@link com.clau.catenary.control.ControlNetworks}. */
+    public static final DeferredBlock<com.clau.catenary.signal.LineSignalBlock> LINE_SIGNAL =
+            BLOCKS.registerBlock("line_signal", com.clau.catenary.signal.LineSignalBlock::new, metal());
+    public static final DeferredBlock<com.clau.catenary.signal.LineSignalHeadBlock> LINE_SIGNAL_HEAD =
+            BLOCKS.registerBlock("line_signal_head", com.clau.catenary.signal.LineSignalHeadBlock::new, metal());
+    public static final DeferredBlock<com.clau.catenary.signal.LeuBlock> LEU =
+            BLOCKS.registerBlock("leu", com.clau.catenary.signal.LeuBlock::new, metal());
+    public static final DeferredBlock<com.clau.catenary.balise.BaliseBlock> FIXED_BALISE =
+            BLOCKS.registerBlock("fixed_balise", p -> new com.clau.catenary.balise.BaliseBlock(p, false), metal());
+    public static final DeferredBlock<com.clau.catenary.balise.BaliseBlock> SWITCHABLE_BALISE =
+            BLOCKS.registerBlock("switchable_balise", p -> new com.clau.catenary.balise.BaliseBlock(p, true), metal());
+    public static final com.simibubi.create.content.trains.graph.EdgePointType<com.clau.catenary.balise.BaliseEdgePoint> BALISE_POINT =
+            com.simibubi.create.content.trains.graph.EdgePointType.register(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(ID, "balise"),
+                    com.clau.catenary.balise.BaliseEdgePoint::new);
+
     public static final DeferredBlock<JumperBlock> JUMPER =
             BLOCKS.registerBlock("jumper", JumperBlock::new, metal());
 
@@ -124,6 +139,8 @@ public class PowerGridCatenary {
     public static final DeferredItem<WireItem> IRON_CATENARY_WIRE = ITEMS.registerItem("iron_catenary_wire", WireItem::new);
     /** An aluminium bar with the contact wire under it, for tunnels: short spans between mounts on the roof, no sag. */
     public static final DeferredItem<WireItem> RIGID_CATENARY = ITEMS.registerItem("rigid_catenary", WireItem::new);
+    /** Thin and insulated, for signalling: it carries the channels of {@link com.clau.catenary.control.ControlNetworks}. */
+    public static final DeferredItem<WireItem> CONTROL_CABLE = ITEMS.registerItem("control_cable", WireItem::new);
     public static final java.util.List<DeferredItem<WireItem>> CATENARY_STYLES = java.util.List.of(IRON_CATENARY_WIRE);
 
     /** Whether it is a catenary wire, with messenger and droppers: the copper one or the iron one. */
@@ -172,8 +189,23 @@ public class PowerGridCatenary {
             BLOCK_ENTITIES.register("jumper", () ->
                     BlockEntityType.Builder.of(JumperBlockEntity::new, JUMPER.get()).build(null));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.clau.catenary.signal.LineSignalBlockEntity>> LINE_SIGNAL_BE =
+            BLOCK_ENTITIES.register("line_signal", () ->
+                    BlockEntityType.Builder.of(com.clau.catenary.signal.LineSignalBlockEntity::new, LINE_SIGNAL.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.clau.catenary.signal.LeuBlockEntity>> LEU_BE =
+            BLOCK_ENTITIES.register("leu", () ->
+                    BlockEntityType.Builder.of(com.clau.catenary.signal.LeuBlockEntity::new, LEU.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.clau.catenary.balise.BaliseBlockEntity>> BALISE_BE =
+            BLOCK_ENTITIES.register("balise", () ->
+                    BlockEntityType.Builder.of(com.clau.catenary.balise.BaliseBlockEntity::new, FIXED_BALISE.get(), SWITCHABLE_BALISE.get()).build(null));
+
     static {
         ITEMS.registerSimpleBlockItem(SHOE);
+        ITEMS.registerItem("line_signal", p -> new com.simibubi.create.content.trains.track.TrackTargetingBlockItem(LINE_SIGNAL.get(), p,
+                com.simibubi.create.content.trains.graph.EdgePointType.SIGNAL));
+        ITEMS.registerSimpleBlockItem(LEU);
+        ITEMS.registerItem("fixed_balise", p -> new com.simibubi.create.content.trains.track.TrackTargetingBlockItem(FIXED_BALISE.get(), p, BALISE_POINT));
+        ITEMS.registerItem("switchable_balise", p -> new com.simibubi.create.content.trains.track.TrackTargetingBlockItem(SWITCHABLE_BALISE.get(), p, BALISE_POINT));
         ITEMS.registerSimpleBlockItem(JUMPER);
         ITEMS.registerItem("marker_light", p -> new TrainLightItem(MARKER_LIGHT.get(), p));
         ITEMS.registerItem("headlight", p -> new TrainLightItem(HEADLIGHT.get(), p));
@@ -204,6 +236,11 @@ public class PowerGridCatenary {
                     out.accept(RAIL_CONTACT);
                     out.accept(RAIL_BOND);
                     out.accept(JUMPER);
+                    out.accept(CONTROL_CABLE);
+                    out.accept(LINE_SIGNAL);
+                    out.accept(LEU);
+                    out.accept(FIXED_BALISE);
+                    out.accept(SWITCHABLE_BALISE);
                     for (DyeColor color : DyeColor.values())
                         if (color != DyeColor.WHITE)
                             out.accept(PANTOGRAPH.get().stack(color));

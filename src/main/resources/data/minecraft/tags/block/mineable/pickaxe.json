@@ -12,6 +12,11 @@
     "powergrid_catenary:headlight",
     "powergrid_catenary:jumper",
     "powergrid_catenary:rail_post",
-    "powergrid_catenary:third_rail_shoe"
+    "powergrid_catenary:third_rail_shoe",
+    "powergrid_catenary:line_signal",
+    "powergrid_catenary:line_signal_head",
+    "powergrid_catenary:leu",
+    "powergrid_catenary:fixed_balise",
+    "powergrid_catenary:switchable_balise"
   ]
 }

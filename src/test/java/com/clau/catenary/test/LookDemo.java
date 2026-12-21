@@ -60,6 +60,10 @@ public class LookDemo {
             mc.player.connection.sendCommand("time set 6000");
             mc.player.connection.sendCommand("gamemode spectator");
         }
+        if (ticks == 70) {
+            var server = mc.getSingleplayerServer();
+            server.execute(() -> aim(server.overworld()));
+        }
         if (ticks == 40 && !built) {
             built = true;
             var server = mc.getSingleplayerServer();
@@ -80,7 +84,18 @@ public class LookDemo {
                     {new Vec3(-5.5, Y + 6.2, 33.5), new Vec3(-9, Y + 6.3, 29.6)},
                     {new Vec3(-5.5, Y + 2.6, tzView + 1.6), new Vec3(20, Y + 4.4, tzView)},
                     {new Vec3(2.2, Y + 4, tzView + 1.2), new Vec3(4.5, Y + 5.2, tzView)},
+                    {new Vec3(-7, Y + 2.4, 69.2), new Vec3(16, Y + 1.2, 72.5)},
+                    {new Vec3(-2.2, Y + 1.8, 71.4), new Vec3(0.5, Y + 1.5, 72.5)},
+                    {new Vec3(-6.5, Y + 2.6, 67.5), new Vec3(-3, Y + 0.2, 71.5)},
+                    {new Vec3(5.5, Y + 2.2, 67.8), new Vec3(8.5, Y, 70.5)},
+                    {new Vec3(36, Y + 2.2, 70.4), new Vec3(32.5, Y + 1.3, 72.5)},
+                    // the signals from afar, by day and by night
+                    {new Vec3(-45, Y + 2.2, 71.5), new Vec3(16, Y + 1.8, 72.5)},
+                    {new Vec3(-45, Y + 2.2, 71.5), new Vec3(16, Y + 1.8, 72.5)},
+                    {new Vec3(-7, Y + 2.4, 69.2), new Vec3(16, Y + 1.2, 72.5)},
             };
+            if (ticks == 100 + 30 * 17 - 20)
+                mc.player.connection.sendCommand("time set 18000");
             int shot = Math.min(shots.length - 1, (ticks - 100) / 30);
             Vec3 eye = ticks < 100 ? shots[0][0] : shots[shot][0], at = ticks < 100 ? shots[0][1] : shots[shot][1];
             mc.player.moveTo(eye.x, eye.y - mc.player.getEyeHeight(), eye.z);
@@ -120,6 +135,7 @@ public class LookDemo {
                         new org.patryk3211.powergrid.electricity.wire.BlockWireEndpoint(mount, 0), new net.minecraft.world.item.ItemStack(PowerGridCatenary.RIGID_CATENARY.get(), 10), null));
             last = mount;
         }
+        signalling(level, line);
         var diamond = PowerGridCatenary.DIAMOND_PANTOGRAPH.get();
         // Raised: red, white, blue; folded by redstone: green; and a single arm for comparison.
         DyeColor[] colors = {DyeColor.RED, DyeColor.WHITE, DyeColor.BLUE, DyeColor.GREEN};
@@ -141,5 +157,64 @@ public class LookDemo {
             level.setBlockAndUpdate(new BlockPos(1 + 2 * i, Y + 1, 7), PowerGridCatenary.MARKER_LIGHT.get().defaultBlockState()
                     .setValue(TrainLightBlock.FACING, Direction.NORTH).setValue(TrainLightBlock.COLOR, LightColor.RED).setValue(TrainLightBlock.BULB, bulbs[i]));
         }
+    }
+
+    private static final int SZ = 70;
+    private static final int[] SIGNALS = {0, 16, 32};
+
+    /**
+     * Three light signals, the last without power: the middle one warns of it. A LEU with a
+     * switchable balise before the first, and a fixed balise for a speed limit.
+     */
+    private static void signalling(net.minecraft.server.level.ServerLevel level, CurveLine line) {
+        line.track(new BlockPos(-10, Y, SZ), 1, 0, 50, com.simibubi.create.content.trains.track.TrackShape.XO);
+        var facing = HorizontalElectricBlock.HORIZONTAL_FACING;
+        BlockPos previous = null;
+        for (int i = SIGNALS.length - 1; i >= 0; i--) {
+            BlockPos head = new BlockPos(SIGNALS[i], Y + 1, SZ + 2), supply = new BlockPos(SIGNALS[i] + 2, Y, SZ + 5);
+            // on a girder of Create, which it holds on to from the front
+            for (int y = Y; y <= Y + 3; y++)
+                level.setBlockAndUpdate(new BlockPos(SIGNALS[i] + 1, y, SZ + 2), com.simibubi.create.AllBlocks.METAL_GIRDER.get().defaultBlockState());
+            level.setBlockAndUpdate(head, PowerGridCatenary.LINE_SIGNAL.get().defaultBlockState().setValue(facing, Direction.WEST));
+            level.setBlockAndUpdate(supply, org.patryk3211.powergrid.collections.ModdedBlocks.CREATIVE_VOLTAGE_SOURCE.get().defaultBlockState());
+            ((org.patryk3211.powergrid.electricity.creative.CreativeSourceBlockEntity) level.getBlockEntity(supply)).setValue(i == SIGNALS.length - 1 ? 0 : 120);
+            wire(level, supply, 0, head, 0, org.patryk3211.powergrid.collections.ModdedItems.WIRE.get());
+            wire(level, supply, 1, head, 1, org.patryk3211.powergrid.collections.ModdedItems.WIRE.get());
+            if (previous != null)
+                wire(level, previous, 3, head, 2, PowerGridCatenary.CONTROL_CABLE.get());
+            previous = head;
+        }
+        BlockPos leu = new BlockPos(-3, Y, SZ + 3), balise = new BlockPos(-3, Y, SZ + 2), speed = new BlockPos(8, Y, SZ + 2), supply = new BlockPos(-5, Y, SZ + 5);
+        level.setBlockAndUpdate(leu, PowerGridCatenary.LEU.get().defaultBlockState().setValue(facing, Direction.NORTH));
+        level.setBlockAndUpdate(balise, PowerGridCatenary.SWITCHABLE_BALISE.get().defaultBlockState().setValue(facing, Direction.NORTH));
+        level.setBlockAndUpdate(speed, PowerGridCatenary.FIXED_BALISE.get().defaultBlockState().setValue(facing, Direction.NORTH));
+        level.setBlockAndUpdate(supply, org.patryk3211.powergrid.collections.ModdedBlocks.CREATIVE_VOLTAGE_SOURCE.get().defaultBlockState());
+        ((org.patryk3211.powergrid.electricity.creative.CreativeSourceBlockEntity) level.getBlockEntity(supply)).setValue(120);
+        wire(level, supply, 0, leu, 0, org.patryk3211.powergrid.collections.ModdedItems.WIRE.get());
+        wire(level, supply, 1, leu, 1, org.patryk3211.powergrid.collections.ModdedItems.WIRE.get());
+        wire(level, previous, 3, leu, 2, PowerGridCatenary.CONTROL_CABLE.get());
+        wire(level, leu, 2, balise, 0, PowerGridCatenary.CONTROL_CABLE.get());
+    }
+
+    /** Once the track graph is there: what Create's items do when they are placed. */
+    private static void aim(net.minecraft.server.level.ServerLevel level) {
+        java.util.List<BlockPos> aimed = new java.util.ArrayList<>();
+        for (int x : SIGNALS)
+            aimed.add(new BlockPos(x, Y + 1, SZ + 2));
+        aimed.add(new BlockPos(-3, Y, SZ + 2));
+        aimed.add(new BlockPos(8, Y, SZ + 2));
+        for (BlockPos pos : aimed) {
+            var be = level.getBlockEntity(pos);
+            var tag = be.saveWithoutMetadata(level.registryAccess());
+            tag.put("TargetTrack", net.minecraft.nbt.NbtUtils.writeBlockPos(new BlockPos(0, Y - pos.getY(), SZ - pos.getZ())));
+            tag.putBoolean("TargetDirection", true);
+            be.loadWithComponents(tag, level.registryAccess());
+            ((com.simibubi.create.foundation.blockEntity.SmartBlockEntity) be).notifyUpdate();
+        }
+    }
+
+    private static void wire(net.minecraft.server.level.ServerLevel level, BlockPos a, int ta, BlockPos b, int tb, net.minecraft.world.item.Item item) {
+        level.addFreshEntity(org.patryk3211.powergrid.electricity.wire.HangingWireEntity.create(level, new org.patryk3211.powergrid.electricity.wire.BlockWireEndpoint(a, ta),
+                new org.patryk3211.powergrid.electricity.wire.BlockWireEndpoint(b, tb), new net.minecraft.world.item.ItemStack(item, 32), null));
     }
 }
