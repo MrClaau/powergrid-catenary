@@ -23,10 +23,11 @@ import java.util.Arrays;
 import java.util.List;
 
 /** See {@link BaliseBlock}. */
-public class BaliseBlockEntity extends ElectricBlockEntity implements ControlNode, IHaveGoggleInformation {
+public class BaliseBlockEntity extends ElectricBlockEntity implements ControlNode, IHaveGoggleInformation, com.clau.catenary.linking.Linkable {
     private static final BehaviourType<ChoiceMenu<?>> MESSAGE_MENU = new BehaviourType<>("powergrid_catenary_balise_message");
     private static final BehaviourType<BarMenu> SPEED_MENU = new BehaviourType<>("powergrid_catenary_balise_speed");
     private static final BehaviourType<BarMenu> CHANNEL_MENU = new BehaviourType<>("powergrid_catenary_balise_channel");
+    private static final BehaviourType<ChoiceMenu<?>> MODE_MENU = new BehaviourType<>("powergrid_catenary_balise_mode");
     /** Speeds go in tens of km/h, from 10 to 320. */
     public static final int SPEED_STEPS = 32, SPEED_STEP = 10;
 
@@ -37,6 +38,11 @@ public class BaliseBlockEntity extends ElectricBlockEntity implements ControlNod
     private int channel = 1;
     private int code;
     private boolean wired;
+    private BaliseMode mode = BaliseMode.ACT;
+    /** A speed sign it takes its speed from, instead of its own. */
+    private BlockPos sign;
+    /** Where it is on the track and the way it looks, for the trains that read it; worked out again now and then. */
+    private net.minecraft.world.phys.Vec3 spot, facing;
 
     public BaliseBlockEntity(BlockPos pos, BlockState state) {
         super(PowerGridCatenary.BALISE_BE.get(), pos, state);
@@ -58,7 +64,8 @@ public class BaliseBlockEntity extends ElectricBlockEntity implements ControlNod
         edgePoint = new TrackTargetingBehaviour<>(this, PowerGridCatenary.BALISE_POINT);
         behaviours.add(edgePoint);
         if (switchable()) {
-            behaviours.add(new BarMenu("powergrid_catenary.menu.channel", this, CHANNEL_MENU, 0, new MenuSlot(0, () -> 1),
+            behaviours.add(modeMenu(1, 2));
+            behaviours.add(new BarMenu("powergrid_catenary.menu.channel", this, CHANNEL_MENU, 0, new MenuSlot(0, () -> 2),
                     ControlNetworks.CHANNELS - 1, 4, () -> channel, c -> {
                 channel = c;
                 notifyUpdate();
@@ -74,11 +81,77 @@ public class BaliseBlockEntity extends ElectricBlockEntity implements ControlNod
                 SPEED_STEPS - 1, 4, () -> speed, s -> {
             speed = s;
             notifyUpdate();
-        }, s -> (s + 1) * SPEED_STEP + " km/h").onlyWhen(() -> message == FixedMessage.SPEED));
+        }, s -> com.clau.catenary.speed.SpeedUnit.shown((s + 1) * SPEED_STEP)).onlyWhen(() -> message == FixedMessage.SPEED && sign == null));
+        behaviours.add(modeMenu(2, -1));
     }
 
     private int menus() {
-        return message == FixedMessage.SPEED ? 2 : 1;
+        return message == FixedMessage.SPEED && sign == null ? 3 : 2;
+    }
+
+    private ChoiceMenu<BaliseMode> modeMenu(int id, int slots) {
+        return new ChoiceMenu<>("powergrid_catenary.menu.balise_mode", this, MODE_MENU, id,
+                new MenuSlot(() -> slots > 0 ? slots - 1 : menus() - 1, slots > 0 ? () -> slots : this::menus),
+                () -> Arrays.asList(BaliseMode.values()), () -> mode, m -> {
+            mode = m;
+            notifyUpdate();
+        });
+    }
+
+    public BaliseMode mode() {
+        return mode;
+    }
+
+    @Override
+    public Boolean link(BlockPos pos, net.minecraft.world.level.block.entity.BlockEntity other) {
+        if (!(other instanceof com.clau.catenary.speed.SpeedSign) || switchable())
+            return null;
+        sign = pos.equals(sign) ? null : pos.immutable();
+        if (sign != null)
+            message = FixedMessage.SPEED;
+        notifyUpdate();
+        return sign != null;
+    }
+
+    /** The sign it is linked to, if it is still there. */
+    public com.clau.catenary.speed.SpeedSign sign() {
+        return sign != null && level != null && level.isLoaded(sign) && level.getBlockEntity(sign) instanceof com.clau.catenary.speed.SpeedSign s ? s : null;
+    }
+
+    public BlockPos signPos() {
+        return sign;
+    }
+
+    /** Where trains pass over it, in the world; {@code null} if it is on no track. */
+    public net.minecraft.world.phys.Vec3 spot() {
+        return spot;
+    }
+
+    /** The way a train has to go over it to take its message. */
+    public net.minecraft.world.phys.Vec3 facing() {
+        return facing;
+    }
+
+    private void locate() {
+        spot = facing = null;
+        if (edgePoint == null || !edgePoint.hasValidTrack())
+            return;
+        var location = edgePoint.determineGraphLocation();
+        if (location == null)
+            return;
+        var graph = location.graph;
+        var first = graph.locateNode(location.edge.getFirst());
+        var second = graph.locateNode(location.edge.getSecond());
+        if (first == null || second == null)
+            return;
+        var edge = graph.getConnectionsFrom(first).get(second);
+        if (edge == null)
+            return;
+        double t = Math.clamp(location.position / Math.max(edge.getLength(), 1e-6), 0, 1);
+        spot = edge.getPosition(graph, t);
+        // As Create does for its signals: the arrow on the track shows the way the trains go that take it.
+        var along = edge.getDirectionAt(location.position);
+        facing = edgePoint.getTargetDirection() == net.minecraft.core.Direction.AxisDirection.POSITIVE ? along : along.reverse();
     }
 
     @Override
@@ -96,8 +169,10 @@ public class BaliseBlockEntity extends ElectricBlockEntity implements ControlNod
     /** What it says now. */
     public Telegram telegram() {
         if (switchable())
-            return Telegram.ofLeu(code);
-        return new Telegram(message.kind, message == FixedMessage.SPEED ? (speed + 1) * SPEED_STEP : 0);
+            return Telegram.ofLeu(code).acting(mode == BaliseMode.ACT);
+        var linked = sign();
+        int kmh = linked != null ? linked.forTrains() : (speed + 1) * SPEED_STEP;
+        return new Telegram(message.kind, message == FixedMessage.SPEED ? kmh : 0, mode == BaliseMode.ACT);
     }
 
     @Override
@@ -113,8 +188,22 @@ public class BaliseBlockEntity extends ElectricBlockEntity implements ControlNod
     @Override
     public void lazyTick() {
         super.lazyTick();
-        if (!level.isClientSide && switchable())
+        if (level.isClientSide)
+            return;
+        locate();
+        if (spot != null)
+            com.clau.catenary.onboard.Balises.put(level, worldPosition, spot);
+        else
+            com.clau.catenary.onboard.Balises.remove(level, worldPosition);
+        if (switchable() || sign != null)
             sendData();
+    }
+
+    @Override
+    public void remove() {
+        super.remove();
+        if (level != null && !level.isClientSide)
+            com.clau.catenary.onboard.Balises.remove(level, worldPosition);
     }
 
     @Override
@@ -144,6 +233,9 @@ public class BaliseBlockEntity extends ElectricBlockEntity implements ControlNod
         tag.putString("Message", message.name());
         tag.putInt("Speed", speed);
         tag.putInt("Channel", channel);
+        tag.putString("Mode", mode.name());
+        if (sign != null)
+            tag.put("Sign", net.minecraft.nbt.NbtUtils.writeBlockPos(sign));
         if (clientPacket) {
             tag.putInt("Code", code);
             tag.putBoolean("Wired", wired);
@@ -156,6 +248,8 @@ public class BaliseBlockEntity extends ElectricBlockEntity implements ControlNod
         message = Arrays.stream(FixedMessage.values()).filter(m -> m.name().equals(tag.getString("Message"))).findAny().orElse(FixedMessage.SPEED);
         speed = tag.contains("Speed") ? Math.clamp(tag.getInt("Speed"), 0, SPEED_STEPS - 1) : 7;
         channel = tag.contains("Channel") ? Math.clamp(tag.getInt("Channel"), 0, 15) : 1;
+        mode = tag.getString("Mode").equals(BaliseMode.INFORM.name()) ? BaliseMode.INFORM : BaliseMode.ACT;
+        sign = tag.contains("Sign") ? net.minecraft.nbt.NbtUtils.readBlockPos(tag, "Sign").orElse(null) : null;
         if (clientPacket) {
             code = tag.getInt("Code");
             wired = tag.getBoolean("Wired");
@@ -167,6 +261,8 @@ public class BaliseBlockEntity extends ElectricBlockEntity implements ControlNod
         tooltip.add(Component.literal("    ").append(telegram().describe()).withStyle(ChatFormatting.AQUA));
         if (!edgePoint.hasValidTrack())
             tooltip.add(line("no_track").withStyle(ChatFormatting.RED));
+        if (sign != null)
+            tooltip.add(line(sign() != null ? "linked_sign" : "lost_sign").withStyle(sign() != null ? ChatFormatting.GRAY : ChatFormatting.RED));
         if (switchable()) {
             if (!wired)
                 tooltip.add(line("no_cable").withStyle(ChatFormatting.GOLD));

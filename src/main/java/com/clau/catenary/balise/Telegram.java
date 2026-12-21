@@ -11,8 +11,9 @@ import java.util.Locale;
  * What a balise tells a train that passes over it. It only means something for trains going the way the balise looks;
  * the ones that come the other way do not take it.
  * @param speed in km/h, for {@link Kind#SPEED}
+ * @param acts whether the train has to obey it, braking itself if the driver does not; otherwise it only tells him
  */
-public record Telegram(Kind kind, int speed) {
+public record Telegram(Kind kind, int speed, boolean acts) {
     public enum Kind {
         /** A switchable balise without a working LEU: stop here, as at a red signal. */
         DEFAULT,
@@ -31,6 +32,15 @@ public record Telegram(Kind kind, int speed) {
     }
 
     public static final Telegram DEFAULT = new Telegram(Kind.DEFAULT, 0);
+
+    public Telegram(Kind kind, int speed) {
+        this(kind, speed, true);
+    }
+
+    /** The same, but only to tell the driver, or to be obeyed. */
+    public Telegram acting(boolean acts) {
+        return new Telegram(kind, speed, acts);
+    }
 
     /** On the control cable, from a LEU to its balises: 0 is no LEU at all. */
     public static int leuCode(Aspect aspect) {
@@ -51,31 +61,36 @@ public record Telegram(Kind kind, int speed) {
     }
 
     public Component describe() {
-        return Component.translatable("powergrid_catenary.telegram." + kind.name().toLowerCase(Locale.ROOT), speed);
+        var text = Component.translatable("powergrid_catenary.telegram." + kind.name().toLowerCase(Locale.ROOT),
+                com.clau.catenary.speed.SpeedUnit.shown(speed));
+        return acts ? text : text.append(Component.translatable("powergrid_catenary.telegram.informs"));
     }
 
     public CompoundTag write() {
         CompoundTag tag = new CompoundTag();
         tag.putString("Kind", kind.name());
         tag.putInt("Speed", speed);
+        if (!acts)
+            tag.putBoolean("Informs", true);
         return tag;
     }
 
     public static Telegram read(CompoundTag tag) {
         for (Kind kind : Kind.values())
             if (kind.name().equals(tag.getString("Kind")))
-                return new Telegram(kind, tag.getInt("Speed"));
+                return new Telegram(kind, tag.getInt("Speed"), !tag.getBoolean("Informs"));
         return DEFAULT;
     }
 
     public void write(FriendlyByteBuf buf) {
         buf.writeVarInt(kind.ordinal());
         buf.writeVarInt(speed);
+        buf.writeBoolean(acts);
     }
 
     public static Telegram read(FriendlyByteBuf buf) {
         Kind[] kinds = Kind.values();
         int kind = buf.readVarInt();
-        return new Telegram(kinds[Math.clamp(kind, 0, kinds.length - 1)], buf.readVarInt());
+        return new Telegram(kinds[Math.clamp(kind, 0, kinds.length - 1)], buf.readVarInt(), buf.readBoolean());
     }
 }
