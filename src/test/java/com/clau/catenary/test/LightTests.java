@@ -1,5 +1,6 @@
 package com.clau.catenary.test;
 
+import com.lycoris.loconautics.content.controls.panel.PanelTarget;
 import com.clau.catenary.PowerGridCatenary;
 import com.clau.catenary.light.HeadlightBlock;
 import com.clau.catenary.light.LightColor;
@@ -375,11 +376,11 @@ public class LightTests {
 
     private static void panel(GameTestHelper t, BlockPos pos, BlockPos switched, BlockPos levered, int on, int level) {
         com.lycoris.loconautics.content.controls.panel.PanelBlockEntity panel = t.getBlockEntity(pos);
-        var slots = com.lycoris.loconautics.content.controls.panel.PanelSlot.values();
+        var slots = com.lycoris.loconautics.content.quadrant.QuadrantSlot.values();
         panel.removePart(slots[0]);
         panel.removePart(slots[1]);
-        boolean put = panel.putPart(slots[0], new com.lycoris.loconautics.content.controls.panelswitch.SwitchPart(on, t.absolutePos(switched), 0, 0, 0, 0))
-                & panel.putPart(slots[1], new com.lycoris.loconautics.content.controls.panellever.LeverPart(level, t.absolutePos(levered), 0, 0, 0, 0));
+        boolean put = panel.putPart(slots[0], new com.lycoris.loconautics.content.controls.panelswitch.SwitchPart(on, List.of(new PanelTarget(t.absolutePos(switched))), 0, 0, 0, 0))
+                & panel.putPart(slots[1], new com.lycoris.loconautics.content.controls.panellever.LeverPart(level, List.of(new PanelTarget(t.absolutePos(levered))), 0, 0, 0, 0));
         t.assertTrue(put, "the panel does not take the switch and the lever");
     }
 

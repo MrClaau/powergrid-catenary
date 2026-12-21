@@ -29,17 +29,20 @@ import org.patryk3211.powergrid.electricity.base.TerminalBoundingBox;
  * It has a control terminal to each side: one to the signal ahead, from which it learns what that one shows, and one
  * to the signal behind, to which it tells what it shows itself.
  */
-public class LineSignalBlock extends HorizontalElectricBlock implements IBE<LineSignalBlockEntity> {
+public class LineSignalBlock extends HorizontalElectricBlock implements IBE<LineSignalBlockEntity>, com.clau.catenary.control.Reachable {
     public static final EnumProperty<Aspect> ASPECT = EnumProperty.create("aspect", Aspect.class);
-    public static final int POSITIVE = 0, NEGATIVE = 1, AHEAD = 2, BEHIND = 3;
-    static final int[] CONTROL = {AHEAD, BEHIND};
+    public static final int POSITIVE = 0, NEGATIVE = 1, AHEAD = 2, BEHIND = 3, MANAGER = 4;
+    static final int[] CONTROL = {AHEAD, BEHIND, MANAGER};
+    /** The colour of the terminals that join a signal and its manager. */
+    public static final int YELLOW = 0xFFD23A;
 
     /** In sixteenths, with the lamps looking north: at the foot of the board, behind, and on the sides of the case. */
     private static final TerminalBoundingBox[] TERMINALS = {
             new TerminalBoundingBox(IDecoratedTerminal.POSITIVE, 3, 1, 12, 5.5, 3.5, 13.5).withColor(IDecoratedTerminal.RED),
             new TerminalBoundingBox(IDecoratedTerminal.NEGATIVE, 10.5, 1, 12, 13, 3.5, 13.5).withColor(IDecoratedTerminal.BLUE),
             new TerminalBoundingBox(IDecoratedTerminal.INPUT, 1.5, 1, 7.5, 3, 3.5, 9.5).withColor(IDecoratedTerminal.GREEN),
-            new TerminalBoundingBox(IDecoratedTerminal.OUTPUT, 13, 1, 7.5, 14.5, 3.5, 9.5).withColor(IDecoratedTerminal.GRAY)
+            new TerminalBoundingBox(IDecoratedTerminal.OUTPUT, 13, 1, 7.5, 14.5, 3.5, 9.5).withColor(IDecoratedTerminal.GRAY),
+            new TerminalBoundingBox(IDecoratedTerminal.CONTROL, 6.75, 1, 12, 9.25, 3.5, 13.5).withColor(YELLOW)
     };
 
     public LineSignalBlock(Properties properties) {

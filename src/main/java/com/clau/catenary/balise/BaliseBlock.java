@@ -18,7 +18,7 @@ import org.patryk3211.powergrid.electricity.base.TerminalBoundingBox;
  * junction box by the track, which is the block. A fixed one always says the same; a switchable one says what the LEU
  * on its control cable gives it. Neither needs power: the antenna of the train feeds them as it goes over.
  */
-public class BaliseBlock extends HorizontalElectricBlock implements IBE<BaliseBlockEntity> {
+public class BaliseBlock extends HorizontalElectricBlock implements IBE<BaliseBlockEntity>, com.clau.catenary.control.Reachable {
     private static final TerminalBoundingBox[] FIXED = {};
     private static final TerminalBoundingBox[] SWITCHABLE = {
             new TerminalBoundingBox(IDecoratedTerminal.CONTROL, 7, 3, 9, 9, 5, 10.5).withColor(IDecoratedTerminal.GREEN)

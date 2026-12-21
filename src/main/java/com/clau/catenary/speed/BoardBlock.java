@@ -12,7 +12,7 @@ import org.patryk3211.powergrid.electricity.base.IDecoratedTerminal;
 import org.patryk3211.powergrid.electricity.base.TerminalBoundingBox;
 
 /** A lit board by the track, hung on a girder like the {@link MountedBlock}s, with its supply at the back. */
-public abstract class BoardBlock extends HorizontalElectricBlock {
+public abstract class BoardBlock extends HorizontalElectricBlock implements com.clau.catenary.control.Reachable {
     private static final TerminalBoundingBox[] TERMINALS = {
             new TerminalBoundingBox(IDecoratedTerminal.POSITIVE, 2, 1.5, 10.5, 4, 3.5, 11.5).withColor(IDecoratedTerminal.RED),
             new TerminalBoundingBox(IDecoratedTerminal.NEGATIVE, 12, 1.5, 10.5, 14, 3.5, 11.5).withColor(IDecoratedTerminal.BLUE)

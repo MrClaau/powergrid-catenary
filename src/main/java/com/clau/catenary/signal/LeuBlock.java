@@ -18,7 +18,7 @@ import org.patryk3211.powergrid.electricity.base.TerminalBoundingBox;
  * switchable balises beside it. The balises themselves have no power; this one needs it, and without it they fall back
  * to their default message.
  */
-public class LeuBlock extends HorizontalElectricBlock implements IBE<LeuBlockEntity> {
+public class LeuBlock extends HorizontalElectricBlock implements IBE<LeuBlockEntity>, com.clau.catenary.control.Reachable {
     static final int CONTROL = 2;
     private static final TerminalBoundingBox[] TERMINALS = {
             new TerminalBoundingBox(IDecoratedTerminal.POSITIVE, 5.5, 4.5, 4.5, 7.5, 6.5, 5.5).withColor(IDecoratedTerminal.RED),
