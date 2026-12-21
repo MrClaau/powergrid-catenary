@@ -41,13 +41,25 @@ public final class Points {
         MACHINES.values().removeIf(machine::equals);
     }
 
+    /** The switch machines of a level, in no order. */
+    static List<net.minecraft.core.BlockPos> machines(net.minecraft.world.level.Level level) {
+        return MACHINES.entrySet().stream().filter(e -> level.dimension().equals(e.getKey().getDimension())).map(Map.Entry::getValue).distinct().toList();
+    }
+
     public static net.minecraft.core.BlockPos machineAt(TrackNodeLocation fork) {
         return MACHINES.get(fork);
     }
 
+    /** While set, on this thread, every way is open: an interlocking that surveys the track sees all of them. */
+    private static final ThreadLocal<Boolean> SURVEYING = ThreadLocal.withInitial(() -> false);
+
+    static void surveying(boolean on) {
+        SURVEYING.set(on);
+    }
+
     /** Whether a train going along one edge can go on to the next. */
     public static boolean closed(TrackEdge from, TrackEdge to) {
-        if (BY_MACHINE.isEmpty())
+        if (BY_MACHINE.isEmpty() || SURVEYING.get())
             return false;
         TrackNode fork = from.node2, next = to.node2;
         if (fork == null || next == null)

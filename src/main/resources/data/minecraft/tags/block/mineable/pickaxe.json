@@ -24,6 +24,14 @@
     "powergrid_catenary:route_indicator",
     "powergrid_catenary:balise_antenna",
     "powergrid_catenary:evc",
-    "powergrid_catenary:dmi"
+    "powergrid_catenary:dmi",
+    "powergrid_catenary:signal_manager",
+    "powergrid_catenary:signal_concentrator",
+    "powergrid_catenary:signal_manager_top",
+    "powergrid_catenary:control_desk",
+    "powergrid_catenary:track_antenna",
+    "powergrid_catenary:track_antenna_part",
+    "powergrid_catenary:train_radio",
+    "powergrid_catenary:railway_track"
   ]
 }

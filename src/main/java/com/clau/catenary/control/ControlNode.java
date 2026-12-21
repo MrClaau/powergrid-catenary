@@ -18,4 +18,12 @@ public interface ControlNode {
      * @param members how many terminals the network has, this one included
      */
     void receive(int terminal, int[] channels, int members);
+
+    /**
+     * The terminals that one of its own is joined to with no cable between them: the other terminals of a box that is
+     * one piece inside, or those of the blocks it talks to by radio. Looked up as often as the cables are.
+     */
+    default java.util.List<ControlNetworks.Port> bridges(int terminal) {
+        return java.util.List.of();
+    }
 }

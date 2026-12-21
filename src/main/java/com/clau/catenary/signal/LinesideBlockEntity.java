@@ -62,6 +62,7 @@ public abstract class LinesideBlockEntity extends ElectricBlockEntity implements
     public void invalidate() {
         super.invalidate();
         ControlNetworks.leave(this);
+        com.clau.catenary.control.WiredLink.gone(this);
     }
 
     public boolean powered() {

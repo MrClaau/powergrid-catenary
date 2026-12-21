@@ -33,6 +33,10 @@ public final class ControlNetworks {
     private record Terminal(BlockPos pos, int index) {
     }
 
+    /** A terminal of a block, for {@link ControlNode#bridges}. */
+    public record Port(BlockPos pos, int terminal) {
+    }
+
     private record Member(ControlNode node, int terminal) {
     }
 
@@ -64,6 +68,27 @@ public final class ControlNetworks {
         }
     }
 
+    /** A block on a control network, and the terminal of it that the cable is at. */
+    public record Joined(BlockEntity block, int terminal) {
+    }
+
+    /** What a control cable joins to a terminal of a block, as it was last looked up: every other terminal on that network. */
+    public static List<Joined> joined(Level level, BlockPos pos, int terminal) {
+        var networks = LEVELS.get(level);
+        if (networks == null)
+            return List.of();
+        for (var network : networks.networks)
+            for (var member : network)
+                if (member.terminal() == terminal && ((BlockEntity) member.node()).getBlockPos().equals(pos)) {
+                    List<Joined> others = new ArrayList<>();
+                    for (var other : network)
+                        if (other != member)
+                            others.add(new Joined((BlockEntity) other.node(), other.terminal()));
+                    return others;
+                }
+        return List.of();
+    }
+
     @SubscribeEvent
     static void tick(LevelTickEvent.Post event) {
         if (event.getLevel() instanceof ServerLevel level) {
@@ -93,7 +118,7 @@ public final class ControlNetworks {
         }
     }
 
-    /** Joins the terminals that a control cable runs between. */
+    /** Joins the terminals that a control cable runs between, and the ones that are joined without one. */
     private void rebuild() {
         Map<Terminal, Member> members = new HashMap<>();
         for (var be : nodes)
@@ -119,6 +144,13 @@ public final class ControlNetworks {
                 }
             }
         }
+        for (var be : nodes)
+            for (int t : ((ControlNode) be).controlTerminals())
+                for (Port port : ((ControlNode) be).bridges(t)) {
+                    Terminal other = new Terminal(port.pos(), port.terminal());
+                    if (members.containsKey(other))
+                        union(parent, new Terminal(be.getBlockPos(), t), other);
+                }
         Map<Terminal, List<Member>> groups = new HashMap<>();
         for (var entry : members.entrySet())
             groups.computeIfAbsent(find(parent, entry.getKey()), k -> new ArrayList<>()).add(entry.getValue());
