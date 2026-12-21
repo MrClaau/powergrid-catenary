@@ -53,7 +53,7 @@ public class OnboardBlock<T extends BlockEntity> extends HorizontalDirectionalBl
         return shape.apply(state.getValue(FACING));
     }
 
-    /** The EVC brakes the train through redstone: a handbrake of Loconautics beside it, or anything else. */
+    /** The EVC brakes the train through redstone, the harder the stronger: a handbrake of Loconautics beside it, or anything else. */
     @Override
     protected boolean isSignalSource(BlockState state) {
         return signals;
@@ -61,7 +61,7 @@ public class OnboardBlock<T extends BlockEntity> extends HorizontalDirectionalBl
 
     @Override
     protected int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-        return signals && level.getBlockEntity(pos) instanceof EvcBlockEntity evc && evc.braking() ? 15 : 0;
+        return signals && level.getBlockEntity(pos) instanceof EvcBlockEntity evc ? evc.brake() : 0;
     }
 
     @Override

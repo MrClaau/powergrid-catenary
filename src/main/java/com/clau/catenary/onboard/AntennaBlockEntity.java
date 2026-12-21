@@ -28,7 +28,7 @@ import java.util.Map;
 public class AntennaBlockEntity extends SmartBlockEntity implements Linkable, IHaveGoggleInformation {
     /** How far to the side of a balise it still reads it, and how high above it. */
     public static final double REACH = 1.25, HEIGHT = 3.5;
-    private BlockPos evc;
+    private final CabinetLink link = new CabinetLink();
     private Vec3 last;
     /** The balises it read lately, so that it reads each once when it goes over; with the tick it read them. */
     private final Map<BlockPos, Long> read = new HashMap<>();
@@ -46,13 +46,13 @@ public class AntennaBlockEntity extends SmartBlockEntity implements Linkable, IH
     public Boolean link(BlockPos pos, BlockEntity other) {
         if (!(other instanceof EvcBlockEntity))
             return null;
-        evc = pos.equals(evc) ? null : pos.immutable();
+        boolean linked = link.toggle(pos);
         notifyUpdate();
-        return evc != null;
+        return linked;
     }
 
     public EvcBlockEntity evc() {
-        return evc != null && level.isLoaded(evc) && level.getBlockEntity(evc) instanceof EvcBlockEntity unit ? unit : null;
+        return link.find(level);
     }
 
     /** Where it is in the world now, even on a train of Loconautics. */
@@ -108,22 +108,21 @@ public class AntennaBlockEntity extends SmartBlockEntity implements Linkable, IH
     @Override
     protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         super.write(tag, registries, clientPacket);
-        if (evc != null)
-            tag.put("Evc", NbtUtils.writeBlockPos(evc));
+        link.write(tag, worldPosition);
         tag.putInt("Count", count);
     }
 
     @Override
     protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         super.read(tag, registries, clientPacket);
-        evc = tag.contains("Evc") ? NbtUtils.readBlockPos(tag, "Evc").orElse(null) : null;
+        link.read(tag, worldPosition);
         count = tag.getInt("Count");
     }
 
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
-        tooltip.add(Component.literal("    ").append(Component.translatable(evc == null ? "powergrid_catenary.onboard.no_evc"
-                : "powergrid_catenary.onboard.antenna_linked")).withStyle(evc == null ? ChatFormatting.GOLD : ChatFormatting.GRAY));
+        tooltip.add(Component.literal("    ").append(Component.translatable(link.pos() == null ? "powergrid_catenary.onboard.no_evc"
+                : "powergrid_catenary.onboard.antenna_linked")).withStyle(link.pos() == null ? ChatFormatting.GOLD : ChatFormatting.GRAY));
         return true;
     }
 }

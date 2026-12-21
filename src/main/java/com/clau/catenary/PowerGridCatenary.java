@@ -79,6 +79,11 @@ public class PowerGridCatenary {
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Integer>> PANEL_CONTROLS =
             ATTACHMENTS.register("panel_controls", () -> AttachmentType.builder(() -> 0).serialize(Codec.INT).build());
 
+    /** In a chunk: what the sleepers of its pieces of track look like, where a player has chosen. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<com.clau.catenary.track.Sleepers.Chosen>> SLEEPERS =
+            ATTACHMENTS.register("sleepers", () -> AttachmentType.builder(com.clau.catenary.track.Sleepers.Chosen::new)
+                    .serialize(com.clau.catenary.track.Sleepers.CODEC, chosen -> !chosen.isEmpty()).build());
+
     public static final DeferredBlock<PantographBlock> PANTOGRAPH =
             BLOCKS.registerBlock("pantograph", PantographBlock::new, metal());
     public static final DeferredBlock<PantographBlock> DIAMOND_PANTOGRAPH =
@@ -126,6 +131,14 @@ public class PowerGridCatenary {
             BLOCKS.registerBlock("dynamic_speed_sign", com.clau.catenary.speed.DynamicSpeedSignBlock::new, metal());
     public static final DeferredBlock<com.clau.catenary.interlocking.PointMachineBlock> POINT_MACHINE =
             BLOCKS.registerBlock("point_machine", com.clau.catenary.interlocking.PointMachineBlock::new, metal());
+    public static final DeferredBlock<com.clau.catenary.interlocking.CabinetBlock> CABINET =
+            BLOCKS.registerBlock("signal_manager", com.clau.catenary.interlocking.CabinetBlock::new, metal());
+    public static final DeferredBlock<com.clau.catenary.interlocking.CabinetTopBlock> CABINET_TOP =
+            BLOCKS.registerBlock("signal_manager_top", com.clau.catenary.interlocking.CabinetTopBlock::new, metal());
+    public static final DeferredBlock<com.clau.catenary.control.ConcentratorBlock> CONCENTRATOR =
+            BLOCKS.registerBlock("signal_concentrator", com.clau.catenary.control.ConcentratorBlock::new, metal());
+    public static final DeferredBlock<com.clau.catenary.interlocking.ControlDeskBlock> CONTROL_DESK =
+            BLOCKS.registerBlock("control_desk", com.clau.catenary.interlocking.ControlDeskBlock::new, metal());
     public static final DeferredBlock<com.clau.catenary.interlocking.RouteIndicatorBlock> ROUTE_INDICATOR =
             BLOCKS.registerBlock("route_indicator", com.clau.catenary.interlocking.RouteIndicatorBlock::new, metal());
     public static final DeferredBlock<com.clau.catenary.onboard.OnboardBlock<com.clau.catenary.onboard.AntennaBlockEntity>> BALISE_ANTENNA =
@@ -136,10 +149,25 @@ public class PowerGridCatenary {
                     () -> PowerGridCatenary.EVC_BE.get(), d -> com.clau.catenary.onboard.Shapes.EVC.get(d), true), metal());
     public static final DeferredBlock<com.clau.catenary.onboard.DmiBlock> DMI =
             BLOCKS.registerBlock("dmi", com.clau.catenary.onboard.DmiBlock::new, metal().lightLevel(s -> 3).noOcclusion());
+    /** The radio, see {@link com.clau.catenary.radio.Radio}: an antenna on the train and the ones by the track that hear it. */
+    public static final DeferredBlock<com.clau.catenary.onboard.OnboardBlock<com.clau.catenary.onboard.RadioBlockEntity>> TRAIN_RADIO =
+            BLOCKS.registerBlock("train_radio", p -> new com.clau.catenary.onboard.OnboardBlock<>(p, com.clau.catenary.onboard.RadioBlockEntity.class,
+                    () -> PowerGridCatenary.TRAIN_RADIO_BE.get(), d -> d.getAxis() == net.minecraft.core.Direction.Axis.Z
+                            ? net.minecraft.world.level.block.Block.box(5.5, 0, 3.5, 10.5, 6, 12.5) : net.minecraft.world.level.block.Block.box(3.5, 0, 5.5, 12.5, 6, 10.5), false), metal());
+    public static final DeferredBlock<com.clau.catenary.radio.TrackAntennaBlock> TRACK_ANTENNA =
+            BLOCKS.registerBlock("track_antenna", com.clau.catenary.radio.TrackAntennaBlock::new, metal().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK));
+    /** The five other blocks of a track antenna: they have no item and drop nothing of their own. */
+    public static final DeferredBlock<com.clau.catenary.radio.TrackAntennaPartBlock> TRACK_ANTENNA_PART =
+            BLOCKS.registerBlock("track_antenna_part", com.clau.catenary.radio.TrackAntennaPartBlock::new,
+                    metal().noLootTable().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK));
     public static final com.simibubi.create.content.trains.graph.EdgePointType<com.clau.catenary.interlocking.PointsEdgePoint> POINTS_POINT =
             com.simibubi.create.content.trains.graph.EdgePointType.register(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(ID, "points"),
                     com.clau.catenary.interlocking.PointsEdgePoint::new);
 
+    /** The track of this mod: a track of Create in everything but its looks. */
+    public static final DeferredBlock<com.clau.catenary.track.RailwayTrackBlock> RAILWAY_TRACK =
+            BLOCKS.register("railway_track", () -> new com.clau.catenary.track.RailwayTrackBlock(
+                    BlockBehaviour.Properties.ofFullCopy(com.simibubi.create.AllBlocks.TRACK.get()), com.clau.catenary.track.Railway.TRACK));
     public static final DeferredBlock<JumperBlock> JUMPER =
             BLOCKS.registerBlock("jumper", JumperBlock::new, metal());
 
@@ -163,6 +191,8 @@ public class PowerGridCatenary {
     /** Thin and insulated, for signalling: it carries the channels of {@link com.clau.catenary.control.ControlNetworks}. */
     public static final DeferredItem<WireItem> CONTROL_CABLE = ITEMS.registerItem("control_cable", WireItem::new);
     public static final DeferredItem<com.clau.catenary.linking.LinkerItem> LINKER = ITEMS.registerItem("signal_linker", com.clau.catenary.linking.LinkerItem::new);
+    /** Tells whether the radio reaches a place, and from which antenna by the track. */
+    public static final DeferredItem<com.clau.catenary.radio.CoverageMeterItem> COVERAGE_METER = ITEMS.registerItem("coverage_meter", com.clau.catenary.radio.CoverageMeterItem::new);
     public static final java.util.List<DeferredItem<WireItem>> CATENARY_STYLES = java.util.List.of(IRON_CATENARY_WIRE);
 
     /** Whether it is a catenary wire, with messenger and droppers: the copper one or the iron one. */
@@ -214,6 +244,9 @@ public class PowerGridCatenary {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.clau.catenary.signal.LineSignalBlockEntity>> LINE_SIGNAL_BE =
             BLOCK_ENTITIES.register("line_signal", () ->
                     BlockEntityType.Builder.of(com.clau.catenary.signal.LineSignalBlockEntity::new, LINE_SIGNAL.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.clau.catenary.control.ConcentratorBlockEntity>> CONCENTRATOR_BE =
+            BLOCK_ENTITIES.register("signal_concentrator", () ->
+                    BlockEntityType.Builder.of(com.clau.catenary.control.ConcentratorBlockEntity::new, CONCENTRATOR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.clau.catenary.signal.LeuBlockEntity>> LEU_BE =
             BLOCK_ENTITIES.register("leu", () ->
                     BlockEntityType.Builder.of(com.clau.catenary.signal.LeuBlockEntity::new, LEU.get()).build(null));
@@ -230,6 +263,12 @@ public class PowerGridCatenary {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.clau.catenary.interlocking.PointMachineBlockEntity>> POINT_MACHINE_BE =
             BLOCK_ENTITIES.register("point_machine", () ->
                     BlockEntityType.Builder.of(com.clau.catenary.interlocking.PointMachineBlockEntity::new, POINT_MACHINE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.clau.catenary.interlocking.CabinetBlockEntity>> CABINET_BE =
+            BLOCK_ENTITIES.register("signal_manager", () ->
+                    BlockEntityType.Builder.of(com.clau.catenary.interlocking.CabinetBlockEntity::new, CABINET.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.clau.catenary.interlocking.ControlDeskBlockEntity>> CONTROL_DESK_BE =
+            BLOCK_ENTITIES.register("control_desk", () ->
+                    BlockEntityType.Builder.of(com.clau.catenary.interlocking.ControlDeskBlockEntity::new, CONTROL_DESK.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.clau.catenary.interlocking.RouteIndicatorBlockEntity>> ROUTE_INDICATOR_BE =
             BLOCK_ENTITIES.register("route_indicator", () ->
                     BlockEntityType.Builder.of(com.clau.catenary.interlocking.RouteIndicatorBlockEntity::new, ROUTE_INDICATOR.get()).build(null));
@@ -242,6 +281,12 @@ public class PowerGridCatenary {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.clau.catenary.onboard.DmiBlockEntity>> DMI_BE =
             BLOCK_ENTITIES.register("dmi", () ->
                     BlockEntityType.Builder.of(com.clau.catenary.onboard.DmiBlockEntity::new, DMI.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.clau.catenary.onboard.RadioBlockEntity>> TRAIN_RADIO_BE =
+            BLOCK_ENTITIES.register("train_radio", () ->
+                    BlockEntityType.Builder.of(com.clau.catenary.onboard.RadioBlockEntity::new, TRAIN_RADIO.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.clau.catenary.radio.TrackAntennaBlockEntity>> TRACK_ANTENNA_BE =
+            BLOCK_ENTITIES.register("track_antenna", () ->
+                    BlockEntityType.Builder.of(com.clau.catenary.radio.TrackAntennaBlockEntity::new, TRACK_ANTENNA.get()).build(null));
 
     static {
         ITEMS.registerSimpleBlockItem(SPEED_SIGN);
@@ -251,13 +296,27 @@ public class PowerGridCatenary {
         ITEMS.registerSimpleBlockItem(BALISE_ANTENNA);
         ITEMS.registerSimpleBlockItem(EVC);
         ITEMS.registerSimpleBlockItem(DMI);
+        ITEMS.registerSimpleBlockItem(TRAIN_RADIO);
+        ITEMS.registerSimpleBlockItem(TRACK_ANTENNA);
         ITEMS.registerSimpleBlockItem(SHOE);
         ITEMS.registerItem("line_signal", p -> new com.simibubi.create.content.trains.track.TrackTargetingBlockItem(LINE_SIGNAL.get(), p,
                 com.simibubi.create.content.trains.graph.EdgePointType.SIGNAL));
         ITEMS.registerSimpleBlockItem(LEU);
+        ITEMS.registerSimpleBlockItem(CABINET);
+        ITEMS.registerSimpleBlockItem(CONCENTRATOR);
+        ITEMS.registerSimpleBlockItem(CONTROL_DESK);
         ITEMS.registerItem("fixed_balise", p -> new com.simibubi.create.content.trains.track.TrackTargetingBlockItem(FIXED_BALISE.get(), p, BALISE_POINT));
         ITEMS.registerItem("switchable_balise", p -> new com.simibubi.create.content.trains.track.TrackTargetingBlockItem(SWITCHABLE_BALISE.get(), p, BALISE_POINT));
         ITEMS.registerSimpleBlockItem(JUMPER);
+        ITEMS.registerItem("railway_track", p -> new com.simibubi.create.content.trains.track.TrackBlockItem(RAILWAY_TRACK.get(), p) {
+            @Override
+            public void appendHoverText(net.minecraft.world.item.ItemStack stack, TooltipContext context, java.util.List<net.minecraft.network.chat.Component> tooltip,
+                                        net.minecraft.world.item.TooltipFlag flag) {
+                super.appendHoverText(stack, context, tooltip, flag);
+                tooltip.add(net.minecraft.network.chat.Component.translatable("powergrid_catenary.track.hint").withStyle(net.minecraft.ChatFormatting.GRAY));
+                tooltip.add(net.minecraft.network.chat.Component.translatable("powergrid_catenary.track.wide").withStyle(net.minecraft.ChatFormatting.GRAY));
+            }
+        });
         ITEMS.registerItem("marker_light", p -> new TrainLightItem(MARKER_LIGHT.get(), p));
         ITEMS.registerItem("headlight", p -> new TrainLightItem(HEADLIGHT.get(), p));
         ITEMS.registerItem("pantograph", p -> new PantographItem(PANTOGRAPH.get(), p));
@@ -296,10 +355,17 @@ public class PowerGridCatenary {
                     out.accept(DYNAMIC_SPEED_SIGN);
                     out.accept(POINT_MACHINE);
                     out.accept(ROUTE_INDICATOR);
+                    out.accept(CABINET);
+                    out.accept(CONTROL_DESK);
+                    out.accept(CONCENTRATOR);
+                    out.accept(TRACK_ANTENNA);
+                    out.accept(COVERAGE_METER);
+                    out.accept(RAILWAY_TRACK);
                     out.accept(LINKER);
                     out.accept(BALISE_ANTENNA);
                     out.accept(EVC);
                     out.accept(DMI);
+                    out.accept(TRAIN_RADIO);
                     for (DyeColor color : DyeColor.values())
                         if (color != DyeColor.WHITE)
                             out.accept(PANTOGRAPH.get().stack(color));
@@ -316,6 +382,9 @@ public class PowerGridCatenary {
 
     public PowerGridCatenary(IEventBus modBus, net.neoforged.fml.ModContainer container) {
         container.registerConfig(net.neoforged.fml.config.ModConfig.Type.CLIENT, com.clau.catenary.speed.SpeedUnit.SPEC);
+        com.clau.catenary.track.Railway.init();
+        if (FMLEnvironment.dist.isClient())
+            com.clau.catenary.client.TrackLooks.init();
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
@@ -324,6 +393,11 @@ public class PowerGridCatenary {
         COMPONENTS.register(modBus);
         ATTACHMENTS.register(modBus);
         modBus.addListener(LinkPacket::register);
+        modBus.addListener(com.clau.catenary.interlocking.PlanPackets::register);
+        modBus.addListener(com.clau.catenary.track.Sleepers::register);
+        NeoForge.EVENT_BUS.addListener(com.clau.catenary.track.Sleepers::onWatch);
+        if (ModList.get().isLoaded("computercraft"))
+            modBus.addListener(com.clau.catenary.interlocking.PlanPeripheral::register);
         if (ModList.get().isLoaded("loconautics")) {
             NeoForge.EVENT_BUS.addListener(GaugeRange::onUse);
             NeoForge.EVENT_BUS.addListener(PanelLinks::onUse);

@@ -29,6 +29,44 @@ public class LineSignalBlockEntity extends LinesideBlockEntity implements com.cl
     private int ahead;
     private boolean aheadWired;
     private boolean holds;
+    /** Whether another signal into the same block has it, or no train is coming to take it: see {@link Interlock}. */
+    private boolean waits;
+    /**
+     * The signal manager it belongs to, if any: the one its yellow terminal is joined to. Then it is a controlled
+     * signal, which shows proceed only for a route the manager has set, and without a cable to the next signal the
+     * manager tells it what that one shows. Without a manager it is an automatic signal, which clears whenever the block
+     * ahead is free.
+     */
+    private BlockPos cabinet;
+
+    public void managedBy(BlockPos cabinet) {
+        this.cabinet = cabinet == null ? null : cabinet.immutable();
+        notifyUpdate();
+    }
+
+    public BlockPos cabinet() {
+        return cabinet;
+    }
+
+    /** Whether its cabinet lets it show proceed. A cabinet that is gone lets the signal go back to working on its own. */
+    private boolean cabinetAllows() {
+        if (!level.isLoaded(cabinet))
+            return false;
+        if (level.getBlockEntity(cabinet) instanceof com.clau.catenary.interlocking.CabinetBlockEntity box)
+            return box.allows(worldPosition);
+        cabinet = null;
+        notifyUpdate();
+        return false;
+    }
+
+    /** Whether the signal that the train comes to next is at stop, as far as it is known. */
+    private boolean nextStops() {
+        if (aheadWired || cabinet == null)
+            return aheadWired && ahead == Aspect.STOP.code;
+        Aspect next = level.isLoaded(cabinet) && level.getBlockEntity(cabinet) instanceof com.clau.catenary.interlocking.CabinetBlockEntity box ? box.aheadOf(worldPosition) : null;
+        return next == Aspect.STOP || next == Aspect.OFF;
+    }
+
     private SignalState block;
     public TrackTargetingBehaviour<SignalBoundary> edgePoint;
 
@@ -43,7 +81,7 @@ public class LineSignalBlockEntity extends LinesideBlockEntity implements com.cl
 
     @Override
     protected int terminals() {
-        return 4;
+        return 5;
     }
 
     @Override
@@ -72,14 +110,17 @@ public class LineSignalBlockEntity extends LinesideBlockEntity implements com.cl
      * Tells Create whether it holds the trains, as redstone does on its own signal, and returns what Create makes of
      * the block of track behind it: green when it is free.
      */
-    private SignalState trackBlock() {
+    private SignalState trackBlock(boolean asks) {
         SignalBoundary boundary = edgePoint.getEdgePoint();
         if (boundary == null)
             return null;
         for (boolean front : new boolean[]{true, false}) {
             var ours = boundary.blockEntities.get(front);
             if (ours.containsKey(worldPosition)) {
-                ours.put(worldPosition, holds);
+                // A controlled signal waits for its route; an automatic one, where other signals lead into the same
+                // block, may have to wait its turn for it.
+                waits = cabinet != null ? !cabinetAllows() : !Interlock.grants(level, worldPosition, boundary, front, asks);
+                ours.put(worldPosition, holds || waits);
                 return boundary.getStateFor(worldPosition);
             }
         }
@@ -91,14 +132,17 @@ public class LineSignalBlockEntity extends LinesideBlockEntity implements com.cl
         super.tick();
         if (level.isClientSide)
             return;
-        holds = !powered();
-        block = trackBlock();
+        // Redstone holds it at stop, as it does a signal of Create: the way a signalman keeps a train waiting.
+        boolean forced = level.hasNeighborSignal(worldPosition);
+        holds = !powered() || forced;
+        waits = false;
+        block = trackBlock(!holds);
         Aspect aspect;
         if (!powered())
             aspect = Aspect.OFF;
-        else if (block == null || block == SignalState.RED || block == SignalState.INVALID)
+        else if (forced || waits || block == null || block == SignalState.RED || block == SignalState.INVALID)
             aspect = Aspect.STOP;
-        else if (block == SignalState.YELLOW || aheadWired && ahead == Aspect.STOP.code)
+        else if (block == SignalState.YELLOW || nextStops())
             aspect = Aspect.CAUTION;
         else
             aspect = Aspect.CLEAR;
@@ -131,8 +175,11 @@ public class LineSignalBlockEntity extends LinesideBlockEntity implements com.cl
         super.write(tag, registries, clientPacket);
         tag.putInt("Channel", channel);
         tag.putBoolean("Holds", holds);
+        if (cabinet != null)
+            tag.put("Cabinet", net.minecraft.nbt.NbtUtils.writeBlockPos(cabinet));
         if (clientPacket) {
             tag.putBoolean("AheadWired", aheadWired);
+            tag.putBoolean("Waits", waits);
             tag.putInt("Ahead", ahead);
             tag.putString("Block", block == null ? "" : block.name());
         }
@@ -143,8 +190,10 @@ public class LineSignalBlockEntity extends LinesideBlockEntity implements com.cl
         super.read(tag, registries, clientPacket);
         channel = Math.clamp(tag.getInt("Channel"), 0, 15);
         holds = tag.getBoolean("Holds");
+        cabinet = tag.contains("Cabinet") ? net.minecraft.nbt.NbtUtils.readBlockPos(tag, "Cabinet").orElse(null) : null;
         if (clientPacket) {
             aheadWired = tag.getBoolean("AheadWired");
+            waits = tag.getBoolean("Waits");
             ahead = tag.getInt("Ahead");
             String name = tag.getString("Block");
             block = name.isEmpty() ? null : SignalState.valueOf(name);
@@ -171,12 +220,17 @@ public class LineSignalBlockEntity extends LinesideBlockEntity implements com.cl
         tooltip.add(Component.literal("    ").append(Component.translatable(aspect.key()))
                 .withStyle(aspect == Aspect.CLEAR ? ChatFormatting.GREEN : aspect == Aspect.CAUTION ? ChatFormatting.YELLOW : ChatFormatting.RED));
         supplyTooltip(tooltip);
-        if (block == null)
+        if (cabinet != null)
+            tooltip.add(line(waits ? "no_route" : "route_set").withStyle(waits ? ChatFormatting.GOLD : ChatFormatting.AQUA));
+        else if (waits)
+            tooltip.add(line("waits").withStyle(ChatFormatting.GOLD));
+        else if (block == null)
             tooltip.add(line("no_track").withStyle(ChatFormatting.GOLD));
         else
             tooltip.add(line(block == SignalState.GREEN || block == SignalState.YELLOW ? "block_free" : "block_taken").withStyle(ChatFormatting.GRAY));
-        tooltip.add(aheadWired ? line("ahead", Component.translatable(Aspect.ofCode(ahead).key())).withStyle(ChatFormatting.GRAY)
-                : line("ahead_none").withStyle(ChatFormatting.DARK_GRAY));
+        if (cabinet == null || aheadWired)
+            tooltip.add(aheadWired ? line("ahead", Component.translatable(Aspect.ofCode(ahead).key())).withStyle(ChatFormatting.GRAY)
+                    : line("ahead_none").withStyle(ChatFormatting.DARK_GRAY));
         tooltip.add(line("channel", channel + 1).withStyle(ChatFormatting.DARK_GRAY));
         return true;
     }

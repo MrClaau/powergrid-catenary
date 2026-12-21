@@ -149,9 +149,9 @@ public class BaliseBlockEntity extends ElectricBlockEntity implements ControlNod
             return;
         double t = Math.clamp(location.position / Math.max(edge.getLength(), 1e-6), 0, 1);
         spot = edge.getPosition(graph, t);
-        // As Create does for its signals: the arrow on the track shows the way the trains go that take it.
-        var along = edge.getDirectionAt(location.position);
-        facing = edgePoint.getTargetDirection() == net.minecraft.core.Direction.AxisDirection.POSITIVE ? along : along.reverse();
+        // As Create does for its signals: the arrow on the track shows the way the trains go that take it. Create
+        // already gives the piece of track the way of the arrow, whichever way it was laid, so it is not turned again.
+        facing = edge.getDirectionAt(location.position);
     }
 
     @Override

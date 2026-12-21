@@ -25,17 +25,25 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * The European Vital Computer: it keeps what the balises said, works out the highest speed the train may go, and
- * brakes it, through a redstone signal, when the driver goes too fast or passes a signal at stop. What came from a
- * balise that only informs is shown on the screen but not enforced. A simple model of ETCS level 1: limits hold from the
- * balise on, with no braking curves ahead of them.
+ * The European Vital Computer: it keeps what the balises said and works out the highest speed the train may go. It holds
+ * a train of Loconautics to that speed by its traction, see {@link TractionControl}, and brakes any train through a
+ * redstone signal, the harder the more it is over, when it goes too fast all the same or passes a signal at stop. What
+ * came from a balise that only informs is shown on the screen but not enforced. A simple model of ETCS level 1.
+ * <p>
+ * It is two systems in one box, each with a switch of its own. The protection at signals takes what the balises say of
+ * the signals: it stops the train before one at stop. The speed control keeps the train to the speed of the line, and
+ * with a {@link RadioBlockEntity} joined to the box it tells the traffic control how fast the train goes. Switched off,
+ * a system knows nothing and does nothing: without the speed control the train may go as fast as it likes, and the
+ * traffic control no longer sees its speed. With both off the box is isolated.
  */
 public class EvcBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, com.clau.catenary.linking.Linkable {
+    private static final boolean LOCONAUTICS = net.neoforged.fml.ModList.get().isLoaded("loconautics");
     private static final BehaviourType<ChoiceMenu<?>> SWITCH_MENU = new BehaviourType<>("powergrid_catenary_evc_switch");
+    private static final BehaviourType<ChoiceMenu<?>> SPEED_MENU = new BehaviourType<>("powergrid_catenary_evc_speed");
     /** The speed it lets a train go after an announcement of stop, in km/h, as the release speed of ETCS. */
     public static final int RELEASE = 30;
     /** Over the limit by this much, it warns; by this much, it brakes. */
-    public static final double WARN = 3, BRAKE = 8;
+    public static final double WARN = 3, BRAKE = 6;
     /** How long a tripped train has to stand still before it can go again, in ticks. */
     public static final int STANDSTILL = 60;
 
@@ -54,8 +62,20 @@ public class EvcBlockEntity extends SmartBlockEntity implements IHaveGoggleInfor
         }
     }
 
-    private EvcSwitch toggle = EvcSwitch.IN_SERVICE;
-    private boolean etcs, tripped, caution, cautionActs, limitActs, warning, braking;
+    private EvcSwitch signals = EvcSwitch.IN_SERVICE, speeds = EvcSwitch.IN_SERVICE;
+    /** How many trackside antennas heard its radio the last time it told, or -1 if it tells nothing; and when that was. */
+    private int heardBy = -1, sentHeardBy = -1;
+    private long toldAt = Long.MIN_VALUE;
+    private boolean etcs, tripped, caution, cautionActs, limitActs, warning;
+    /** How hard it brakes through redstone, from 0 to 15. */
+    private int brake;
+    /** What it holds the train to by its traction, in km/h, or -1; the curves with no steps and down to a standstill. */
+    private double held = -1;
+    /** Whether it is on a train that it can hold so, and for how long that train has not done as it is held to. */
+    private boolean regulates;
+    private int unruly;
+    /** Whether a stop is so near that only the full brake can do it. */
+    private boolean emergency;
     /** The line speed from the last balise that gave one, in km/h; 0 if none. */
     private int limit;
     private double speed;
@@ -100,6 +120,11 @@ public class EvcBlockEntity extends SmartBlockEntity implements IHaveGoggleInfor
     public static final double MARGIN = 4;
     /** How fast the curve lets a train creep up to a signal at stop, in km/h, as the release speed of ETCS. */
     public static final int CREEP = 15;
+    /** How fast the traction control goes up to the stopping point at the end of the curve, in km/h. */
+    private static final double INCH = 4;
+    /** How hard the traction control can be counted on to brake, in blocks per second squared, and how long it gets for it, in ticks. */
+    private static final double SERVICE = 2.5;
+    private static final int PATIENCE = 40;
 
     public EvcBlockEntity(BlockPos pos, BlockState state) {
         super(PowerGridCatenary.EVC_BE.get(), pos, state);
@@ -107,13 +132,38 @@ public class EvcBlockEntity extends SmartBlockEntity implements IHaveGoggleInfor
 
     @Override
     public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
-        behaviours.add(new ChoiceMenu<>("powergrid_catenary.menu.evc_switch", this, SWITCH_MENU, new MenuSlot(0, () -> 1),
-                () -> Arrays.asList(EvcSwitch.values()), () -> toggle, s -> {
-            toggle = s;
-            if (s == EvcSwitch.ISOLATED)
-                reset();
-            notifyUpdate();
-        }));
+        behaviours.add(new ChoiceMenu<>("powergrid_catenary.menu.evc_signals", this, SWITCH_MENU, 0, new MenuSlot(0, () -> 2),
+                () -> Arrays.asList(EvcSwitch.values()), () -> signals, s -> set(s, speeds)));
+        behaviours.add(new ChoiceMenu<>("powergrid_catenary.menu.evc_speed", this, SPEED_MENU, 1, new MenuSlot(1, () -> 2),
+                () -> Arrays.asList(EvcSwitch.values()), () -> speeds, s -> set(signals, s)));
+    }
+
+    /** Sets the switches of its two systems. One that is switched off forgets what it knew. */
+    public void set(EvcSwitch signals, EvcSwitch speeds) {
+        this.signals = signals;
+        this.speeds = speeds;
+        if (isolated())
+            reset();
+        else {
+            if (!signalling())
+                tripped = caution = cautionActs = false;
+            if (!speedControl()) {
+                limit = 0;
+                limitActs = false;
+            }
+            evaluate();
+        }
+        notifyUpdate();
+    }
+
+    /** Whether it minds the signals: what the balises say of them, and the signals ahead. */
+    public boolean signalling() {
+        return signals == EvcSwitch.IN_SERVICE;
+    }
+
+    /** Whether it minds the speed of the line, and tells its own over the radio. */
+    public boolean speedControl() {
+        return speeds == EvcSwitch.IN_SERVICE;
     }
 
     private void reset() {
@@ -125,11 +175,29 @@ public class EvcBlockEntity extends SmartBlockEntity implements IHaveGoggleInfor
         permitted = 0;
         enforced = -1;
         shown = Ahead.NONE;
-        setBraking(false);
+        held = -1;
+        brake(0);
     }
 
+    /** With both systems off: it neither shows nor does anything. */
     public boolean isolated() {
-        return toggle == EvcSwitch.ISOLATED;
+        return !signalling() && !speedControl();
+    }
+
+    /** What it tells over the radio, of a train. */
+    public com.clau.catenary.radio.Radio.Report report(java.util.UUID train) {
+        return new com.clau.catenary.radio.Radio.Report(train, speed, permitted, enforced, mode().name(), braking(), warning, level.getGameTime());
+    }
+
+    /** From its radio, each time it tells: how many trackside antennas heard it, or -1 if it told nothing. */
+    public void told(int heardBy) {
+        this.heardBy = heardBy;
+        toldAt = level.getGameTime();
+    }
+
+    /** How many trackside antennas hear it, 0 if none does, or -1 if it has no radio that tells. */
+    public int heardBy() {
+        return heardBy;
     }
 
     public Mode mode() {
@@ -152,16 +220,25 @@ public class EvcBlockEntity extends SmartBlockEntity implements IHaveGoggleInfor
         }
         switch (telegram.kind()) {
             case SPEED -> {
-                limit = telegram.speed();
-                limitActs = telegram.acts();
+                if (speedControl()) {
+                    limit = telegram.speed();
+                    limitActs = telegram.acts();
+                }
             }
             case CAUTION -> {
-                caution = true;
-                cautionActs = telegram.acts();
+                if (signalling()) {
+                    caution = true;
+                    cautionActs = telegram.acts();
+                }
             }
             case CLEAR -> caution = false;
             case STOP, DEFAULT -> {
-                if (telegram.acts()) {
+                boolean signalAhead = preview != null && preview.stream().anyMatch(x -> x.kind() == LookAhead.Kind.SIGNAL);
+                if (!signalling()) {
+                    // Its protection at signals is off: the driver is on his own there.
+                } else if (telegram.acts() && signalAhead) {
+                    // The end of authority is at the signal ahead: the braking curve stops the train before it.
+                } else if (telegram.acts()) {
                     tripped = true;
                     still = 0;
                     level.playSound(null, worldPosition, SoundEvents.NOTE_BLOCK_BIT.value(), SoundSource.BLOCKS, 1, 0.5f);
@@ -208,9 +285,11 @@ public class EvcBlockEntity extends SmartBlockEntity implements IHaveGoggleInfor
     /** Works out the permitted speed from the line speed and what lies ahead, and what the screen shows of it. */
     private void evaluate() {
         int line = linePermitted(), lineEnforced = lineEnforced();
-        double best = line > 0 ? line : Double.MAX_VALUE, bestEnforced = lineEnforced >= 0 ? lineEnforced : Double.MAX_VALUE;
+        double best = line > 0 ? line : Double.MAX_VALUE, bestEnforced = lineEnforced >= 0 ? lineEnforced : Double.MAX_VALUE, bestHeld = bestEnforced;
         int target = -1, nextLimit = -1, signal = -1, route = -1;
         double targetDistance = -1, limitDistance = -1, signalDistance = -1, routeDistance = -1;
+        java.util.Set<LookAhead.Target> redNow = new java.util.HashSet<>();
+        emergency = false;
         if (!isolated() && !tripped && level != null) {
             for (var item : ahead) {
                 double d = item.distance() - travelled;
@@ -225,24 +304,44 @@ public class EvcBlockEntity extends SmartBlockEntity implements IHaveGoggleInfor
                         Telegram said = balise.telegram();
                         acts = said.acts();
                         if (said.kind() == Telegram.Kind.SPEED) {
+                            if (!speedControl())
+                                continue;
                             if (nextLimit < 0 && d >= 0 && said.speed() != limit) {
                                 nextLimit = said.speed();
                                 limitDistance = d;
                             }
                             restriction = said.speed();
-                        } else if (said.kind() == Telegram.Kind.STOP || said.kind() == Telegram.Kind.DEFAULT)
-                            restriction = 0;
+                        } else if (signalling() && (said.kind() == Telegram.Kind.STOP || said.kind() == Telegram.Kind.DEFAULT)) {
+                            // A balise that tells of a signal at stop: the train stops at the signal, not at the balise.
+                            double at = item.distance();
+                            boolean signalBeyond = ahead.stream().anyMatch(other -> other.kind() == LookAhead.Kind.SIGNAL && other.distance() > at);
+                            if (!signalBeyond)
+                                restriction = 0;
+                        }
                     }
                     case SIGNAL -> {
-                        if (!(level.getBlockEntity(item.source()) instanceof com.clau.catenary.signal.LineSignalBlockEntity light))
+                        if (!signalling() || !(level.getBlockEntity(item.source()) instanceof com.clau.catenary.signal.LineSignalBlockEntity light))
                             continue;
                         var aspect = light.aspect();
-                        if (signal < 0 && d >= 0) {
+                        if (signal < 0 && d >= MARGIN) {
                             signal = aspect.ordinal();
                             signalDistance = d;
                         }
-                        if (aspect == com.clau.catenary.signal.Aspect.STOP || aspect == com.clau.catenary.signal.Aspect.OFF)
-                            restriction = 0;
+                        boolean stop = aspect == com.clau.catenary.signal.Aspect.STOP || aspect == com.clau.catenary.signal.Aspect.OFF;
+                        // The antenna is not at the front: within the margin the front may already be at the signal, and
+                        // then the train itself takes the block behind it and turns it red. So near the signal only a
+                        // signal that was already at stop before holds the train.
+                        if (d >= MARGIN || d >= 0 && redAhead.contains(item)) {
+                            if (stop) {
+                                redNow.add(item);
+                                restriction = 0;
+                            }
+                        } else if (d < 0 && acts && stop && redAhead.contains(item) && !tripped) {
+                            // It was at stop when the train came to it, and the train went past it: it is tripped.
+                            tripped = true;
+                            still = 0;
+                            level.playSound(null, worldPosition, SoundEvents.NOTE_BLOCK_BIT.value(), SoundSource.BLOCKS, 1, 0.5f);
+                        }
                     }
                     case SWITCH -> {
                         if (route < 0 && d >= 0 && level.getBlockEntity(item.source()) instanceof com.clau.catenary.interlocking.PointMachineBlockEntity points) {
@@ -251,21 +350,29 @@ public class EvcBlockEntity extends SmartBlockEntity implements IHaveGoggleInfor
                         }
                     }
                 }
-                if (restriction < 0 || restriction >= best)
+                // A stop already passed is behind the train: what it said was taken when the train went over it.
+                if (restriction < 0 || restriction >= best || restriction == 0 && d < 0)
                     continue;
-                double allowed = restriction == 0 ? Math.max(CREEP, curve(0, d - MARGIN)) : curve(restriction, d);
+                // To a stop: down the curve, then the creep speed up to the stopping point, and nothing beyond it.
+                double allowed = restriction == 0 ? d - MARGIN > 0 ? Math.max(CREEP, curve(0, d - MARGIN)) : 0 : curve(restriction, d);
                 if (allowed < best) {
                     best = allowed;
                     target = restriction;
                     targetDistance = Math.max(0, restriction == 0 ? d - MARGIN : d);
                 }
-                if (acts && allowed < bestEnforced)
-                    bestEnforced = allowed;
+                if (acts) {
+                    bestEnforced = Math.min(bestEnforced, allowed);
+                    bestHeld = Math.min(bestHeld, restriction == 0 && d - MARGIN > 0 ? Math.max(INCH, curve(0, d - MARGIN)) : allowed);
+                    double v = speed / 3.6;
+                    emergency |= restriction == 0 && speed > 2 * INCH && v * v / 2 / Math.max(d - MARGIN, 0.25) > SERVICE;
+                }
             }
         }
+        redAhead = redNow;
         clientLine = line;
         permitted = best == Double.MAX_VALUE ? line : (int) Math.floor(best);
         enforced = bestEnforced == Double.MAX_VALUE ? lineEnforced : (int) Math.floor(bestEnforced);
+        held = tripped ? 0 : bestHeld == Double.MAX_VALUE ? -1 : bestHeld;
         shown = new Ahead(target, targetDistance, nextLimit, limitDistance, signal, signalDistance, route, routeDistance);
     }
 
@@ -275,6 +382,12 @@ public class EvcBlockEntity extends SmartBlockEntity implements IHaveGoggleInfor
     }
 
     private int clientLine;
+    private double instant = Double.NaN;
+    /**
+     * The signals ahead that were at stop the last time it looked. Each place in the look ahead counts on its own: on a
+     * loop of track the same signal comes again a lap later.
+     */
+    private java.util.Set<LookAhead.Target> redAhead = java.util.Set.of();
 
     /** The line speed shown to the driver, in km/h; 0 if there is no limit. */
     private int linePermitted() {
@@ -282,8 +395,8 @@ public class EvcBlockEntity extends SmartBlockEntity implements IHaveGoggleInfor
             return 0;
         if (tripped)
             return 0;
-        int shown = limit;
-        if (caution)
+        int shown = speedControl() ? limit : 0;
+        if (caution && signalling())
             shown = shown == 0 ? RELEASE : Math.min(shown, RELEASE);
         return shown;
     }
@@ -295,9 +408,9 @@ public class EvcBlockEntity extends SmartBlockEntity implements IHaveGoggleInfor
         if (tripped)
             return 0;
         int enforced = -1;
-        if (limitActs && limit > 0)
+        if (limitActs && limit > 0 && speedControl())
             enforced = limit;
-        if (caution && cautionActs)
+        if (caution && cautionActs && signalling())
             enforced = enforced < 0 ? RELEASE : Math.min(enforced, RELEASE);
         return enforced;
     }
@@ -311,7 +424,12 @@ public class EvcBlockEntity extends SmartBlockEntity implements IHaveGoggleInfor
     }
 
     public boolean braking() {
-        return braking;
+        return brake > 0;
+    }
+
+    /** How hard it brakes through redstone, from 0 to 15. */
+    public int brake() {
+        return brake;
     }
 
     /** How fast the train goes, in km/h. */
@@ -335,8 +453,14 @@ public class EvcBlockEntity extends SmartBlockEntity implements IHaveGoggleInfor
         speed = speed * 0.75 + raw * 0.25;
         if (speed < 0.2)
             speed = 0;
+        instant = raw;
         supervise(speed);
-        if ((Math.abs(speed - sent) > 0.5 || !shown.equals(sentShown) || permitted != sentPermitted) && level.getGameTime() % 5 == 0) {
+        regulates = held >= 0 && LOCONAUTICS && TractionControl.hold((net.minecraft.server.level.ServerLevel) level, worldPosition, held);
+        // A radio that was taken away or switched off tells no more.
+        if (heardBy >= 0 && level.getGameTime() - toldAt > 4 * com.clau.catenary.radio.Radio.EVERY)
+            heardBy = -1;
+        if ((Math.abs(speed - sent) > 0.5 || !shown.equals(sentShown) || permitted != sentPermitted || heardBy != sentHeardBy) && level.getGameTime() % 5 == 0) {
+            sentHeardBy = heardBy;
             sent = speed;
             sentShown = shown;
             sentPermitted = permitted;
@@ -347,10 +471,14 @@ public class EvcBlockEntity extends SmartBlockEntity implements IHaveGoggleInfor
     /** Checks the speed against what it enforces. Public for the tests, which cannot move a block. */
     public void supervise(double kmh) {
         speed = kmh;
+        // The brake is let go by the speed of this very tick: a handbrake stops a train in a moment, and the smoothed
+        // speed would see it too late.
+        double now = Double.isNaN(instant) ? kmh : instant;
+        instant = Double.NaN;
         evaluate();
         if (isolated()) {
             warning = false;
-            setBraking(false);
+            brake(0);
             return;
         }
         if (tripped) {
@@ -365,20 +493,33 @@ public class EvcBlockEntity extends SmartBlockEntity implements IHaveGoggleInfor
         }
         int enforced = enforced();
         boolean warn = enforced >= 0 && kmh > enforced + WARN;
-        boolean brake = tripped || enforced >= 0 && (braking ? kmh > enforced : kmh > enforced + BRAKE);
+        // A train it holds by its traction slows down on its own, with no jerk: the brake is for when it does not.
+        boolean over = enforced == 0 ? now >= 1 : enforced > 0 && (braking() ? now > enforced + 0.5 : kmh > enforced + BRAKE);
+        unruly = over ? unruly + 1 : 0;
+        boolean trusted = regulates && unruly < PATIENCE && !emergency;
+        int force = 0;
+        if (tripped || emergency)
+            force = 15;
+        else if (enforced == 0)
+            // At the stopping point it holds the brake on, as the motor may still pull.
+            force = over && trusted ? 0 : 15;
+        else if (over && !trusted)
+            // Harder the more it is over: against a motor that pulls all the time it finds its balance a little over the
+            // limit, where full brake, on and off, would make the train lurch.
+            force = Math.clamp((int) Math.ceil((now - enforced) * 1.5), 1, 15);
         if (warn && !warning)
             level.playSound(null, worldPosition, SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.BLOCKS, 0.8f, 1.6f);
         if (warn != warning) {
             warning = warn;
             notifyUpdate();
         }
-        setBraking(brake);
+        brake(force);
     }
 
-    private void setBraking(boolean brake) {
-        if (brake == braking)
+    private void brake(int force) {
+        if (force == brake)
             return;
-        braking = brake;
+        brake = force;
         if (level != null) {
             level.updateNeighborsAt(worldPosition, getBlockState().getBlock());
             notifyUpdate();
@@ -388,14 +529,15 @@ public class EvcBlockEntity extends SmartBlockEntity implements IHaveGoggleInfor
     @Override
     protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         super.write(tag, registries, clientPacket);
-        tag.putString("Switch", toggle.name());
+        tag.putBoolean("SignalsOff", !signalling());
+        tag.putBoolean("SpeedOff", !speedControl());
         tag.putBoolean("Etcs", etcs);
         tag.putBoolean("Tripped", tripped);
         tag.putBoolean("Caution", caution);
         tag.putBoolean("CautionActs", cautionActs);
         tag.putInt("Limit", limit);
         tag.putBoolean("LimitActs", limitActs);
-        tag.putBoolean("Braking", braking);
+        tag.putInt("Brake", brake);
         if (last != null)
             tag.put("Last", last.write());
         tag.put("Ahead", LookAhead.write(ahead));
@@ -407,20 +549,24 @@ public class EvcBlockEntity extends SmartBlockEntity implements IHaveGoggleInfor
             tag.putInt("Line", clientLine);
             tag.putInt("Enforced", enforced);
             tag.put("Shown", shown.write());
+            tag.putInt("HeardBy", heardBy);
         }
     }
 
     @Override
     protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         super.read(tag, registries, clientPacket);
-        toggle = EvcSwitch.ISOLATED.name().equals(tag.getString("Switch")) ? EvcSwitch.ISOLATED : EvcSwitch.IN_SERVICE;
+        // Before it had two switches it had one, for both.
+        boolean off = EvcSwitch.ISOLATED.name().equals(tag.getString("Switch"));
+        signals = off || tag.getBoolean("SignalsOff") ? EvcSwitch.ISOLATED : EvcSwitch.IN_SERVICE;
+        speeds = off || tag.getBoolean("SpeedOff") ? EvcSwitch.ISOLATED : EvcSwitch.IN_SERVICE;
         etcs = tag.getBoolean("Etcs");
         tripped = tag.getBoolean("Tripped");
         caution = tag.getBoolean("Caution");
         cautionActs = tag.getBoolean("CautionActs");
         limit = tag.getInt("Limit");
         limitActs = tag.getBoolean("LimitActs");
-        braking = tag.getBoolean("Braking");
+        brake = tag.getInt("Brake");
         last = tag.contains("Last") ? Telegram.read(tag.getCompound("Last")) : null;
         ahead = LookAhead.read(tag.getList("Ahead", net.minecraft.nbt.Tag.TAG_COMPOUND));
         travelled = tag.getDouble("Travelled");
@@ -431,6 +577,7 @@ public class EvcBlockEntity extends SmartBlockEntity implements IHaveGoggleInfor
             clientLine = tag.getInt("Line");
             enforced = tag.getInt("Enforced");
             shown = Ahead.read(tag.getCompound("Shown"));
+            heardBy = tag.contains("HeardBy") ? tag.getInt("HeardBy") : -1;
         }
     }
 
@@ -439,13 +586,19 @@ public class EvcBlockEntity extends SmartBlockEntity implements IHaveGoggleInfor
         tooltip.add(Component.literal("    ").append(Component.translatable(mode().key())).withStyle(isolated() ? ChatFormatting.GOLD : ChatFormatting.AQUA));
         if (isolated())
             return true;
+        if (!signalling())
+            tooltip.add(line("signals_off").withStyle(ChatFormatting.GOLD));
+        if (!speedControl())
+            tooltip.add(line("speed_off").withStyle(ChatFormatting.GOLD));
+        else
+            tooltip.add(line(heardBy < 0 ? "radio.none" : heardBy == 0 ? "radio.silent" : "radio.heard").withStyle(heardBy > 0 ? ChatFormatting.GREEN : ChatFormatting.DARK_GRAY));
         tooltip.add(line("speed", SpeedUnit.shown(speed)).withStyle(ChatFormatting.GRAY));
         int permitted = permitted();
         tooltip.add(line(permitted > 0 ? "permitted" : "no_limit", SpeedUnit.shown(permitted))
                 .withStyle(enforced() >= 0 ? ChatFormatting.WHITE : ChatFormatting.GRAY));
         if (last != null)
             tooltip.add(line("last", last.describe()).withStyle(ChatFormatting.DARK_GRAY));
-        if (braking)
+        if (braking())
             tooltip.add(line("braking").withStyle(ChatFormatting.RED));
         return true;
     }
