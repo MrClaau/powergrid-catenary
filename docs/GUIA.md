@@ -1,4 +1,4 @@
-# Catenaria de Power Grid 0.15.0
+# Catenaria de Power Grid 0.16.0
 
 Minecraft 1.21.1, NeoForge, Power Grid 0.6.2, Create 6.0.x.
 
@@ -355,17 +355,17 @@ Esta primera fase pone en la vía lo que un tren europeo lee: señales luminosas
 | Pieza | Qué hace | Receta |
 |---|---|---|
 | **Vinculador de señalización** | Une dos bloques de señalización: clic en uno y luego en el otro | Tubo de electrones arriba, chapa de hierro abajo en diagonal |
-| **Señal de velocidad** | Un disco blanco con borde rojo y un número. No necesita corriente | Tinte rojo, hormigón blanco, chapa de hierro (en columna) → 2 |
-| **Señal de velocidad dinámica** | Una pantalla con dos velocidades, normal y reducida | Chapas, cristal negro, tubo de electrones y redstone |
+| **Señal de velocidad** | Un cartel blanco con el número, dentro de una caja con visera. No necesita corriente | Tinte rojo, hormigón blanco, chapa de hierro (en columna) → 2 |
+| **Señal de velocidad dinámica** | Una pantalla en caja con dos velocidades, normal y reducida | Chapas, cristal negro, tubo de electrones y redstone |
 | **Motor de agujas** | Mueve un desvío y cierra el camino que no toca | Chapas, pistón y tubo de electrones |
 | **Indicador de dirección** | Pantalla que dibuja con luces hacia dónde va el desvío | Chapas, cristal negro y polvo de piedra luminosa |
 | **Antena de balizas** | Va debajo del tren y lee las balizas al pasar | Chapas, tubo de electrones y 3 chapas de cobre |
 | **EVC** | El ordenador del tren: guarda lo que dicen las balizas y frena si hace falta | Chapas, 3 tubos de electrones y un mecanismo de precisión |
-| **DMI** | La pantalla de cabina | Chapas, panel de cristal y tubo de electrones |
+| **DMI** | La pantalla de cabina: una cuña baja de medio bloque que no tapa la vista | Chapas, panel de cristal y tubo de electrones |
 
 **Unidades de velocidad.** Cada jugador elige si ve km/h, mph o bloques por segundo: en la lista de mods, botón de configuración de este mod, o en `config/powergrid_catenary-client.toml`. Cambia lo que ves en las señales, en la pantalla de cabina y en los menús; a los demás jugadores no les afecta. Por dentro todo va en km/h (1 bloque/s = 3,6 km/h).
 
-**Las señales de velocidad** se cuelgan de una viga de Create, como la señal luminosa: sus soportes se agarran a la viga de detrás.
+**Las señales de velocidad** se cuelgan de una viga de Create, como la señal luminosa: sus soportes se agarran a la viga de detrás. Van dentro de una caja con visera, como las de las vías de verdad: la fija es un cartel blanco con el número en negro; la dinámica, una pantalla negra con el número en blanco, o en amarillo cuando reduce.
 
 - **Solas solo informan:** el maquinista las ve, pero el tren no sabe nada.
 - **Para que el tren se entere**, pon una baliza fija en la vía y vincúlala con la señal: clic con el vinculador en la baliza y luego en la señal. La baliza da entonces la velocidad de la señal, y si la cambias, cambia también lo que dice.
@@ -389,11 +389,16 @@ Esta primera fase pone en la vía lo que un tren europeo lee: señales luminosas
 - **La antena** va debajo del suelo, como mucho a 3,5 bloques de los raíles. Vincúlala con el EVC. Lee cada baliza al pasar por encima, solo si va en el sentido que marca la flecha de la baliza en la vía.
 - **El EVC** calcula la velocidad del tren y la permitida. Tiene un interruptor de aislamiento (con la llave): aislado no hace nada y el maquinista va por su cuenta.
   - **Límite de velocidad:** a 3 km/h por encima avisa con un pitido; a 8 km/h por encima frena hasta bajar del límite.
+  - **Curvas de frenado (como LZB):** cada baliza le cuenta al tren lo que hay por delante, hasta 400 bloques: las balizas siguientes, las señales luminosas y los desvíos con motor, siguiendo la vía por donde están puestas las agujas. Con eso el EVC calcula la velocidad que permite en cada punto para poder frenar a tiempo (a 0,7 bloques/s²) antes de un límite más bajo, o hasta 4 bloques antes de una señal en rojo o apagada. Cerca de la señal deja seguir a 15 km/h para arrimarse. Si la señal se pone en verde mientras te acercas, la curva desaparece. Sólo se hace cumplir si la baliza que lo cuenta está en modo *actuar*; si no, sólo se muestra.
   - **Anuncio de parada** (baliza en amarillo): limita a 30 km/h hasta la siguiente baliza de vía libre.
   - **Parada** (baliza de una señal en rojo, o conmutable sin LEU): frena hasta parar. Tras 3 s parado deja seguir a 30 km/h.
   - **Para frenar da una señal de redstone** por todos sus lados. Ponlo junto al freno de mano de Loconautics, o a lo que quieras que reaccione.
   - Modos: **IS** aislado, **UN** línea sin ETCS, **FS** supervisión total (tras una baliza de inicio de ETCS), **TR** disparo.
-- **La DMI** se vincula con el EVC y muestra la velocidad en grande, la permitida con ▸, una barra y el modo. Se pone roja al frenar y naranja al avisar.
+- **La DMI** se vincula con el EVC. Es una cuña inclinada que sólo ocupa medio bloque de alto: como un slab, va en la mitad de abajo o en la de arriba según dónde hagas clic al ponerla. Muestra:
+  - Arriba, el modo, la siguiente señal (un punto de su color) y el siguiente desvío (una raya recta o inclinada a su lado), cada uno con su distancia en metros (1 bloque = 1 m).
+  - En grande, la velocidad del tren; debajo, con ▸, la permitida ahora, curvas incluidas. Se pone naranja al avisar y roja al frenar.
+  - A la derecha, el límite de la línea en un cartel blanco, y debajo el siguiente límite con una flecha y su distancia.
+  - Abajo, una barra de la velocidad contra la permitida, y la barra de la curva: la distancia al punto donde hay que bajar de velocidad, que se acorta al acercarte, con la velocidad de destino y los metros.
 
 ## Qué ley ves en cada sitio
 
@@ -415,7 +420,8 @@ Esta primera fase pone en la vía lo que un tren europeo lee: señales luminosas
 - El motor de Power Grid no regenera: al frenar no devuelve energía a la red.
 - El tercer raíl queda donde lo pusiste: si cambias la vía, quítalo y vuelve a colocarlo.
 - El pantógrafo toca el hilo hasta 1 bloque a cada lado del centro.
-- El EVC no calcula curvas de frenado: los límites valen desde la baliza, no antes. Un tren rápido que pasa una baliza de 30 km/h frena después de pasarla.
+- Las curvas de frenado suponen siempre la misma deceleración (0,7 bloques/s²), sin contar el peso ni los frenos del tren.
+- Lo que hay por delante se sabe al pasar por una baliza. Si después cambia un desvío, la lista no se recalcula hasta la siguiente baliza (las señales y los límites sí se leen de nuevo). En un desvío sin motor la vista se corta, porque no se sabe por dónde irá el tren.
 - La velocidad del tren se mide por lo que se mueve el EVC en el mundo, así que tarda un momento en estabilizarse.
 - El enclavamiento mira si hay un tren cerca del desvío, no si la ruta entera está libre.
 

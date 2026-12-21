@@ -16,7 +16,7 @@ Trenes eléctricos de verdad para [Create: Power Grid](https://modrinth.com/mod/
 - **Transformador de techo** con las vueltas que tú elijas.
 - **Luces de tren** de colores, y **mangueras** para pasar la corriente de un vagón a otro.
 - **Señalización ETCS (primera fase):** señales luminosas con corriente, LEU, balizas fijas y conmutables, y cable de control.
-- **Desvíos y ETCS a bordo:** motor de agujas con enclavamiento e indicador de dirección, señales de velocidad fijas y dinámicas, y antena, EVC y pantalla de cabina. Cada jugador elige km/h, mph o bloques por segundo.
+- **Desvíos y ETCS a bordo:** motor de agujas con enclavamiento e indicador de dirección, señales de velocidad fijas y dinámicas, y antena, EVC y pantalla de cabina con curvas de frenado tipo LZB. Cada jugador elige km/h, mph o bloques por segundo.
 - **Indicadores y mandos** de Loconautics para verlo y controlarlo todo desde la cabina.
 
 | | |
