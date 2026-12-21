@@ -1,5 +1,8 @@
 {
   "parent": "powergrid_catenary:block/marker_light_warm",
+  "textures": {
+    "lens": "powergrid_catenary:block/lens_warm_empty"
+  },
   "display": {
     "gui": {
       "rotation": [

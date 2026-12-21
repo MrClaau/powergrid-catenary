@@ -9,6 +9,9 @@
     "powergrid_catenary:pantograph": {
       "kind": "binary"
     },
+    "powergrid_catenary:diamond_pantograph": {
+      "kind": "binary"
+    },
     "powergrid_catenary:third_rail_shoe": {
       "kind": "binary"
     }

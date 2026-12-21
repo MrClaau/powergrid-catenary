@@ -29,6 +29,7 @@ public abstract class HoldMenu extends BlockEntityBehaviour implements ValueSett
     private final MutableComponent label;
     private final MenuSlot slot;
     private BooleanSupplier active = () -> true;
+    private java.util.function.Consumer<Player> click = player -> {};
 
     protected HoldMenu(String label, SmartBlockEntity be, BehaviourType<?> type, int id, MenuSlot slot) {
         super(be);
@@ -41,6 +42,18 @@ public abstract class HoldMenu extends BlockEntityBehaviour implements ValueSett
     public HoldMenu onlyWhen(BooleanSupplier active) {
         this.active = active;
         return this;
+    }
+
+    /** What a short click does, on the server. */
+    public HoldMenu onClick(java.util.function.Consumer<Player> click) {
+        this.click = click;
+        return this;
+    }
+
+    @Override
+    public void onShortInteract(Player player, net.minecraft.world.InteractionHand hand, net.minecraft.core.Direction side, net.minecraft.world.phys.BlockHitResult hit) {
+        if (!getWorld().isClientSide)
+            click.accept(player);
     }
 
     public MutableComponent label() {

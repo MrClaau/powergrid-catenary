@@ -41,6 +41,8 @@ import org.patryk3211.powergrid.electricity.wire.powercord.IAcceptCord;
 public class TrainLightBlock extends DirectionalElectricBlock implements IBE<TrainLightBlockEntity>, IAcceptCord {
     public static final EnumProperty<LightColor> COLOR = EnumProperty.create("color", LightColor.class);
     public static final IntegerProperty GLOW = IntegerProperty.create("glow", 0, 2);
+    /** Good by default only so that lights placed before this existed keep their bulb: a new one is placed empty. */
+    public static final EnumProperty<LightBulb> BULB = EnumProperty.create("bulb", LightBulb.class);
 
     private static final TerminalBoundingBox[] MARKER_TERMINALS = {
             new TerminalBoundingBox(IDecoratedTerminal.POSITIVE, 2.5, 7, 14, 5, 9, 16).withColor(IDecoratedTerminal.RED),
@@ -59,7 +61,7 @@ public class TrainLightBlock extends DirectionalElectricBlock implements IBE<Tra
     public TrainLightBlock(Properties properties, LightKind kind) {
         super(properties.lightLevel(state -> kind.emission(state.getValue(GLOW))));
         this.kind = kind;
-        registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(COLOR, LightColor.WHITE).setValue(GLOW, 0));
+        registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(COLOR, LightColor.WHITE).setValue(GLOW, 0).setValue(BULB, LightBulb.GOOD));
         TerminalBoundingBox[] terminals = kind == LightKind.MARKER ? MARKER_TERMINALS : HEADLIGHT_TERMINALS;
         setTerminalCollection(BlockStateTerminalCollection.builder(this)
                 .forAllStates(state -> BlockStateTerminalCollection.each(terminals, terminal -> turn(terminal, state.getValue(FACING))))
@@ -91,12 +93,12 @@ public class TrainLightBlock extends DirectionalElectricBlock implements IBE<Tra
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(COLOR, GLOW);
+        builder.add(COLOR, GLOW, BULB);
     }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return defaultBlockState().setValue(FACING, context.getClickedFace());
+        return defaultBlockState().setValue(FACING, context.getClickedFace()).setValue(BULB, LightBulb.NONE);
     }
 
     @Override
@@ -113,15 +115,25 @@ public class TrainLightBlock extends DirectionalElectricBlock implements IBE<Tra
             }
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
-        if (stack.is(ModdedItems.LIGHT_BULB.get()) && level.getBlockEntity(pos) instanceof TrainLightBlockEntity light && light.isBurnt()) {
+        if (stack.is(ModdedItems.LIGHT_BULB.get()) && level.getBlockEntity(pos) instanceof TrainLightBlockEntity light && light.bulb() != LightBulb.GOOD) {
             if (!level.isClientSide) {
-                light.replaceLamp();
+                light.fitBulb();
                 level.playSound(null, pos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 1, 1);
                 stack.consume(1, player);
             }
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
         return super.useItemOn(stack, state, level, pos, player, hand, hit);
+    }
+
+    /** A short click with an empty hand away from the menus takes the bulb out. */
+    @Override
+    protected net.minecraft.world.InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (level.getBlockEntity(pos) instanceof TrainLightBlockEntity light && light.bulb() != LightBulb.NONE) {
+            light.handBulb(player);
+            return net.minecraft.world.InteractionResult.sidedSuccess(level.isClientSide);
+        }
+        return super.useWithoutItem(state, level, pos, player, hit);
     }
 
     @Override

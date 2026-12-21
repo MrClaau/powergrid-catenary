@@ -20,7 +20,6 @@ public class ChoiceMenu<E extends INamedIconOptions> extends HoldMenu {
     private final Supplier<List<E>> options;
     private final Supplier<E> getter;
     private final Consumer<E> setter;
-    private Consumer<Player> click = player -> {};
 
     public ChoiceMenu(String label, SmartBlockEntity be, BehaviourType<?> type, MenuSlot slot, Supplier<List<E>> options, Supplier<E> getter, Consumer<E> setter) {
         super(label, be, type, 0, slot);
@@ -30,8 +29,9 @@ public class ChoiceMenu<E extends INamedIconOptions> extends HoldMenu {
     }
 
     /** What a short click does, on the server. */
+    @Override
     public ChoiceMenu<E> onClick(Consumer<Player> click) {
-        this.click = click;
+        super.onClick(click);
         return this;
     }
 
@@ -58,11 +58,5 @@ public class ChoiceMenu<E extends INamedIconOptions> extends HoldMenu {
     public static ValueSettingsBoard board(Component label, List<? extends INamedIconOptions> options) {
         return new ValueSettingsBoard(label, options.size() - 1, 1, List.of(Component.literal("Select")),
                 new ValueSettingsFormatter.ScrollOptionSettingsFormatter(options.toArray(INamedIconOptions[]::new)));
-    }
-
-    @Override
-    public void onShortInteract(Player player, InteractionHand hand, Direction side, BlockHitResult hit) {
-        if (!getWorld().isClientSide)
-            click.accept(player);
     }
 }
