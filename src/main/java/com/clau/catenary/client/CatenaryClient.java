@@ -28,10 +28,18 @@ public final class CatenaryClient {
         event.registerBlockEntityRenderer(PowerGridCatenary.JUMPER_BE.get(), JumperRenderer::new);
         event.registerBlockEntityRenderer(PowerGridCatenary.LINE_SIGNAL_BE.get(), SignalRenderers.Lamps::new);
         event.registerBlockEntityRenderer(PowerGridCatenary.BALISE_BE.get(), SignalRenderers.Balises::new);
+        event.registerBlockEntityRenderer(PowerGridCatenary.SPEED_SIGN_BE.get(), BoardRenderers.Signs::new);
+        event.registerBlockEntityRenderer(PowerGridCatenary.DYNAMIC_SPEED_SIGN_BE.get(), BoardRenderers.Signs::new);
+        event.registerBlockEntityRenderer(PowerGridCatenary.DMI_BE.get(), BoardRenderers.Dmi::new);
+        event.registerBlockEntityRenderer(PowerGridCatenary.POINT_MACHINE_BE.get(), SignalRenderers.Targets::new);
     }
 
     @SubscribeEvent
     static void itemModels(FMLClientSetupEvent event) {
+        // The speed unit can be chosen from the list of mods, as well as in the file of options.
+        net.neoforged.fml.ModList.get().getModContainerById(PowerGridCatenary.ID).ifPresent(container ->
+                container.registerExtensionPoint(net.neoforged.neoforge.client.gui.IConfigScreenFactory.class,
+                        net.neoforged.neoforge.client.gui.ConfigurationScreen::new));
         event.enqueueWork(() -> {
             for (var pantograph : new ItemLike[]{PowerGridCatenary.PANTOGRAPH, PowerGridCatenary.DIAMOND_PANTOGRAPH})
                 ItemProperties.register(pantograph.asItem(), ResourceLocation.fromNamespaceAndPath(PowerGridCatenary.ID, "color"),

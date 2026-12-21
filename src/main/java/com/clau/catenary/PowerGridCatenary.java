@@ -119,6 +119,28 @@ public class PowerGridCatenary {
             com.simibubi.create.content.trains.graph.EdgePointType.register(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(ID, "balise"),
                     com.clau.catenary.balise.BaliseEdgePoint::new);
 
+    /** Speed signs, switches and the equipment of the trains. */
+    public static final DeferredBlock<com.clau.catenary.speed.SpeedSignBlock> SPEED_SIGN =
+            BLOCKS.registerBlock("speed_sign", com.clau.catenary.speed.SpeedSignBlock::new, metal());
+    public static final DeferredBlock<com.clau.catenary.speed.DynamicSpeedSignBlock> DYNAMIC_SPEED_SIGN =
+            BLOCKS.registerBlock("dynamic_speed_sign", com.clau.catenary.speed.DynamicSpeedSignBlock::new, metal());
+    public static final DeferredBlock<com.clau.catenary.interlocking.PointMachineBlock> POINT_MACHINE =
+            BLOCKS.registerBlock("point_machine", com.clau.catenary.interlocking.PointMachineBlock::new, metal());
+    public static final DeferredBlock<com.clau.catenary.interlocking.RouteIndicatorBlock> ROUTE_INDICATOR =
+            BLOCKS.registerBlock("route_indicator", com.clau.catenary.interlocking.RouteIndicatorBlock::new, metal());
+    public static final DeferredBlock<com.clau.catenary.onboard.OnboardBlock<com.clau.catenary.onboard.AntennaBlockEntity>> BALISE_ANTENNA =
+            BLOCKS.registerBlock("balise_antenna", p -> new com.clau.catenary.onboard.OnboardBlock<>(p, com.clau.catenary.onboard.AntennaBlockEntity.class,
+                    () -> PowerGridCatenary.ANTENNA_BE.get(), d -> net.minecraft.world.level.block.Block.box(2, 12, 2, 14, 16, 14), false), metal());
+    public static final DeferredBlock<com.clau.catenary.onboard.OnboardBlock<com.clau.catenary.onboard.EvcBlockEntity>> EVC =
+            BLOCKS.registerBlock("evc", p -> new com.clau.catenary.onboard.OnboardBlock<>(p, com.clau.catenary.onboard.EvcBlockEntity.class,
+                    () -> PowerGridCatenary.EVC_BE.get(), d -> com.clau.catenary.onboard.Shapes.EVC.get(d), true), metal());
+    public static final DeferredBlock<com.clau.catenary.onboard.OnboardBlock<com.clau.catenary.onboard.DmiBlockEntity>> DMI =
+            BLOCKS.registerBlock("dmi", p -> new com.clau.catenary.onboard.OnboardBlock<>(p, com.clau.catenary.onboard.DmiBlockEntity.class,
+                    () -> PowerGridCatenary.DMI_BE.get(), d -> com.clau.catenary.onboard.Shapes.DMI.get(d), false), metal().lightLevel(s -> 3));
+    public static final com.simibubi.create.content.trains.graph.EdgePointType<com.clau.catenary.interlocking.PointsEdgePoint> POINTS_POINT =
+            com.simibubi.create.content.trains.graph.EdgePointType.register(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(ID, "points"),
+                    com.clau.catenary.interlocking.PointsEdgePoint::new);
+
     public static final DeferredBlock<JumperBlock> JUMPER =
             BLOCKS.registerBlock("jumper", JumperBlock::new, metal());
 
@@ -141,6 +163,7 @@ public class PowerGridCatenary {
     public static final DeferredItem<WireItem> RIGID_CATENARY = ITEMS.registerItem("rigid_catenary", WireItem::new);
     /** Thin and insulated, for signalling: it carries the channels of {@link com.clau.catenary.control.ControlNetworks}. */
     public static final DeferredItem<WireItem> CONTROL_CABLE = ITEMS.registerItem("control_cable", WireItem::new);
+    public static final DeferredItem<com.clau.catenary.linking.LinkerItem> LINKER = ITEMS.registerItem("signal_linker", com.clau.catenary.linking.LinkerItem::new);
     public static final java.util.List<DeferredItem<WireItem>> CATENARY_STYLES = java.util.List.of(IRON_CATENARY_WIRE);
 
     /** Whether it is a catenary wire, with messenger and droppers: the copper one or the iron one. */
@@ -199,7 +222,36 @@ public class PowerGridCatenary {
             BLOCK_ENTITIES.register("balise", () ->
                     BlockEntityType.Builder.of(com.clau.catenary.balise.BaliseBlockEntity::new, FIXED_BALISE.get(), SWITCHABLE_BALISE.get()).build(null));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.clau.catenary.speed.SpeedSignBlockEntity>> SPEED_SIGN_BE =
+            BLOCK_ENTITIES.register("speed_sign", () ->
+                    BlockEntityType.Builder.of(com.clau.catenary.speed.SpeedSignBlockEntity::new, SPEED_SIGN.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.clau.catenary.speed.DynamicSpeedSignBlockEntity>> DYNAMIC_SPEED_SIGN_BE =
+            BLOCK_ENTITIES.register("dynamic_speed_sign", () ->
+                    BlockEntityType.Builder.of(com.clau.catenary.speed.DynamicSpeedSignBlockEntity::new, DYNAMIC_SPEED_SIGN.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.clau.catenary.interlocking.PointMachineBlockEntity>> POINT_MACHINE_BE =
+            BLOCK_ENTITIES.register("point_machine", () ->
+                    BlockEntityType.Builder.of(com.clau.catenary.interlocking.PointMachineBlockEntity::new, POINT_MACHINE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.clau.catenary.interlocking.RouteIndicatorBlockEntity>> ROUTE_INDICATOR_BE =
+            BLOCK_ENTITIES.register("route_indicator", () ->
+                    BlockEntityType.Builder.of(com.clau.catenary.interlocking.RouteIndicatorBlockEntity::new, ROUTE_INDICATOR.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.clau.catenary.onboard.AntennaBlockEntity>> ANTENNA_BE =
+            BLOCK_ENTITIES.register("balise_antenna", () ->
+                    BlockEntityType.Builder.of(com.clau.catenary.onboard.AntennaBlockEntity::new, BALISE_ANTENNA.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.clau.catenary.onboard.EvcBlockEntity>> EVC_BE =
+            BLOCK_ENTITIES.register("evc", () ->
+                    BlockEntityType.Builder.of(com.clau.catenary.onboard.EvcBlockEntity::new, EVC.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.clau.catenary.onboard.DmiBlockEntity>> DMI_BE =
+            BLOCK_ENTITIES.register("dmi", () ->
+                    BlockEntityType.Builder.of(com.clau.catenary.onboard.DmiBlockEntity::new, DMI.get()).build(null));
+
     static {
+        ITEMS.registerSimpleBlockItem(SPEED_SIGN);
+        ITEMS.registerSimpleBlockItem(DYNAMIC_SPEED_SIGN);
+        ITEMS.registerItem("point_machine", p -> new com.simibubi.create.content.trains.track.TrackTargetingBlockItem(POINT_MACHINE.get(), p, POINTS_POINT));
+        ITEMS.registerSimpleBlockItem(ROUTE_INDICATOR);
+        ITEMS.registerSimpleBlockItem(BALISE_ANTENNA);
+        ITEMS.registerSimpleBlockItem(EVC);
+        ITEMS.registerSimpleBlockItem(DMI);
         ITEMS.registerSimpleBlockItem(SHOE);
         ITEMS.registerItem("line_signal", p -> new com.simibubi.create.content.trains.track.TrackTargetingBlockItem(LINE_SIGNAL.get(), p,
                 com.simibubi.create.content.trains.graph.EdgePointType.SIGNAL));
@@ -241,6 +293,14 @@ public class PowerGridCatenary {
                     out.accept(LEU);
                     out.accept(FIXED_BALISE);
                     out.accept(SWITCHABLE_BALISE);
+                    out.accept(SPEED_SIGN);
+                    out.accept(DYNAMIC_SPEED_SIGN);
+                    out.accept(POINT_MACHINE);
+                    out.accept(ROUTE_INDICATOR);
+                    out.accept(LINKER);
+                    out.accept(BALISE_ANTENNA);
+                    out.accept(EVC);
+                    out.accept(DMI);
                     for (DyeColor color : DyeColor.values())
                         if (color != DyeColor.WHITE)
                             out.accept(PANTOGRAPH.get().stack(color));
@@ -255,7 +315,8 @@ public class PowerGridCatenary {
                 .build());
     }
 
-    public PowerGridCatenary(IEventBus modBus) {
+    public PowerGridCatenary(IEventBus modBus, net.neoforged.fml.ModContainer container) {
+        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.CLIENT, com.clau.catenary.speed.SpeedUnit.SPEC);
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);

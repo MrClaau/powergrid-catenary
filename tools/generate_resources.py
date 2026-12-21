@@ -485,6 +485,91 @@ icons=["""
 .......##.......
 .......##.......
 .......##.......
+.....######....."""
+,"""
+................
+.....######.....
+...##......##...
+..#....##....#..
+..#....##....#..
+.#............#.
+.#.....##.....#.
+.#.....##.....#.
+.#.....##.....#.
+.#.....##.....#.
+..#....##....#..
+..#....##....#..
+...##......##...
+.....######.....
+................
+................"""
+,"""
+.......##.......
+......####......
+......#..#......
+.....##..##.....
+.....#.##.#.....
+....##.##.##....
+....#..##..#....
+...##..##..##...
+...#...##...#...
+..##........##..
+..#....##....#..
+.##....##....##.
+.#............#.
+.##############.
+................
+................"""
+,"""
+.......##.......
+......####......
+.....######.....
+....##.##.##....
+.......##.......
+.......##.......
+.......##.......
+.......##.......
+.......##.......
+.......##.......
+.......##.......
+.......##.......
+.......##.......
+.......##.......
+.......##.......
+................"""
+,"""
+..........#####.
+...........####.
+..........#####.
+.........###.##.
+........###...#.
+.......###......
+......###.......
+.....###........
+....###.........
+....##..........
+....##..........
+....##..........
+....##..........
+....##..........
+....##..........
+................"""
+,"""
+.....######.....
+...##......##...
+..#.........##..
+.#.........###..
+.#........###.#.
+#........###...#
+#.......###....#
+#......###.....#
+#.....###......#
+#....###.......#
+.#..###.......#.
+.#.###........#.
+..###........#..
+..##.......##...
+...##......##...
 .....######....."""]
 icons=[g.strip("\n").split("\n") for g in icons]
 assert all(len(g)==16 and all(len(r)==16 for r in g) for g in icons)
@@ -736,7 +821,7 @@ rec('line_signal',["SRS","SYS","SGS"],{"S":"create:iron_sheet","R":"minecraft:re
 rec('leu',["SSS","ECE","SSS"],{"S":"create:iron_sheet","E":"create:electron_tube","C":"minecraft:comparator"},'leu',1)
 rec('fixed_balise',["SYS"," C "],{"S":"create:iron_sheet","Y":"#c:dyes/yellow","C":"create:copper_sheet"},'fixed_balise',2)
 w(f'data/{N}/recipe/switchable_balise.json',{"type":"minecraft:crafting_shapeless","category":"misc","ingredients":[{"item":f"{N}:fixed_balise"},{"item":"create:electron_tube"}],"result":{"id":f"{N}:switchable_balise","count":1}})
-w('data/minecraft/tags/block/mineable/pickaxe.json',{"values":[f"{N}:{k}" for k in [*models,"diamond_pantograph","cantilever","dark_cantilever","rigid_catenary_mount",*lights,"jumper",*third,"line_signal","line_signal_head","leu","fixed_balise","switchable_balise"]]})
+w('data/minecraft/tags/block/mineable/pickaxe.json',{"values":[f"{N}:{k}" for k in [*models,"diamond_pantograph","cantilever","dark_cantilever","rigid_catenary_mount",*lights,"jumper",*third,"line_signal","line_signal_head","leu","fixed_balise","switchable_balise","speed_sign","dynamic_speed_sign","point_machine","route_indicator","balise_antenna","evc","dmi"]]})
 for k,e,v in (
   ("item.control_cable","Control Cable","Cable de control"),("block.line_signal","Light Signal","Señal luminosa"),
   ("block.leu","Lineside Electronic Unit (LEU)","LEU (unidad electrónica de vía)"),("block.fixed_balise","Fixed Balise","Baliza fija"),("block.switchable_balise","Switchable Balise","Baliza conmutable"),
@@ -756,10 +841,150 @@ for k,e,v in (
   ("telegram.default","Default message: stop","Telegrama por defecto: parada"),("telegram.stop","End of authority: stop here","Fin de autorización: parada aquí"),
   ("telegram.caution","Authority to the next signal, stopping there","Autorización hasta la siguiente señal, con parada en ella"),
   ("telegram.clear","Authority beyond the next signal","Autorización más allá de la siguiente señal"),
-  ("telegram.speed","Speed limit: %s km/h","Límite de velocidad: %s km/h"),("telegram.etcs_start","Start of ETCS level 1","Inicio de ETCS nivel 1"),("telegram.etcs_end","End of ETCS","Fin de ETCS"),
+  ("telegram.speed","Speed limit: %s","Límite de velocidad: %s"),("telegram.etcs_start","Start of ETCS level 1","Inicio de ETCS nivel 1"),("telegram.etcs_end","End of ETCS","Fin de ETCS"),
   ("balise.fixed.speed","Speed limit","Límite de velocidad"),("balise.fixed.etcs_start","Start of ETCS","Inicio de ETCS"),("balise.fixed.etcs_end","End of ETCS","Fin de ETCS"),
   ("balise.no_track","Not aimed at a track","No apunta a ninguna vía"),("balise.no_cable","No control cable: default message","Sin cable de control: telegrama por defecto"),
   ("balise.no_leu","No working LEU on the cable","No hay una LEU funcionando en el cable"),("balise.channel","Channel %s","Canal %s")):
+    a,b=k.split('.',1)
+    key=f"{a}.{N}.{b}" if a in ("item","block") else f"{N}.{k}"
+    E_[key]=e; S_[key]=v
+
+# ---- 0.15.0: speed signs, switches and the equipment of the trains
+def disc(fill,ring,ringw=1.7,edge=None):
+    px=[]
+    for y in range(16):
+        row=[]
+        for x in range(16):
+            r=math.hypot(x-7.5,y-7.5)
+            if r>7.9: row.append((0,0,0,0))
+            elif r>7.9-ringw: row.append(ring+(255,))
+            else: row.append(fill+(255,))
+        px.append(row)
+    return px
+raw_png(R+f'assets/{N}/textures/block/speed_sign_face.png',disc((236,236,232),(196,32,30)))
+led=[]
+for y in range(16):
+    row=[]
+    for x in range(16):
+        r=math.hypot(x-7.5,y-7.5)
+        on=6.2<r<7.6 and (x+y)%2==0
+        row.append((255,52,40,255) if on else (60,8,6,255) if 6.2<r<7.6 else (0,0,0,255))
+    led.append(row)
+raw_png(R+f'assets/{N}/textures/block/speed_ring_led.png',led)
+screen=[]
+for y in range(16):
+    row=[]
+    for x in range(16):
+        if x in (0,15) or y in (0,15): c=(40,41,45)
+        elif x%2==1 and y%2==1: c=(22,23,26)
+        else: c=(12,12,14)
+        row.append(c+(255,))
+    screen.append(row)
+raw_png(R+f'assets/{N}/textures/block/led_screen.png',screen)
+dmi_px=[]
+for y in range(16):
+    row=[]
+    for x in range(16):
+        c=(34,36,40) if x in (0,15) or y in (0,15) else (14,18,28) if 0<y<15 else (34,36,40)
+        row.append(c+(255,))
+    dmi_px.append(row)
+raw_png(R+f'assets/{N}/textures/block/dmi_screen.png',dmi_px)
+evc_px=plate((70,74,80),4,(40,42,46),(96,100,106),(120,122,126))
+for x,y,c in ((3,4,(60,220,80)),(5,4,(240,180,40)),(7,4,(230,50,40))): evc_px[y][x]=c+(255,)
+for y in range(8,13):
+    for x in range(3,13): evc_px[y][x]=((30,32,36) if (x+y)%3 else (50,52,56))+(255,)
+raw_png(R+f'assets/{N}/textures/block/evc_front.png',evc_px)
+raw_png(R+f'assets/{N}/textures/block/point_machine_case.png',plate((92,96,88),5,(58,60,56),(120,124,116),(140,142,136)))
+btex={**stex,"face":f"{N}:block/speed_sign_face","screen":f"{N}:block/led_screen","dmi":f"{N}:block/dmi_screen","evc":f"{N}:block/evc_front",
+  "machine":f"{N}:block/point_machine_case","dot":"minecraft:block/white_concrete","particle":f"{N}:block/signal_case"}
+def brackets(): return [el([6,y,9.5],[10,y+2.5,20],"#bracket") for y in (3,10.5)]+[el([4,y-0.5,19.4],[12,y+3,20],"#bracket") for y in (3,10.5)]
+fixed_sign=[face([1,1,8],[15,15,8.5],"#bracket","#face"),el([2.5,2.5,8.5],[13.5,13.5,9.5],"#bracket")]+brackets()
+for e in fixed_sign[:1]:
+    e["faces"]["south"]={"texture":"#bracket","uv":[0,0,14,14]}
+board=[face([1,1,8],[15,15,9.5],"#case","#screen"),el([2.5,2.5,9.5],[13.5,13.5,10.5],"#case")]+brackets()+\
+  [el([2,1.5,9.5],[4,3.5,11],"#copper"),el([12,1.5,9.5],[14,3.5,11],"#copper")]
+def dots(route):
+    pts=[]
+    if route=="straight": pts=[(8,3+2*i) for i in range(6)]
+    elif route in ("left","right"):
+        # straight up from the bottom, then slanting; the left is the +x side, as the driver who faces the board sees it
+        sx=1 if route=="left" else -1
+        pts=[(8,3),(8,5)]+[(8+sx*1.4*i,5+1.75*i) for i in range(1,5)]+[(8+sx*6.4,12.4)]
+    out=[]
+    for x,y in pts:
+        e=el([x-0.75,y-0.75,7.85],[x+0.75,y+0.75,8.0],"#dot"); e["shade"]=False; e["neoforge_data"]={"block_light":15,"sky_light":15}
+        out.append(e)
+    return out
+machine=[el([1,0,3],[15,6,13],"#machine"),el([0.5,6,2.5],[15.5,7,13.5],"#bracket"),el([7,1.5,0],[9,3,3],"#bracket"),el([6,1,0],[10,3.5,0.6],"#bracket"),
+  el([3,7,4],[5,9,6],"#copper"),el([11,7,4],[13,9,6],"#copper"),el([7,7,4],[9,9,6],"#copper"),el([2,1,2.8],[5,4,3],"#yellow"),el([11,1,2.8],[14,4,3],"#yellow")]
+antenna=[el([2,12,2],[14,13,14],"#black"),el([3,13,3],[13,14.5,13],"#case"),el([5,14.5,5],[11,16,11],"#bracket")]
+evc=[face([2,0,4],[14,12,14],"#case","#evc"),el([2.5,12,4.5],[13.5,12.5,13.5],"#bracket")]
+dmi=[face([1,1,12],[15,14,16],"#case","#dmi"),el([0.5,0.5,15.5],[15.5,14.5,16],"#case")]
+blocks15={"speed_sign":fixed_sign,"dynamic_speed_sign":board,"point_machine":machine,"balise_antenna":antenna,"evc":evc,"dmi":dmi}
+for k,e in blocks15.items():
+    w(f'assets/{N}/models/block/{k}.json',{"parent":"minecraft:block/block","render_type":"minecraft:cutout","textures":btex,"elements":e})
+    w(f'assets/{N}/models/item/{k}.json',{"parent":f"{N}:block/{k}"})
+    w(f'assets/{N}/blockstates/{k}.json',{"variants":{f"facing={d}":({"model":f"{N}:block/{k}","y":y} if y else {"model":f"{N}:block/{k}"}) for d,y in (("north",0),("east",90),("south",180),("west",270))}})
+for r in ("off","straight","left","right"):
+    w(f'assets/{N}/models/block/route_indicator_{r}.json',{"parent":"minecraft:block/block","render_type":"minecraft:cutout","textures":btex,"elements":board+dots(r)})
+w(f'assets/{N}/models/item/route_indicator.json',{"parent":f"{N}:block/route_indicator_left"})
+w(f'assets/{N}/blockstates/route_indicator.json',{"variants":{f"facing={d},route={r}":({"model":f"{N}:block/route_indicator_{r}","y":y} if y else {"model":f"{N}:block/route_indicator_{r}"}) for r in ("off","straight","left","right") for d,y in (("north",0),("east",90),("south",180),("west",270))}})
+for k in [*blocks15,"route_indicator"]:
+    w(f'data/{N}/loot_table/blocks/{k}.json',{"type":"minecraft:block","pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":f"{N}:{k}"}],"conditions":[{"condition":"minecraft:survives_explosion"}]}]})
+# the linker: an iron sheet with a tube on top, drawn as an item
+lk=[[(0,0,0,0)]*16 for _ in range(16)]
+for i in range(3,13):
+    for d in (0,1):
+        x,y=i+d,15-i
+        if 0<=x<16: lk[y][x]=(150,154,158,255)
+for x,y in ((12,2),(13,2),(12,3),(13,3),(11,3),(14,2),(13,1),(12,1)): lk[y][x]=(250,200,60,255)
+for x,y in ((3,13),(4,13),(3,12),(2,13),(3,14)): lk[y][x]=(70,74,80,255)
+raw_png(R+f'assets/{N}/textures/item/signal_linker.png',lk)
+w(f'assets/{N}/models/item/signal_linker.json',{"parent":"minecraft:item/handheld","textures":{"layer0":f"{N}:item/signal_linker"}})
+rec('speed_sign',["R","W","S"],{"R":"#c:dyes/red","W":"minecraft:white_concrete","S":"create:iron_sheet"},'speed_sign',2)
+rec('dynamic_speed_sign',["SGS","SES","SRS"],{"S":"create:iron_sheet","G":"minecraft:black_stained_glass_pane","E":"create:electron_tube","R":"minecraft:redstone"},'dynamic_speed_sign',1)
+rec('route_indicator',["SGS","SDS"],{"S":"create:iron_sheet","G":"minecraft:black_stained_glass_pane","D":"minecraft:glowstone_dust"},'route_indicator',1)
+rec('point_machine',["SPS","SES"],{"S":"create:iron_sheet","P":"minecraft:piston","E":"create:electron_tube"},'point_machine',1)
+rec('signal_linker',[" E","S "],{"E":"create:electron_tube","S":"create:iron_sheet"},'signal_linker',1)
+rec('balise_antenna',["SES","CCC"],{"S":"create:iron_sheet","E":"create:electron_tube","C":"create:copper_sheet"},'balise_antenna',1)
+rec('evc',["SES","EPE","SSS"],{"S":"create:iron_sheet","E":"create:electron_tube","P":"create:precision_mechanism"},'evc',1)
+rec('dmi',["SGS","SES"],{"S":"create:iron_sheet","G":"minecraft:glass_pane","E":"create:electron_tube"},'dmi',1)
+for k,e,v in (
+  ("block.speed_sign","Speed Sign","Señal de velocidad"),("block.dynamic_speed_sign","Dynamic Speed Sign","Señal de velocidad dinámica"),
+  ("block.point_machine","Switch Machine","Motor de agujas"),("block.route_indicator","Route Indicator","Indicador de dirección"),
+  ("block.balise_antenna","Balise Antenna","Antena de balizas"),("block.evc","EVC (on-board computer)","EVC (ordenador de a bordo)"),
+  ("block.dmi","DMI (cab display)","DMI (pantalla de cabina)"),("item.signal_linker","Signal Linker","Vinculador de señalización"),
+  ("configuration.title","Create: Power Grid Catenary","Create: Power Grid Catenary"),
+  ("configuration.speedUnit","Speed unit","Unidad de velocidad"),
+  ("configuration.speedUnit.tooltip","How speeds are shown on signs, cab screens and menus","Cómo se ven las velocidades en señales, pantallas de cabina y menús"),
+  ("unit.kmh","km/h","km/h"),("unit.mph","mph","mph"),("unit.blocks_per_second","blocks per second","bloques por segundo"),
+  ("linker.first","Linking %s: now click the other block","Vinculando %s: ahora haz clic en el otro bloque"),
+  ("linker.forgot","Linking cancelled","Vinculación cancelada"),("linker.gone","The first block is not there any more","El primer bloque ya no está"),
+  ("linker.too_far","Too far apart: %s blocks at most","Demasiado lejos: como mucho %s bloques"),
+  ("linker.no_match","%s and %s cannot be linked","%s y %s no se pueden vincular"),
+  ("linker.joined","Linked: %s and %s","Vinculados: %s y %s"),("linker.parted","Unlinked: %s and %s","Desvinculados: %s y %s"),
+  ("menu.balise_mode","Mode","Modo"),("balise.mode.inform","Inform the driver","Informar al maquinista"),("balise.mode.act","Act on the train","Actuar sobre el tren"),
+  ("balise.linked_sign","Takes its speed from a linked sign","Toma la velocidad de una señal vinculada"),
+  ("balise.lost_sign","The linked sign is not there any more","La señal vinculada ya no está"),
+  ("telegram.informs"," (informative)"," (informativo)"),
+  ("menu.speed_high","Normal speed","Velocidad normal"),("menu.speed_low","Reduced speed","Velocidad reducida"),
+  ("sign.limit","Speed: %s","Velocidad: %s"),("sign.unlinked","Linked to nothing: always the normal speed","Sin vincular: siempre la velocidad normal"),
+  ("sign.reduced","Reduced: something it is linked to asks for it (%s linked)","Reducida: lo pide algo vinculado (%s vinculados)"),
+  ("sign.normal","Normal speed (%s linked)","Velocidad normal (%s vinculados)"),
+  ("menu.points","Position","Posición"),("points.normal","Normal","Normal"),("points.reverse","Reverse","Invertida"),
+  ("points.no_fork","Not aimed at a track next to a fork","No apunta a una vía junto a un desvío"),
+  ("points.set","Set: %s","Posición: %s"),("points.throwing","Moving: %s","Moviéndose: %s"),
+  ("points.locked","Locked: a train is over the switch","Enclavado: hay un tren sobre el desvío"),
+  ("points.waiting","Waiting to move","Esperando para moverse"),("points.unlinked","Not linked to a switch machine","Sin vincular a un motor de agujas"),
+  ("points.shows","Shows: %s","Muestra: %s"),
+  ("route.off","dark","apagado"),("route.straight","straight on","recto"),("route.left","to the left","a la izquierda"),("route.right","to the right","a la derecha"),
+  ("onboard.no_evc","Not linked to an EVC","Sin vincular a un EVC"),("onboard.antenna_linked","Linked to an EVC","Vinculada a un EVC"),
+  ("dmi.no_evc","NO EVC","SIN EVC"),("menu.evc_switch","Isolation switch","Aislamiento"),
+  ("evc.switch.in_service","In service","En servicio"),("evc.switch.isolated","Isolated","Aislado"),
+  ("evc.mode.is","Isolated (IS)","Aislado (IS)"),("evc.mode.un","Line without ETCS (UN)","Línea sin ETCS (UN)"),
+  ("evc.mode.fs","Full supervision (FS)","Supervisión total (FS)"),("evc.mode.tr","Tripped (TR): braking to a stop","Disparo (TR): frenando hasta parar"),
+  ("evc.speed","Speed: %s","Velocidad: %s"),("evc.permitted","Permitted: %s","Permitida: %s"),("evc.no_limit","No limit","Sin límite"),
+  ("evc.last","Last balise: %s","Última baliza: %s"),("evc.braking","Braking (redstone output on)","Frenando (salida de redstone activa)")):
     a,b=k.split('.',1)
     key=f"{a}.{N}.{b}" if a in ("item","block") else f"{N}.{k}"
     E_[key]=e; S_[key]=v

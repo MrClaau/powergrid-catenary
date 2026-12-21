@@ -22,7 +22,12 @@ public class ChoiceMenu<E extends INamedIconOptions> extends HoldMenu {
     private final Consumer<E> setter;
 
     public ChoiceMenu(String label, SmartBlockEntity be, BehaviourType<?> type, MenuSlot slot, Supplier<List<E>> options, Supplier<E> getter, Consumer<E> setter) {
-        super(label, be, type, 0, slot);
+        this(label, be, type, 0, slot, options, getter, setter);
+    }
+
+    /** With its own number, when a block has more than one menu. */
+    public ChoiceMenu(String label, SmartBlockEntity be, BehaviourType<?> type, int id, MenuSlot slot, Supplier<List<E>> options, Supplier<E> getter, Consumer<E> setter) {
+        super(label, be, type, id, slot);
         this.options = options;
         this.getter = getter;
         this.setter = setter;

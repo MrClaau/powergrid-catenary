@@ -15,7 +15,7 @@ public class MixinPlugin implements IMixinConfigPlugin {
         return switch (mixin.substring(mixin.lastIndexOf('.') + 1)) {
             case "ShaderMaterialMixin" -> isLoaded("iris");
             case "ChunkMeshMixin" -> isLoaded("iris") && isLoaded("sodium");
-            case "CordUnloadMixin", "GirderMixin" -> true;
+            case "CordUnloadMixin", "GirderMixin", "TrackEdgeMixin" -> true;
             default -> isLoaded("loconautics");
         };
     }

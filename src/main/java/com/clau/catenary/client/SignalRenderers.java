@@ -120,6 +120,31 @@ public final class SignalRenderers {
     }
 
     /** A pair of Eurobalises on the sleepers, where the balise was aimed: yellow boxes on a grey clamp. */
+    /** The mark on the track that a switch machine is aimed at. */
+    public static class Targets implements BlockEntityRenderer<com.clau.catenary.interlocking.PointMachineBlockEntity> {
+        public Targets(BlockEntityRendererProvider.Context context) {
+        }
+
+        @Override
+        public void render(com.clau.catenary.interlocking.PointMachineBlockEntity machine, float partialTicks, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+            var level = machine.getLevel();
+            var target = machine.edgePoint;
+            if (level == null || target == null || !target.hasValidTrack())
+                return;
+            BlockPos track = target.getGlobalPosition(), from = machine.getBlockPos();
+            pose.pushPose();
+            pose.translate(track.getX() - from.getX(), track.getY() - from.getY(), track.getZ() - from.getZ());
+            TrackTargetingBehaviour.render(level, track, target.getTargetDirection(), target.getTargetBezier(), pose, buffers, light, overlay,
+                    TrackTargetingBehaviour.RenderedTrackOverlayType.OBSERVER, 1);
+            pose.popPose();
+        }
+
+        @Override
+        public boolean shouldRenderOffScreen(com.clau.catenary.interlocking.PointMachineBlockEntity machine) {
+            return true;
+        }
+    }
+
     public static class Balises implements BlockEntityRenderer<BaliseBlockEntity> {
         public Balises(BlockEntityRendererProvider.Context context) {
         }

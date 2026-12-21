@@ -20,7 +20,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import java.util.List;
 
 /** See {@link LineSignalBlock}. */
-public class LineSignalBlockEntity extends LinesideBlockEntity {
+public class LineSignalBlockEntity extends LinesideBlockEntity implements com.clau.catenary.linking.Linkable {
     private static final BehaviourType<BarMenu> CHANNEL_MENU = new BehaviourType<>("powergrid_catenary_signal_channel");
 
     /** Of the control cables, where the aspect travels. The same for the signal ahead and for the one behind. */
@@ -179,5 +179,11 @@ public class LineSignalBlockEntity extends LinesideBlockEntity {
                 : line("ahead_none").withStyle(ChatFormatting.DARK_GRAY));
         tooltip.add(line("channel", channel + 1).withStyle(ChatFormatting.DARK_GRAY));
         return true;
+    }
+
+    /** Others link to it; it takes nothing itself. */
+    @Override
+    public Boolean link(BlockPos pos, net.minecraft.world.level.block.entity.BlockEntity other) {
+        return null;
     }
 }
