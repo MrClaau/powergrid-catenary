@@ -109,8 +109,8 @@ rec('rail_bond',["H","S"],{"S":"create:iron_sheet","H":"powergrid:heavy_wire_con
 rec('catenary_wire',["WWW"," N ","CCC"],{"W":"powergrid:wire","N":"create:copper_nugget","C":f"{N}:contact_wire"},'catenary_wire',3)
 rec('roof_transformer',["HPH","CCC","SSS"],{"P":"create:propeller","H":"powergrid:heavy_wire_connector","S":"create:iron_sheet","C":"powergrid:transformer_core"},'roof_transformer',1)
 rec('cantilever',["HII","HI "],{"H":"powergrid:heavy_wire_connector","I":"create:iron_sheet"},'cantilever',2)
-en={"roof_transformer":"Roof Transformer","cantilever":"Catenary Cantilever","pantograph":"Pantograph","rail_contact":"Rail Return Contact","rail_bond":"Rail Bond"}
-es={"roof_transformer":"Transformador de techo","cantilever":"Ménsula de catenaria","pantograph":"Pantógrafo","rail_contact":"Contacto de retorno por raíl","rail_bond":"Conexión a raíl"}
+en={"roof_transformer":"Roof Transformer","cantilever":"Catenary Cantilever","pantograph":"Pantograph","diamond_pantograph":"Diamond Pantograph","rail_contact":"Rail Return Contact","rail_bond":"Rail Bond"}
+es={"roof_transformer":"Transformador de techo","cantilever":"Ménsula de catenaria","pantograph":"Pantógrafo","diamond_pantograph":"Pantógrafo de rombo","rail_contact":"Contacto de retorno por raíl","rail_bond":"Conexión a raíl"}
 def lang(b,wire,cat,tab,t): return {f"item.{N}.catenary_wire":cat,**{f"block.{N}.{k}":v for k,v in b.items()},f"item.{N}.contact_wire":wire,f"itemGroup.{N}":tab,**{f"{N}.{k}":v for k,v in t.items()}}
 E_=lang(en,"Contact Wire","Catenary Wire","Power Grid Catenary",{"contact.yes":"In contact","contact.no":"No contact","voltage":"Voltage:","current":"Current:","pantograph.raised":"Pantograph raised","pantograph.lowered":"Pantograph lowered","pantograph.held":"Redstone keeps the pantograph lowered","pantograph.signal_raises":"With redstone signal: raised","pantograph.signal_lowers":"With redstone signal: lowered","rail_bond.bonded":"Connected to the rails","rail_bond.no_track":"No track next to it","cantilever.zigzag":"Zigzag on (%s arms changed)","cantilever.straight":"Zigzag off (%s arms changed)","cantilever.bend":"Nothing to change: there is no straight track here","transformer.primary":"Primary:","transformer.secondary":"Secondary:","transformer.coil":"%s turns, %s","transformer.unwound":"not wound","transformer.loss":"Losses:","transformer.temperature":"Temperature:","gauge.maximum":"Gauge maximum: %s","gauge.automatic":"Gauge maximum: automatic (%s)"})
 S_=lang(es,"Hilo de contacto","Cable de catenaria","Catenaria de Power Grid",{"contact.yes":"En contacto","contact.no":"Sin contacto","voltage":"Tensión:","current":"Corriente:","pantograph.raised":"Pantógrafo subido","pantograph.lowered":"Pantógrafo bajado","pantograph.held":"La redstone mantiene bajado el pantógrafo","pantograph.signal_raises":"Con señal de redstone: subido","pantograph.signal_lowers":"Con señal de redstone: bajado","rail_bond.bonded":"Conectado a los raíles","rail_bond.no_track":"No hay vía al lado","cantilever.zigzag":"Zigzag puesto (%s ménsulas cambiadas)","cantilever.straight":"Zigzag quitado (%s ménsulas cambiadas)","cantilever.bend":"Nada que cambiar: aquí no hay vía recta","transformer.primary":"Primario:","transformer.secondary":"Secundario:","transformer.coil":"%s vueltas, %s","transformer.unwound":"sin bobinar","transformer.loss":"Pérdidas:","transformer.temperature":"Temperatura:","gauge.maximum":"Máximo del indicador: %s","gauge.automatic":"Máximo del indicador: automático (%s)"})
@@ -163,16 +163,35 @@ lights={
  "headlight":([el([3.5,3.5,12.5],[12.5,12.5,16],"#dark"),el([3,3,9],[13,4.25,12.5],"#dark"),el([3,11.75,9],[13,13,12.5],"#dark"),el([3,4.25,9],[4.25,11.75,12.5],"#dark"),el([11.75,4.25,9],[13,11.75,12.5],"#dark"),
    el([.5,6.5,13],[3.5,9.5,16],"#dark"),el([12.5,6.5,13],[15.5,9.5,16],"#dark"),el([1,7,12.5],[2.5,9,13],"#dark"),el([13.5,7,12.5],[15,9,13],"#dark")],[4.25,4.25,9.75],[11.75,11.75,12.5]),
 }
+SKINS=('_empty','_burnt')
+# what the model ends in for each bulb: a lit glass only with a good one
+def lens_of(g,b): return {'none':'_empty','burnt':'_burnt'}.get(b,'_on' if g else '')
+BULBS=('none','good','burnt')
 rot={"north":{},"east":{"y":90},"south":{"y":180},"west":{"y":270},"up":{"x":270},"down":{"x":90}}
+def bulbless(rgb,burnt):
+    """The glass with no bulb behind it: darker, with the empty socket in the middle. A burnt one is black with soot inside."""
+    off=lens(rgb,0)
+    def f(x,y):
+        d=math.hypot(x-7.5,y-7.5); r,g,b,a=off(x,y)
+        if burnt:
+            k=max(0,1-d/8.5)*.8+.15
+            return tuple(round(c*(1-k)+s*k) for c,s in zip((r,g,b),(28,25,24)))+(255,)
+        k=.55
+        if 2.2<d<3.4: return (118,118,122,255)
+        if d<=2.2: return (22,22,24,255)
+        return tuple(round(c*k) for c in (r,g,b))+(255,)
+    return f
 for c,rgb,*_ in colors:
     for on in (0,1): png(T+f'block/lens_{c}'+('_on' if on else '')+'.png',16,lens(rgb,on))
+    for skin in ('empty','burnt'): png(T+f'block/lens_{c}_{skin}.png',16,bulbless(rgb,skin=='burnt'))
 for k,(e,a,b) in lights.items():
     for lit in (0,1): w(f'assets/{N}/models/block/{k}'+('_on' if lit else '')+'.json',{"parent":"minecraft:block/block","textures":{**tex,"particle":tex["dark"]},"elements":e+[lens_el(a,b,lit)]})
     for c,*_ in colors:
         for s_ in ('','_on'): w(f'assets/{N}/models/block/{k}_{c}{s_}.json',{"parent":f"{N}:block/{k}{s_}","textures":{"lens":f"{N}:block/lens_{c}{s_}"}})
-        w(f'assets/{N}/models/item/{k}_{c}.json',{"parent":f"{N}:block/{k}_{c}","display":{"gui":{"rotation":[20,145,0],"translation":[-1.5,1.5,0] if k=="marker_light" else [-1,.5,0],"scale":[1.1]*3 if k=="marker_light" else [.95]*3},"fixed":{"rotation":[0,180,0],"translation":[0,0,4]}}})
+        for s_ in SKINS: w(f'assets/{N}/models/block/{k}_{c}{s_}.json',{"parent":f"{N}:block/{k}","textures":{"lens":f"{N}:block/lens_{c}{s_}"}})
+        w(f'assets/{N}/models/item/{k}_{c}.json',{"parent":f"{N}:block/{k}_{c}","textures":{"lens":f"{N}:block/lens_{c}_empty"},"display":{"gui":{"rotation":[20,145,0],"translation":[-1.5,1.5,0] if k=="marker_light" else [-1,.5,0],"scale":[1.1]*3 if k=="marker_light" else [.95]*3},"fixed":{"rotation":[0,180,0],"translation":[0,0,4]}}})
     w(f'assets/{N}/models/item/{k}.json',{"parent":f"{N}:item/{k}_white","overrides":[{"predicate":{f"{N}:color":i/10-.01},"model":f"{N}:item/{k}_{c[0]}"} for i,c in enumerate(colors) if i]})
-    w(f'assets/{N}/blockstates/{k}.json',{"variants":{f"color={c[0]},facing={d},glow={g}":{"model":f"{N}:block/{k}_{c[0]}"+('_on' if g else ''),**r} for c in colors for d,r in rot.items() for g in (0,1,2)}})
+    w(f'assets/{N}/blockstates/{k}.json',{"variants":{f"bulb={b},color={c[0]},facing={d},glow={g}":{"model":f"{N}:block/{k}_{c[0]}"+lens_of(g,b),**r} for b in BULBS for c in colors for d,r in rot.items() for g in (0,1,2)}})
     if k=='headlight':
         # the same in two parts, of which the one with the glass looks down
         head=[x for x in e if x['to'][2]<=12.5 and x['from'][2]<12]; hinge=4.5/16
@@ -181,14 +200,17 @@ for k,(e,a,b) in lights.items():
         for t in range(1,16):
             q=math.radians(t*3)
             for c,*_ in colors:
-                for s_ in ('','_on'): w(f'assets/{N}/models/block/{k}_{c}{s_}_{t}.json',{"loader":"neoforge:composite","textures":{"particle":tex["dark"]},"children":{"base":{"parent":f"{N}:block/{k}_base"},
-                  "head":{"parent":f"{N}:block/{k}_head{s_}","textures":{"lens":f"{N}:block/lens_{c}{s_}"},"transform":{"origin":"center","translation":[0,-hinge*math.sin(q),hinge*(1-math.cos(q))],"rotation":{"x":-t*3}}}}})
-        w(f'assets/{N}/blockstates/{k}.json',{"variants":{f"color={c[0]},facing={d},glow={g},tilt={t}":{"model":f"{N}:block/{k}_{c[0]}"+('_on' if g else '')+(f'_{t}' if t else ''),**r} for c in colors for d,r in rot.items() for g in (0,1,2) for t in range(16)}})
-    w(f'data/{N}/loot_table/blocks/{k}.json',{"type":"minecraft:block","pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":f"{N}:{k}","functions":[{"function":"minecraft:copy_state","block":f"{N}:{k}","properties":["color"]}]}],"conditions":[{"condition":"minecraft:survives_explosion"}]}]})
+                for s_ in ('','_on',*SKINS): w(f'assets/{N}/models/block/{k}_{c}{s_}_{t}.json',{"loader":"neoforge:composite","textures":{"particle":tex["dark"]},"children":{"base":{"parent":f"{N}:block/{k}_base"},
+                  "head":{"parent":f"{N}:block/{k}_head"+('_on' if s_=='_on' else ''),"textures":{"lens":f"{N}:block/lens_{c}{s_}"},"transform":{"origin":"center","translation":[0,-hinge*math.sin(q),hinge*(1-math.cos(q))],"rotation":{"x":-t*3}}}}})
+        w(f'assets/{N}/blockstates/{k}.json',{"variants":{f"bulb={b},color={c[0]},facing={d},glow={g},tilt={t}":{"model":f"{N}:block/{k}_{c[0]}"+lens_of(g,b)+(f'_{t}' if t else ''),**r} for b in BULBS for c in colors for d,r in rot.items() for g in (0,1,2) for t in range(16)}})
+    w(f'data/{N}/loot_table/blocks/{k}.json',{"type":"minecraft:block","pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":f"{N}:{k}","functions":[{"function":"minecraft:copy_state","block":f"{N}:{k}","properties":["color"]}]}],"conditions":[{"condition":"minecraft:survives_explosion"}]},
+      # a good bulb comes out with it, whether broken or taken with a wrench
+      {"rolls":1,"entries":[{"type":"minecraft:item","name":"powergrid:light_bulb"}],"conditions":[{"condition":"minecraft:block_state_property","block":f"{N}:{k}","properties":{"bulb":"good"}},{"condition":"minecraft:survives_explosion"}]}]})
     for c,_,dye,*_ in colors:
         w(f'data/{N}/recipe/{k}_{c}.json',{"type":"minecraft:crafting_shapeless","category":"misc","group":f"{N}:{k}","ingredients":[{"item":f"{N}:{k}"},{"tag":f"c:dyes/{dye}"}],"result":{"id":f"{N}:{k}","count":1,"components":{"minecraft:block_state":{"color":c}}}})
-rec('marker_light',["G","B","S"],{"G":"#c:glass_panes","B":"powergrid:light_bulb","S":"create:iron_sheet"},'marker_light',2)
-rec('headlight',["SGS","SBS"," W "],{"G":"#c:glass_panes","B":"powergrid:light_bulb","S":"create:iron_sheet","W":"powergrid:wire"},'headlight',1)
+# without the bulb: it is put in afterwards, by hand
+rec('marker_light',["GG","SS"],{"G":"#c:glass_panes","S":"create:iron_sheet"},'marker_light',2)
+rec('headlight',["SGS","S S"," W "],{"G":"#c:glass_panes","S":"create:iron_sheet","W":"powergrid:wire"},'headlight',1)
 # the socket of the cable between carriages
 sock=[el([3,3,14],[13,13,16],"#dark"),el([4.5,4.5,10],[11.5,5.75,14],"#metal"),el([4.5,10.25,10],[11.5,11.5,14],"#metal"),el([4.5,5.75,10],[5.75,10.25,14],"#metal"),el([10.25,5.75,10],[11.5,10.25,14],"#metal"),
  el([5.75,5.75,12],[10.25,10.25,14],"#dark"),el([4.5,11.5,9.5],[11.5,12.25,14],"#dark"),el([.5,6.5,13],[3,9.5,16],"#dark"),el([13,6.5,13],[15.5,9.5,16],"#dark"),el([1,7,12.5],[2.5,9,13],"#copper"),el([13.5,7,12.5],[15,9,13],"#copper")]
@@ -198,12 +220,12 @@ w(f'assets/{N}/blockstates/jumper.json',{"variants":{f"facing={d}":{"model":f"{N
 w(f'data/{N}/loot_table/blocks/jumper.json',{"type":"minecraft:block","pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":f"{N}:jumper"}],"conditions":[{"condition":"minecraft:survives_explosion"}]}]})
 rec('jumper',["SCS"," H "],{"S":"create:iron_sheet","C":"powergrid:copper_cord","H":"powergrid:heavy_wire_connector"},'jumper',2)
 png(T+'block/hose.png',16,lambda x,y:(lambda g:(g,g,g+2,255))((30 if y%4 else 46)+(3 if (x*7+y*5)%11==0 else 0)))
-w('data/minecraft/tags/block/mineable/pickaxe.json',{"values":[f"{N}:{k}" for k in [*models,"cantilever",*lights,"jumper"]]})
+w('data/minecraft/tags/block/mineable/pickaxe.json',{"values":[f"{N}:{k}" for k in [*models,"diamond_pantograph","cantilever",*lights,"jumper"]]})
 hexa=lambda rgb:'#%02X%02X%02X'%rgb
 w(f'assets/{N}/contraptionlights/light_colors/train_lights.json',{"values":[{"block":f"{N}:{k}","state":{"color":c[0]},"color":hexa(c[1])} for k in lights for c in colors]
   +[{"behavior":f"com.clau.catenary.client.Beam${c[0].capitalize()}","color":hexa(c[1])} for c in colors]})
-for L_,names,texts in ((E_,{"marker_light":"Marker Light","headlight":"Train Headlight"},("Voltage:","Power:","Burnt out: put in a new light bulb")),(S_,{"marker_light":"Luz de posición","headlight":"Faro de tren"},("Tensión:","Consumo:","Fundida: ponle una bombilla nueva"))):
-    for t,v in zip(("voltage","power","burnt"),texts): L_[f"{N}.light.{t}"]=v
+for L_,names,texts in ((E_,{"marker_light":"Marker Light","headlight":"Train Headlight"},("Voltage:","Power:","Burnt out: click it with a new light bulb","No light bulb: click it with one")),(S_,{"marker_light":"Luz de posición","headlight":"Faro de tren"},("Tensión:","Consumo:","Fundida: haz clic con una bombilla nueva","Sin bombilla: haz clic con una"))):
+    for t,v in zip(("voltage","power","burnt","no_bulb"),texts): L_[f"{N}.light.{t}"]=v
     for k,v in names.items():
         L_[f"block.{N}.{k}"]=v
         for c in colors: L_[f"block.{N}.{k}.{c[0]}"]=f"{c[3]} {v}" if L_ is E_ else f"{v} ({c[4 if k=='marker_light' else 5]})"
@@ -447,8 +469,8 @@ w(f'data/{N}/loot_table/blocks/third_rail_shoe.json',{"type":"minecraft:block","
 w(f'data/{N}/powergrid/wire_types/third_rail.json',{"resistancePerItem":0.00005,"itemsPerMeter":1.0,"maximumLength":0.0,"thermalMass":60.0,"maximumCurrent":2000.0,"texture":"minecraft:textures/block/iron_block.png","horizontalCoefficient":1.0,"verticalCoefficient":1.0,"wireThickness":0.125,"colorable":False,"cord":False,"insulated":False})
 rec('third_rail',["III","BSB"],{"I":"#c:ingots/iron","S":"create:iron_sheet","B":"minecraft:brick"},'third_rail',12)
 rec('third_rail_shoe',["HA","IS"],{"H":"powergrid:heavy_wire_connector","A":"create:andesite_alloy","I":"#c:ingots/iron","S":"create:iron_sheet"},'third_rail_shoe',1)
-w('data/minecraft/tags/block/mineable/pickaxe.json',{"values":[f"{N}:{k}" for k in [*models,"cantilever",*lights,"jumper",*third]]})
-w('data/loconautics/data_maps/block/redstone_target.json',{"values":{**{f"{N}:{k}":{"kind":"analog"} for k in lights},f"{N}:pantograph":{"kind":"binary"},f"{N}:third_rail_shoe":{"kind":"binary"}}})
+w('data/minecraft/tags/block/mineable/pickaxe.json',{"values":[f"{N}:{k}" for k in [*models,"diamond_pantograph","cantilever","dark_cantilever","rigid_catenary_mount",*lights,"jumper",*third]]})
+w('data/loconautics/data_maps/block/redstone_target.json',{"values":{**{f"{N}:{k}":{"kind":"analog"} for k in lights},f"{N}:pantograph":{"kind":"binary"},f"{N}:diamond_pantograph":{"kind":"binary"},f"{N}:third_rail_shoe":{"kind":"binary"}}})
 for k,e,v in (("voltage","Line Voltage","Tensión de línea"),("current","Line Current","Corriente de línea"),("power","Line Power","Potencia de línea")):
     E_["loconautics.gui.goggles.gauge_catenary_"+k]=e; S_["loconautics.gui.goggles.gauge_catenary_"+k]=v
 for k,e,v in (("item.third_rail","Third Rail","Tercer raíl"),("entity.third_rail","Third Rail","Tercer raíl"),("block.rail_post","Third Rail Post","Poste del tercer raíl"),("block.third_rail_shoe","Third Rail Shoe","Patín de tercer raíl")):
@@ -463,16 +485,79 @@ for k,e,v in (("third_rail.help","Click beside a track, then farther along it","
   ("shoe.raised","Shoe out","Patín sacado"),("shoe.lowered","Shoe retracted","Patín recogido"),("shoe.held","Redstone keeps the shoe retracted","La redstone mantiene recogido el patín"),
   ("shoe.signal_raises","With redstone signal: out","Con señal de redstone: sacado"),("shoe.signal_lowers","With redstone signal: retracted","Con señal de redstone: recogido"),("shoe.panel","Moved from a panel","Se mueve desde un panel")):
     E_[f"{N}.{k}"]=e; S_[f"{N}.{k}"]=v
+# the iron catenary: black, and with dark arms to go with it
+def raw_png(path,px):
+    os.makedirs(os.path.dirname(path),exist_ok=True)
+    raw=b''.join(b'\0'+bytes(v for p in row for v in p) for row in px)
+    open(path,'wb').write(b'\x89PNG\r\n\x1a\n'+ch(b'IHDR',struct.pack('>IIBBBBB',16,16,8,6,0,0,0))+ch(b'IDAT',zlib.compress(raw))+ch(b'IEND',b''))
+def speckle(shades): return [[shades[[0,1,0,2,0,1,3,2][(x*7+y*13+x*y*3)%8]]+(255,) for x in range(16)] for y in range(16)]
+def wire_icon(mess,light,dark,dropper=(130,130,134)):
+    icon=[[(0,0,0,0)]*16 for _ in range(16)]
+    for x in range(16): icon[2+round(5*(1-((x-7.5)/7.5)**2))][x]=mess+(255,)
+    for x in (3,7,12):
+        for y in range(3+round(5*(1-((x-7.5)/7.5)**2)),12): icon[y][x]=dropper+(255,)
+    for x in range(16): icon[12][x]=light+(255,); icon[14][x]=dark+(255,)
+    return icon
+CAT_TYPE=json.load(open(R+f'data/{N}/powergrid/wire_types/catenary_wire.json',encoding='utf8'))
+raw_png(R+f'assets/{N}/textures/special/iron_catenary_wire.png',speckle([(34,34,37),(40,40,43),(47,47,51),(56,56,60)]))
+raw_png(R+f'assets/{N}/textures/item/iron_catenary_wire.png',wire_icon((40,40,44),(132,134,140),(100,102,108),(150,152,158)))
+# its contact wires and droppers are bare steel
+raw_png(R+f'assets/{N}/textures/special/steel_contact_wire.png',speckle([(118,120,126),(126,128,134),(136,138,144),(148,150,156)]))
+w(f'assets/{N}/models/item/iron_catenary_wire.json',{"parent":"minecraft:item/generated","textures":{"layer0":f"{N}:item/iron_catenary_wire"}})
+# iron conducts about six times worse than copper; with a copper alloy core it ends up about four times
+w(f'data/{N}/powergrid/wire_types/iron_catenary_wire.json',{**CAT_TYPE,"resistancePerItem":0.0012,"maximumCurrent":400.0,"thermalMass":14.0,"texture":f"{N}:textures/special/iron_catenary_wire.png"})
+rec('iron_catenary_wire',["SSS"," N ","SSS"],{"S":"create:iron_sheet","N":"#c:nuggets/iron"},'iron_catenary_wire',3)
+# painted dark steel, but the porcelain insulators and the galvanised fittings keep their colour
+dark_tex={**tex,"metal":"minecraft:block/gray_concrete","copper":"minecraft:block/iron_block","particle":"minecraft:block/gray_concrete"}
+for r,h,t,s,e,k in arms:
+    w(f'assets/{N}/models/block/dark_{k}.json',{"parent":"minecraft:block/block","loader":"neoforge:obj","model":f"{N}:models/block/{k}.obj","flip_v":False,"automatic_culling":False,"textures":dark_tex})
+cant_item=json.load(open(R+f'assets/{N}/models/item/cantilever.json',encoding='utf8'))
+w(f'assets/{N}/models/item/dark_cantilever.json',{**cant_item,"parent":f"{N}:block/dark_cantilever_2_3"})
+cant_bs=json.load(open(R+f'assets/{N}/blockstates/cantilever.json',encoding='utf8'))
+w(f'assets/{N}/blockstates/dark_cantilever.json',{"variants":{k:{**v,"model":v["model"].replace(f"{N}:block/",f"{N}:block/dark_")} for k,v in cant_bs["variants"].items()}})
+w(f'data/{N}/loot_table/blocks/dark_cantilever.json',{"type":"minecraft:block","pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":f"{N}:dark_cantilever"}],"conditions":[{"condition":"minecraft:survives_explosion"}]}]})
+w(f'data/{N}/recipe/dark_cantilever.json',{"type":"minecraft:crafting_shapeless","category":"misc","ingredients":[{"item":f"{N}:cantilever"},{"tag":"c:dyes/black"}],"result":{"id":f"{N}:dark_cantilever","count":1}})
+# rigid catenary for tunnels: an aluminium bar with the contact wire clamped under it, hung from mounts on the ceiling
+raw_png(R+f'assets/{N}/textures/special/rigid_catenary.png',speckle([(28,28,30),(33,33,35),(38,38,41),(44,44,47)]))
+icon=[[(0,0,0,0)]*16 for _ in range(16)]
+# a black beam like a rail upside down, seen from the side: flange, web and head, polished underneath
+for x in range(16):
+    for y,c in ((5,(56,56,60)),(6,(40,40,44)),(7,(30,30,33)),(8,(30,30,33)),(9,(46,46,50)),(10,(38,38,42)),(11,(196,198,204))): icon[y][x]=c+(255,)
+for x in (3,12):
+    for y in range(1,5): icon[y][x]=(40,40,44,255)
+raw_png(R+f'assets/{N}/textures/item/rigid_catenary.png',icon)
+w(f'assets/{N}/models/item/rigid_catenary.json',{"parent":"minecraft:item/generated","textures":{"layer0":f"{N}:item/rigid_catenary"}})
+# hardly any sag, short spans, and much more metal than a wire: it carries a lot and heats slowly
+w(f'data/{N}/powergrid/wire_types/rigid_catenary.json',{**CAT_TYPE,"resistancePerItem":0.0001,"itemsPerMeter":1.0,"maximumLength":12.0,"maximumCurrent":1500.0,"thermalMass":40.0,"horizontalCoefficient":1.00001,"verticalCoefficient":1.00001,"texture":f"{N}:textures/special/rigid_catenary.png"})
+rec('rigid_catenary',["AAA","CCC"],{"A":"create:iron_sheet","C":f"{N}:contact_wire"},'rigid_catenary',3)
+# like those of the Madrid metro: a dark tube from the roof to a beam across the track, an insulator, and a clamp round the bar
+mount=[el([5,15,5],[11,16,11],"#dark"),el([7,11,7],[9,15,9],"#dark"),el([0,9.5,6.5],[16,11,9.5],"#dark"),
+  el([6.5,8.5,6],[9.5,9.5,10],"#dark"),el([7,6,7],[9,8.5,9],"#insulator"),el([6,6.6,6],[10,7.2,10],"#insulator"),
+  el([4,4.4,5],[12,5.4,11],"#dark"),el([4.6,2.6,5],[6,4.4,11],"#dark"),el([10,2.6,5],[11.4,4.4,11],"#dark")]
+w(f'assets/{N}/models/block/rigid_catenary_mount.json',{"parent":"minecraft:block/block","textures":{**tex,"particle":tex["metal"]},"elements":mount})
+w(f'assets/{N}/models/item/rigid_catenary_mount.json',{"parent":f"{N}:block/rigid_catenary_mount"})
+w(f'assets/{N}/blockstates/rigid_catenary_mount.json',{"variants":{f"facing={d}":({"model":f"{N}:block/rigid_catenary_mount","y":y} if y else {"model":f"{N}:block/rigid_catenary_mount"}) for d,y in (("north",0),("east",90),("south",180),("west",270))}})
+w(f'data/{N}/loot_table/blocks/rigid_catenary_mount.json',{"type":"minecraft:block","pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":f"{N}:rigid_catenary_mount"}],"conditions":[{"condition":"minecraft:survives_explosion"}]}]})
+rec('rigid_catenary_mount',["S","I","H"],{"S":"create:iron_sheet","I":"create:andesite_alloy","H":"powergrid:heavy_wire_connector"},'rigid_catenary_mount',2)
+for k,e,v in (("item.iron_catenary_wire","Iron Catenary Wire","Cable de catenaria de hierro"),("block.dark_cantilever","Dark Catenary Cantilever","Ménsula de catenaria oscura"),
+  ("item.rigid_catenary","Rigid Catenary","Catenaria rígida"),("block.rigid_catenary_mount","Rigid Catenary Mount","Soporte de catenaria rígida")):
+    a,b=k.split('.'); E_[f"{a}.{N}.{b}"]=e; S_[f"{a}.{N}.{b}"]=v
 w(f'assets/{N}/lang/en_us.json',E_)
 for l in ("es_es","es_mx","es_ar"): w(f'assets/{N}/lang/{l}.json',S_)
 
 # pantograph colours
 DYES="white orange magenta light_blue yellow lime pink gray light_gray cyan purple blue brown green red black".split()
 paint=lambda c: {"red":f"minecraft:block/{c}_concrete","particle":f"minecraft:block/{c}_concrete"}
-for c in DYES:
-    w(f'assets/{N}/models/block/pantograph_{c}.json',{"parent":f"{N}:block/pantograph","textures":paint(c)})
-    w(f'assets/{N}/models/item/pantograph_{c}.json',{"parent":f"{N}:block/pantograph_{c}"})
-    w(f'data/{N}/recipe/pantograph_{c}.json',{"type":"minecraft:crafting_shapeless","category":"misc","group":f"{N}:pantograph","ingredients":[{"item":f"{N}:pantograph"},{"tag":f"c:dyes/{c}"}],"result":{"id":f"{N}:pantograph","count":1,"components":{"minecraft:block_state":{"color":c}}}})
-w(f'assets/{N}/models/item/pantograph.json',{"parent":f"{N}:item/pantograph_white","overrides":[{"predicate":{f"{N}:color":i/16-.01},"model":f"{N}:item/pantograph_{c}"} for i,c in enumerate(DYES) if i]})
-w(f'assets/{N}/blockstates/pantograph.json',{"variants":{f"color={c},facing={d}":({"model":f"{N}:block/pantograph_{c}","y":y} if y else {"model":f"{N}:block/pantograph_{c}"}) for c in DYES for d,y in (("north",0),("east",90),("south",180),("west",270))}})
-w(f'data/{N}/loot_table/blocks/pantograph.json',{"type":"minecraft:block","pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":f"{N}:pantograph","functions":[{"function":"minecraft:copy_state","block":f"{N}:pantograph","properties":["color"]}]}],"conditions":[{"condition":"minecraft:survives_explosion"}]}]})
+# the diamond one stands on the same frame, with a hinge at the front and one at the back instead of the single arm's
+dm=json.load(open(R+f'assets/{N}/models/block/pantograph.json',encoding='utf8'))
+dm["elements"]=dm["elements"][:4]+[el([x,3.3,z-.9],[x+1.9,4.6,z+.9],"#red") for x in (2.3,11.8) for z in (3.2,12.8)]+dm["elements"][6:]
+w(f'assets/{N}/models/block/diamond_pantograph.json',dm)
+rec('diamond_pantograph',["CSC","I I","AHA"],{"C":"#minecraft:coals","S":"create:iron_sheet","I":"#c:ingots/iron","A":"create:andesite_alloy","H":"powergrid:heavy_wire_connector"},'diamond_pantograph',1)
+for P in ("pantograph","diamond_pantograph"):
+  for c in DYES:
+    w(f'assets/{N}/models/block/{P}_{c}.json',{"parent":f"{N}:block/{P}","textures":paint(c)})
+    w(f'assets/{N}/models/item/{P}_{c}.json',{"parent":f"{N}:block/{P}_{c}"})
+    w(f'data/{N}/recipe/{P}_{c}.json',{"type":"minecraft:crafting_shapeless","category":"misc","group":f"{N}:{P}","ingredients":[{"item":f"{N}:{P}"},{"tag":f"c:dyes/{c}"}],"result":{"id":f"{N}:{P}","count":1,"components":{"minecraft:block_state":{"color":c}}}})
+  w(f'assets/{N}/models/item/{P}.json',{"parent":f"{N}:item/{P}_white","overrides":[{"predicate":{f"{N}:color":i/16-.01},"model":f"{N}:item/{P}_{c}"} for i,c in enumerate(DYES) if i]})
+  w(f'assets/{N}/blockstates/{P}.json',{"variants":{f"color={c},facing={d}":({"model":f"{N}:block/{P}_{c}","y":y} if y else {"model":f"{N}:block/{P}_{c}"}) for c in DYES for d,y in (("north",0),("east",90),("south",180),("west",270))}})
+  w(f'data/{N}/loot_table/blocks/{P}.json',{"type":"minecraft:block","pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":f"{N}:{P}","functions":[{"function":"minecraft:copy_state","block":f"{N}:{P}","properties":["color"]}]}],"conditions":[{"condition":"minecraft:survives_explosion"}]}]})

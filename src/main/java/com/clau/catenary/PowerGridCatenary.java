@@ -81,6 +81,8 @@ public class PowerGridCatenary {
 
     public static final DeferredBlock<PantographBlock> PANTOGRAPH =
             BLOCKS.registerBlock("pantograph", PantographBlock::new, metal());
+    public static final DeferredBlock<PantographBlock> DIAMOND_PANTOGRAPH =
+            BLOCKS.registerBlock("diamond_pantograph", p -> new PantographBlock(p, true), metal());
     public static final DeferredBlock<RailContactBlock> RAIL_CONTACT =
             BLOCKS.registerBlock("rail_contact", RailContactBlock::new, metal());
     public static final DeferredBlock<RailBondBlock> RAIL_BOND =
@@ -88,6 +90,11 @@ public class PowerGridCatenary {
 
     public static final DeferredBlock<CantileverBlock> CANTILEVER =
             BLOCKS.registerBlock("cantilever", CantileverBlock::new, metal());
+    /** The same arm painted dark, with brown insulators. */
+    public static final DeferredBlock<CantileverBlock> DARK_CANTILEVER =
+            BLOCKS.registerBlock("dark_cantilever", CantileverBlock::new, metal());
+    public static final DeferredBlock<com.clau.catenary.rigid.RigidMountBlock> RIGID_MOUNT =
+            BLOCKS.registerBlock("rigid_catenary_mount", com.clau.catenary.rigid.RigidMountBlock::new, metal());
 
     public static final DeferredBlock<RoofTransformerBlock> ROOF_TRANSFORMER =
             BLOCKS.registerBlock("roof_transformer", RoofTransformerBlock::new, metal());
@@ -113,10 +120,25 @@ public class PowerGridCatenary {
     public static final DeferredItem<WireItem> CONTACT_WIRE = ITEMS.registerItem("contact_wire", WireItem::new);
     /** A messenger wire and two contact wires in one, as over Spanish 3 kV lines. */
     public static final DeferredItem<WireItem> CATENARY_WIRE = ITEMS.registerItem("catenary_wire", WireItem::new);
+    /** Black, with a worse conductor than copper. Hung and drawn like the copper one. */
+    public static final DeferredItem<WireItem> IRON_CATENARY_WIRE = ITEMS.registerItem("iron_catenary_wire", WireItem::new);
+    /** An aluminium bar with the contact wire under it, for tunnels: short spans between mounts on the roof, no sag. */
+    public static final DeferredItem<WireItem> RIGID_CATENARY = ITEMS.registerItem("rigid_catenary", WireItem::new);
+    public static final java.util.List<DeferredItem<WireItem>> CATENARY_STYLES = java.util.List.of(IRON_CATENARY_WIRE);
+
+    /** Whether it is a catenary wire, with messenger and droppers: the copper one or the iron one. */
+    public static boolean isCatenaryWire(net.minecraft.world.item.Item item) {
+        if (item == CATENARY_WIRE.get())
+            return true;
+        for (var style : CATENARY_STYLES)
+            if (item == style.get())
+                return true;
+        return false;
+    }
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PantographBlockEntity>> PANTOGRAPH_BE =
             BLOCK_ENTITIES.register("pantograph", () ->
-                    BlockEntityType.Builder.of(PantographBlockEntity::new, PANTOGRAPH.get()).build(null));
+                    BlockEntityType.Builder.of(PantographBlockEntity::new, PANTOGRAPH.get(), DIAMOND_PANTOGRAPH.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RailContactBlockEntity>> RAIL_CONTACT_BE =
             BLOCK_ENTITIES.register("rail_contact", () ->
                     BlockEntityType.Builder.of(RailContactBlockEntity::new, RAIL_CONTACT.get()).build(null));
@@ -126,7 +148,10 @@ public class PowerGridCatenary {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CantileverBlockEntity>> CANTILEVER_BE =
             BLOCK_ENTITIES.register("cantilever", () ->
-                    BlockEntityType.Builder.of(CantileverBlockEntity::new, CANTILEVER.get()).build(null));
+                    BlockEntityType.Builder.of(CantileverBlockEntity::new, CANTILEVER.get(), DARK_CANTILEVER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.clau.catenary.rigid.RigidMountBlockEntity>> RIGID_MOUNT_BE =
+            BLOCK_ENTITIES.register("rigid_catenary_mount", () ->
+                    BlockEntityType.Builder.of(com.clau.catenary.rigid.RigidMountBlockEntity::new, RIGID_MOUNT.get()).build(null));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RoofTransformerBlockEntity>> ROOF_TRANSFORMER_BE =
             BLOCK_ENTITIES.register("roof_transformer", () ->
@@ -153,18 +178,26 @@ public class PowerGridCatenary {
         ITEMS.registerItem("marker_light", p -> new TrainLightItem(MARKER_LIGHT.get(), p));
         ITEMS.registerItem("headlight", p -> new TrainLightItem(HEADLIGHT.get(), p));
         ITEMS.registerItem("pantograph", p -> new PantographItem(PANTOGRAPH.get(), p));
+        ITEMS.registerItem("diamond_pantograph", p -> new PantographItem(DIAMOND_PANTOGRAPH.get(), p));
         ITEMS.registerSimpleBlockItem(RAIL_CONTACT);
         ITEMS.registerSimpleBlockItem(RAIL_BOND);
         ITEMS.registerSimpleBlockItem(CANTILEVER);
+        ITEMS.registerSimpleBlockItem(DARK_CANTILEVER);
+        ITEMS.registerSimpleBlockItem(RIGID_MOUNT);
         ITEMS.registerSimpleBlockItem(ROOF_TRANSFORMER);
         TABS.register("main", () -> CreativeModeTab.builder()
                 .title(Component.translatable("itemGroup." + ID))
                 .icon(() -> PANTOGRAPH.get().asItem().getDefaultInstance())
                 .displayItems((params, out) -> {
                     out.accept(CATENARY_WIRE);
+                    CATENARY_STYLES.forEach(out::accept);
+                    out.accept(RIGID_MOUNT);
+                    out.accept(RIGID_CATENARY);
                     out.accept(CANTILEVER);
+                    out.accept(DARK_CANTILEVER);
                     out.accept(CONTACT_WIRE);
                     out.accept(PANTOGRAPH.get().stack(DyeColor.WHITE));
+                    out.accept(DIAMOND_PANTOGRAPH.get().stack(DyeColor.WHITE));
                     out.accept(THIRD_RAIL);
                     out.accept(SHOE);
                     out.accept(ROOF_TRANSFORMER);
@@ -174,6 +207,9 @@ public class PowerGridCatenary {
                     for (DyeColor color : DyeColor.values())
                         if (color != DyeColor.WHITE)
                             out.accept(PANTOGRAPH.get().stack(color));
+                    for (DyeColor color : DyeColor.values())
+                        if (color != DyeColor.WHITE)
+                            out.accept(DIAMOND_PANTOGRAPH.get().stack(color));
                     for (LightColor color : LightColor.values())
                         out.accept(HEADLIGHT.get().stack(color));
                     for (LightColor color : LightColor.values())

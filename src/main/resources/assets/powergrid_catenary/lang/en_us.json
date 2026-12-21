@@ -3,6 +3,7 @@
   "block.powergrid_catenary.roof_transformer": "Roof Transformer",
   "block.powergrid_catenary.cantilever": "Catenary Cantilever",
   "block.powergrid_catenary.pantograph": "Pantograph",
+  "block.powergrid_catenary.diamond_pantograph": "Diamond Pantograph",
   "block.powergrid_catenary.rail_contact": "Rail Return Contact",
   "block.powergrid_catenary.rail_bond": "Rail Bond",
   "item.powergrid_catenary.contact_wire": "Contact Wire",
@@ -38,7 +39,8 @@
   "loconautics.gui.goggles.gauge_transformer_temperature": "Transformer Temperature",
   "powergrid_catenary.light.voltage": "Voltage:",
   "powergrid_catenary.light.power": "Power:",
-  "powergrid_catenary.light.burnt": "Burnt out: put in a new light bulb",
+  "powergrid_catenary.light.burnt": "Burnt out: click it with a new light bulb",
+  "powergrid_catenary.light.no_bulb": "No light bulb: click it with one",
   "block.powergrid_catenary.marker_light": "Marker Light",
   "block.powergrid_catenary.marker_light.white": "White Marker Light",
   "block.powergrid_catenary.marker_light.warm": "Warm Marker Light",
@@ -102,5 +104,9 @@
   "powergrid_catenary.shoe.held": "Redstone keeps the shoe retracted",
   "powergrid_catenary.shoe.signal_raises": "With redstone signal: out",
   "powergrid_catenary.shoe.signal_lowers": "With redstone signal: retracted",
-  "powergrid_catenary.shoe.panel": "Moved from a panel"
+  "powergrid_catenary.shoe.panel": "Moved from a panel",
+  "item.powergrid_catenary.iron_catenary_wire": "Iron Catenary Wire",
+  "block.powergrid_catenary.dark_cantilever": "Dark Catenary Cantilever",
+  "item.powergrid_catenary.rigid_catenary": "Rigid Catenary",
+  "block.powergrid_catenary.rigid_catenary_mount": "Rigid Catenary Mount"
 }

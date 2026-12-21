@@ -59,10 +59,14 @@ public class PantographRenderer extends SafeBlockEntityRenderer<PantographBlockE
         var steel = paint.with(atlas.apply(STEEL));
 
         double top = be.height(partialTicks);
-        Vec3 pivot = new Vec3(0, PIVOT_HEIGHT, PIVOT_Z);
         Vec3 head = new Vec3(0, top - STRIP_THICKNESS - HEAD_DROP, 0);
-        Vec3 elbow = elbow(pivot, head);
-        arms(paint, steel, pivot, elbow, head);
+        if (be.getBlockState().getBlock() instanceof PantographBlock block && block.diamond) {
+            diamond(paint, steel, carbon, head);
+        } else {
+            Vec3 pivot = new Vec3(0, PIVOT_HEIGHT, PIVOT_Z);
+            Vec3 elbow = elbow(pivot, head);
+            arms(paint, steel, pivot, elbow, head);
+        }
         head(paint, steel, carbon, head, top);
         pose.popPose();
     }
@@ -97,6 +101,81 @@ public class PantographRenderer extends SafeBlockEntityRenderer<PantographBlockE
         paint.bar(middle.add(-0.28, 0, 0), middle.add(0.28, 0, 0), 0.06, 0.06);
         // The rod that keeps the head level.
         steel.bar(elbow.add(0, 0.09, 0), head.add(0, 0.03, 0.1), 0.04, 0.04);
+    }
+
+    // The diamond: two frames side by side, each a rhombus with its lower corners on the roof and its upper ones under the head.
+    private static final double DIAMOND_ARM = 1.8, DIAMOND_FOOT = 0.3, DIAMOND_SIDE = 0.3;
+    /** The levers on the lower shafts that the raising springs pull on. */
+    private static final double CRANK = 0.16, SPRING_SIDE = 0.13;
+
+    /**
+     * Each half of the rhombus is two arms of the same length, so the elbow is straight out from halfway up. Like the old
+     * ones on Spanish and French locomotives: tapered lower arms with crossed stays between the two frames, bearings at every
+     * joint, and the springs that raise it running along the base between the levers of the two lower shafts.
+     */
+    private static void diamond(Brush paint, Brush steel, Brush dark, Vec3 head) {
+        double rise = Math.max(0, head.y - PIVOT_HEIGHT), middle = PIVOT_HEIGHT + rise / 2;
+        double out = DIAMOND_FOOT + Math.sqrt(Math.max(0, DIAMOND_ARM * DIAMOND_ARM - rise * rise / 4));
+        Vec3[] cranks = new Vec3[2];
+        for (int end = -1; end <= 1; end += 2) {
+            double z = end * DIAMOND_FOOT;
+            Vec3 foot = new Vec3(0, PIVOT_HEIGHT, z), elbow = new Vec3(0, middle, end * out), top = new Vec3(0, head.y, z);
+            // The shafts across the frame, with a bearing at each end: on the roof, at the elbow and under the head.
+            shaft(steel, dark, foot, DIAMOND_SIDE + 0.1, 0.12);
+            shaft(steel, dark, elbow, DIAMOND_SIDE + 0.07, 0.09);
+            shaft(steel, dark, top, DIAMOND_SIDE + 0.05, 0.07);
+            for (int side = -1; side <= 1; side += 2) {
+                Vec3 x = new Vec3(side * DIAMOND_SIDE, 0, 0);
+                // Thick at the roof, thinner towards the elbow.
+                Vec3 half = foot.lerp(elbow, 0.55);
+                paint.bar(foot.add(x), half.add(x), 0.15, 0.12);
+                paint.bar(half.add(x), elbow.add(x), 0.11, 0.09);
+                paint.bar(elbow.add(x), top.add(x), 0.08, 0.07);
+                // The knee plate where the two arms meet.
+                paint.bar(elbow.add(x).add(0, -0.08, 0), elbow.add(x).add(0, 0.08, 0), 0.06, 0.16);
+            }
+            // Crossed stays between the frames, so that they do not twist.
+            cross(paint, foot.lerp(elbow, 0.2), foot.lerp(elbow, 0.8), 0.05);
+            cross(steel, elbow.lerp(top, 0.2), elbow.lerp(top, 0.75), 0.035);
+            // The lever on the lower shaft stands at right angles to the arm, and turns with it.
+            Vec3 arm = elbow.subtract(foot).normalize();
+            Vec3 lever = new Vec3(0, end * arm.z, -end * arm.y).scale(CRANK);
+            cranks[(end + 1) / 2] = foot.add(lever);
+            for (int side = -1; side <= 1; side += 2)
+                steel.bar(foot.add(side * SPRING_SIDE, 0, 0), foot.add(side * SPRING_SIDE, 0, 0).add(lever), 0.05, 0.06);
+        }
+        // Two springs from lever to lever: they shorten as it rises.
+        for (int side = -1; side <= 1; side += 2) {
+            Vec3 x = new Vec3(side * SPRING_SIDE, 0, 0);
+            coil(steel, dark, cranks[0].add(x), cranks[1].add(x), 0.09, 9);
+        }
+        // The head is held by the two upper corners.
+        for (int side = -1; side <= 1; side += 2)
+            paint.bar(new Vec3(side * DIAMOND_SIDE, head.y, -DIAMOND_FOOT), new Vec3(side * DIAMOND_SIDE, head.y, DIAMOND_FOOT), 0.08, 0.08);
+        steel.bar(new Vec3(0, head.y, -DIAMOND_FOOT), new Vec3(0, head.y, DIAMOND_FOOT), 0.07, 0.07);
+    }
+
+    /** A shaft across the pantograph with a bearing at each end. */
+    private static void shaft(Brush steel, Brush dark, Vec3 at, double half, double thickness) {
+        steel.bar(at.add(-half, 0, 0), at.add(half, 0, 0), thickness, thickness);
+        for (int side = -1; side <= 1; side += 2)
+            dark.bar(at.add(side * (DIAMOND_SIDE - 0.09), 0, 0), at.add(side * (DIAMOND_SIDE + 0.09), 0, 0), thickness * 1.7, thickness * 1.7);
+    }
+
+    /** Two stays from one frame to the other, crossing between two points along the arms. */
+    private static void cross(Brush brush, Vec3 from, Vec3 to, double thickness) {
+        for (int side = -1; side <= 1; side += 2)
+            brush.bar(from.add(side * DIAMOND_SIDE, 0, 0), to.add(-side * DIAMOND_SIDE, 0, 0), thickness, thickness);
+    }
+
+    /** A coil spring drawn as rings along a rod. */
+    private static void coil(Brush steel, Brush dark, Vec3 from, Vec3 to, double size, int turns) {
+        dark.bar(from, to, size * 0.45, size * 0.45);
+        Vec3 step = to.subtract(from).scale(1.0 / turns);
+        for (int i = 0; i < turns; i++) {
+            Vec3 ring = from.add(step.scale(i + 0.5));
+            steel.bar(ring.subtract(step.scale(0.22)), ring.add(step.scale(0.22)), size, size);
+        }
     }
 
     private static void head(Brush paint, Brush steel, Brush carbon, Vec3 head, double top) {

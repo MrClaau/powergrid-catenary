@@ -31,8 +31,9 @@ public final class CatenaryClient {
     @SubscribeEvent
     static void itemModels(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
-            ItemProperties.register(PowerGridCatenary.PANTOGRAPH.asItem(), ResourceLocation.fromNamespaceAndPath(PowerGridCatenary.ID, "color"),
-                    (stack, level, entity, seed) -> PantographItem.color(stack).getId() / 16f);
+            for (var pantograph : new ItemLike[]{PowerGridCatenary.PANTOGRAPH, PowerGridCatenary.DIAMOND_PANTOGRAPH})
+                ItemProperties.register(pantograph.asItem(), ResourceLocation.fromNamespaceAndPath(PowerGridCatenary.ID, "color"),
+                        (stack, level, entity, seed) -> PantographItem.color(stack).getId() / 16f);
             for (var light : new ItemLike[]{PowerGridCatenary.MARKER_LIGHT, PowerGridCatenary.HEADLIGHT})
                 ItemProperties.register(light.asItem(), ResourceLocation.fromNamespaceAndPath(PowerGridCatenary.ID, "color"),
                         (stack, level, entity, seed) -> TrainLightItem.color(stack).ordinal() / 10f);

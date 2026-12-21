@@ -3,6 +3,7 @@
   "block.powergrid_catenary.roof_transformer": "Transformador de techo",
   "block.powergrid_catenary.cantilever": "Ménsula de catenaria",
   "block.powergrid_catenary.pantograph": "Pantógrafo",
+  "block.powergrid_catenary.diamond_pantograph": "Pantógrafo de rombo",
   "block.powergrid_catenary.rail_contact": "Contacto de retorno por raíl",
   "block.powergrid_catenary.rail_bond": "Conexión a raíl",
   "item.powergrid_catenary.contact_wire": "Hilo de contacto",
@@ -38,7 +39,8 @@
   "loconautics.gui.goggles.gauge_transformer_temperature": "Temperatura del transformador",
   "powergrid_catenary.light.voltage": "Tensión:",
   "powergrid_catenary.light.power": "Consumo:",
-  "powergrid_catenary.light.burnt": "Fundida: ponle una bombilla nueva",
+  "powergrid_catenary.light.burnt": "Fundida: haz clic con una bombilla nueva",
+  "powergrid_catenary.light.no_bulb": "Sin bombilla: haz clic con una",
   "block.powergrid_catenary.marker_light": "Luz de posición",
   "block.powergrid_catenary.marker_light.white": "Luz de posición (blanca)",
   "block.powergrid_catenary.marker_light.warm": "Luz de posición (cálida)",
@@ -102,5 +104,9 @@
   "powergrid_catenary.shoe.held": "La redstone mantiene recogido el patín",
   "powergrid_catenary.shoe.signal_raises": "Con señal de redstone: sacado",
   "powergrid_catenary.shoe.signal_lowers": "Con señal de redstone: recogido",
-  "powergrid_catenary.shoe.panel": "Se mueve desde un panel"
+  "powergrid_catenary.shoe.panel": "Se mueve desde un panel",
+  "item.powergrid_catenary.iron_catenary_wire": "Cable de catenaria de hierro",
+  "block.powergrid_catenary.dark_cantilever": "Ménsula de catenaria oscura",
+  "item.powergrid_catenary.rigid_catenary": "Catenaria rígida",
+  "block.powergrid_catenary.rigid_catenary_mount": "Soporte de catenaria rígida"
 }

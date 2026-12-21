@@ -34,8 +34,16 @@ public class PantographBlock extends HorizontalElectricBlock implements IBE<Pant
             new TerminalBoundingBox(IDecoratedTerminal.CONNECTOR, 6, 4, 12, 10, 8, 16)
     };
 
+    /** Whether it has the two arms of a diamond, one forwards and one back, instead of a single arm. Only the drawing changes. */
+    public final boolean diamond;
+
     public PantographBlock(Properties properties) {
+        this(properties, false);
+    }
+
+    public PantographBlock(Properties properties, boolean diamond) {
         super(properties);
+        this.diamond = diamond;
         registerDefaultState(defaultBlockState().setValue(COLOR, DyeColor.WHITE));
         setTerminalCollection(horizontalNorthTerminals(this, TERMINALS, box(0, 0, 0, 16, 4, 16)));
     }
