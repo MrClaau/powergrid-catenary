@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AAA",
+    "CCC"
+  ],
+  "key": {
+    "A": {
+      "item": "create:iron_sheet"
+    },
+    "C": {
+      "item": "powergrid_catenary:contact_wire"
+    }
+  },
+  "result": {
+    "id": "powergrid_catenary:rigid_catenary",
+    "count": 3
+  }
+}
