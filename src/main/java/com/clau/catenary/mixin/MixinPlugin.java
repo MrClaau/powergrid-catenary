@@ -8,14 +8,15 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 import java.util.List;
 import java.util.Set;
 
-/** The gauges are only there when Loconautics is, and the shader packs when Iris is. */
+/** The gauges are only there when Loconautics is, the shader packs when Iris is, and the switch stands when Steam 'n' Rails is. */
 public class MixinPlugin implements IMixinConfigPlugin {
     @Override
     public boolean shouldApplyMixin(String target, String mixin) {
         return switch (mixin.substring(mixin.lastIndexOf('.') + 1)) {
             case "ShaderMaterialMixin" -> isLoaded("iris");
             case "ChunkMeshMixin" -> isLoaded("iris") && isLoaded("sodium");
-            case "CordUnloadMixin", "GirderMixin", "TrackEdgeMixin" -> true;
+            case "SwitchStandMixin", "SwitchStandRendererMixin" -> isLoaded("railways");
+            case "CordUnloadMixin", "GirderMixin", "TrackEdgeMixin", "CurveVisualMixin", "CurveRendererMixin", "TrackPlacementMixin", "CrossingRedrawMixin", "CurveShapeMixin", "CurveOwnerMixin" -> true;
             default -> isLoaded("loconautics");
         };
     }

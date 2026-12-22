@@ -1,0 +1,18 @@
+railplan shows the track diagram of a control desk or a signal manager (Create: Power Grid Catenary) on a monitor, and works it by touch. "mando" is the same in Spanish.
+
+The computer has to touch the desk, or be joined to it with wired modems. Use an advanced monitor: a normal one has no colours and cannot be touched. With no monitor it runs on the computer itself.
+
+railplan            on the largest monitor there is
+railplan top        on the one at that side, or with that name
+railplan install    also starts by itself with the computer
+
+Touch a signal and then the number the train is to go to. Touch a train and its data comes up below: its signal, its schedule and its speed. The speed is known only if the train has a radio antenna and a track antenna joined to the manager hears it.
+
+Your own programs can use the desk too:
+  local desk = peripheral.find("railway_control")
+  desk.setRoute("S1", 2)       gives way from S1 to 2
+  desk.cancelRoute("S1")       takes it back
+  desk.setAutomatic("S1", true)
+  desk.setAllAutomatic(false)
+  desk.getSignals(), desk.getRoutes(), desk.getTrains()
+Each train of getTrains() has "radio" (speed, permitted, mode...) only while an antenna hears it, and "service" if it has a schedule.

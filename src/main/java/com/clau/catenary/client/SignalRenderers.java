@@ -120,7 +120,7 @@ public final class SignalRenderers {
     }
 
     /** A pair of Eurobalises on the sleepers, where the balise was aimed: yellow boxes on a grey clamp. */
-    /** The mark on the track that a switch machine is aimed at. */
+    /** The mark on the track that a switch machine is aimed at, and the blades of its switch. */
     public static class Targets implements BlockEntityRenderer<com.clau.catenary.interlocking.PointMachineBlockEntity> {
         public Targets(BlockEntityRendererProvider.Context context) {
         }
@@ -129,6 +129,7 @@ public final class SignalRenderers {
         public void render(com.clau.catenary.interlocking.PointMachineBlockEntity machine, float partialTicks, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
             var level = machine.getLevel();
             var target = machine.edgePoint;
+            Blades.draw(machine, partialTicks, pose, buffers);
             if (level == null || target == null || !target.hasValidTrack())
                 return;
             BlockPos track = target.getGlobalPosition(), from = machine.getBlockPos();
@@ -142,6 +143,21 @@ public final class SignalRenderers {
         @Override
         public boolean shouldRenderOffScreen(com.clau.catenary.interlocking.PointMachineBlockEntity machine) {
             return true;
+        }
+
+        /**
+         * The blades lie on the track, blocks away from the machine. The game only draws what is in view by this box,
+         * and with the box of the machine alone the blades were gone whenever the machine itself was off the screen.
+         */
+        @Override
+        public net.minecraft.world.phys.AABB getRenderBoundingBox(com.clau.catenary.interlocking.PointMachineBlockEntity machine) {
+            return machine.reach();
+        }
+
+        /** As far as the track itself is still seen well. */
+        @Override
+        public int getViewDistance() {
+            return 128;
         }
     }
 

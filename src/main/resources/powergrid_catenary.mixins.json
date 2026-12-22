@@ -4,7 +4,7 @@
   "package": "com.clau.catenary.mixin",
   "plugin": "com.clau.catenary.mixin.MixinPlugin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["GaugeGroupMixin", "GaugeMetricMixin", "CordUnloadMixin", "PanelPartMixin", "PanelBlockItemMixin", "PanelBlockEntityMixin", "GirderMixin", "TrackEdgeMixin"],
-  "client": ["ShaderMaterialMixin", "ChunkMeshMixin"],
+  "mixins": ["GaugeGroupMixin", "GaugeMetricMixin", "CordUnloadMixin", "PanelPartMixin", "PanelSlotsMixin", "PanelBlockItemMixin", "PanelBlockEntityMixin", "TeleportCablesMixin", "GirderMixin", "TrackEdgeMixin", "TrainPropulsionMixin", "TrackPlacementMixin", "CurveShapeMixin", "CurveOwnerMixin", "SwitchStandMixin"],
+  "client": ["ShaderMaterialMixin", "ChunkMeshMixin", "CurveVisualMixin", "CurveRendererMixin", "CrossingRedrawMixin", "SwitchStandRendererMixin"],
   "injectors": {"defaultRequire": 1}
 }
