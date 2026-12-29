@@ -1,0 +1,7 @@
+{
+ "variants": {
+  "": {
+   "model": "powergrid_catenary:block/track_antenna_part"
+  }
+ }
+}

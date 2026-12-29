@@ -6,7 +6,7 @@ import com.simibubi.create.foundation.gui.AllIcons;
 
 import java.util.Locale;
 
-/** The isolation switch of the EVC: isolated, it neither shows nor does anything, and the driver is on his own. */
+/** The switch of each of the two systems of the EVC: isolated, that system neither shows nor does anything, and the driver is on his own. */
 public enum EvcSwitch implements INamedIconOptions {
     IN_SERVICE, ISOLATED;
 
