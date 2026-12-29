@@ -1,0 +1,496 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": false,
+ "render_type": "minecraft:cutout_mipped",
+ "textures": {
+  "rail": "powergrid_catenary:block/track/railway_rail",
+  "sleeper": "powergrid_catenary:block/track/railway_sleeper",
+  "particle": "powergrid_catenary:block/track/railway_sleeper"
+ },
+ "elements": [
+  {
+   "from": [
+    -14,
+    -1,
+    2
+   ],
+   "to": [
+    0,
+    1,
+    6
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      2,
+      2,
+      16,
+      6
+     ],
+     "texture": "#sleeper"
+    },
+    "down": {
+     "uv": [
+      2,
+      2,
+      16,
+      6
+     ],
+     "texture": "#sleeper"
+    },
+    "north": {
+     "uv": [
+      2,
+      0,
+      16,
+      2
+     ],
+     "texture": "#sleeper"
+    },
+    "south": {
+     "uv": [
+      2,
+      0,
+      16,
+      2
+     ],
+     "texture": "#sleeper"
+    },
+    "west": {
+     "uv": [
+      2,
+      0,
+      6,
+      2
+     ],
+     "texture": "#sleeper"
+    },
+    "east": {
+     "uv": [
+      2,
+      0,
+      6,
+      2
+     ],
+     "texture": "#sleeper"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    -1,
+    2
+   ],
+   "to": [
+    16,
+    1,
+    6
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      2,
+      16,
+      6
+     ],
+     "texture": "#sleeper"
+    },
+    "down": {
+     "uv": [
+      0,
+      2,
+      16,
+      6
+     ],
+     "texture": "#sleeper"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      2
+     ],
+     "texture": "#sleeper"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      2
+     ],
+     "texture": "#sleeper"
+    },
+    "west": {
+     "uv": [
+      2,
+      0,
+      6,
+      2
+     ],
+     "texture": "#sleeper"
+    },
+    "east": {
+     "uv": [
+      2,
+      0,
+      6,
+      2
+     ],
+     "texture": "#sleeper"
+    }
+   }
+  },
+  {
+   "from": [
+    16,
+    -1,
+    2
+   ],
+   "to": [
+    30,
+    1,
+    6
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      2,
+      14,
+      6
+     ],
+     "texture": "#sleeper"
+    },
+    "down": {
+     "uv": [
+      0,
+      2,
+      14,
+      6
+     ],
+     "texture": "#sleeper"
+    },
+    "north": {
+     "uv": [
+      0,
+      0,
+      14,
+      2
+     ],
+     "texture": "#sleeper"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      14,
+      2
+     ],
+     "texture": "#sleeper"
+    },
+    "west": {
+     "uv": [
+      2,
+      0,
+      6,
+      2
+     ],
+     "texture": "#sleeper"
+    },
+    "east": {
+     "uv": [
+      2,
+      0,
+      6,
+      2
+     ],
+     "texture": "#sleeper"
+    }
+   }
+  },
+  {
+   "from": [
+    -10.25,
+    1,
+    3.0
+   ],
+   "to": [
+    -9.25,
+    1.6,
+    5.0
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      10,
+      2.0,
+      12
+     ],
+     "texture": "#rail",
+     "rotation": 90
+    },
+    "down": {
+     "uv": [
+      0,
+      10,
+      2.0,
+      12
+     ],
+     "texture": "#rail",
+     "rotation": 90
+    },
+    "west": {
+     "uv": [
+      0,
+      10,
+      2.0,
+      12
+     ],
+     "texture": "#rail"
+    },
+    "east": {
+     "uv": [
+      0,
+      10,
+      2.0,
+      12
+     ],
+     "texture": "#rail"
+    },
+    "north": {
+     "uv": [
+      0,
+      10,
+      2.0,
+      12
+     ],
+     "texture": "#rail"
+    },
+    "south": {
+     "uv": [
+      0,
+      10,
+      2.0,
+      12
+     ],
+     "texture": "#rail"
+    }
+   }
+  },
+  {
+   "from": [
+    -5.75,
+    1,
+    3.0
+   ],
+   "to": [
+    -4.75,
+    1.6,
+    5.0
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      10,
+      2.0,
+      12
+     ],
+     "texture": "#rail",
+     "rotation": 90
+    },
+    "down": {
+     "uv": [
+      0,
+      10,
+      2.0,
+      12
+     ],
+     "texture": "#rail",
+     "rotation": 90
+    },
+    "west": {
+     "uv": [
+      0,
+      10,
+      2.0,
+      12
+     ],
+     "texture": "#rail"
+    },
+    "east": {
+     "uv": [
+      0,
+      10,
+      2.0,
+      12
+     ],
+     "texture": "#rail"
+    },
+    "north": {
+     "uv": [
+      0,
+      10,
+      2.0,
+      12
+     ],
+     "texture": "#rail"
+    },
+    "south": {
+     "uv": [
+      0,
+      10,
+      2.0,
+      12
+     ],
+     "texture": "#rail"
+    }
+   }
+  },
+  {
+   "from": [
+    20.75,
+    1,
+    3.0
+   ],
+   "to": [
+    21.75,
+    1.6,
+    5.0
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      10,
+      2.0,
+      12
+     ],
+     "texture": "#rail",
+     "rotation": 90
+    },
+    "down": {
+     "uv": [
+      0,
+      10,
+      2.0,
+      12
+     ],
+     "texture": "#rail",
+     "rotation": 90
+    },
+    "west": {
+     "uv": [
+      0,
+      10,
+      2.0,
+      12
+     ],
+     "texture": "#rail"
+    },
+    "east": {
+     "uv": [
+      0,
+      10,
+      2.0,
+      12
+     ],
+     "texture": "#rail"
+    },
+    "north": {
+     "uv": [
+      0,
+      10,
+      2.0,
+      12
+     ],
+     "texture": "#rail"
+    },
+    "south": {
+     "uv": [
+      0,
+      10,
+      2.0,
+      12
+     ],
+     "texture": "#rail"
+    }
+   }
+  },
+  {
+   "from": [
+    25.25,
+    1,
+    3.0
+   ],
+   "to": [
+    26.25,
+    1.6,
+    5.0
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      10,
+      2.0,
+      12
+     ],
+     "texture": "#rail",
+     "rotation": 90
+    },
+    "down": {
+     "uv": [
+      0,
+      10,
+      2.0,
+      12
+     ],
+     "texture": "#rail",
+     "rotation": 90
+    },
+    "west": {
+     "uv": [
+      0,
+      10,
+      2.0,
+      12
+     ],
+     "texture": "#rail"
+    },
+    "east": {
+     "uv": [
+      0,
+      10,
+      2.0,
+      12
+     ],
+     "texture": "#rail"
+    },
+    "north": {
+     "uv": [
+      0,
+      10,
+      2.0,
+      12
+     ],
+     "texture": "#rail"
+    },
+    "south": {
+     "uv": [
+      0,
+      10,
+      2.0,
+      12
+     ],
+     "texture": "#rail"
+    }
+   }
+  }
+ ]
+}
