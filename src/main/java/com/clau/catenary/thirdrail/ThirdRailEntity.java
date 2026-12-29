@@ -33,8 +33,14 @@ public class ThirdRailEntity extends WireEntity implements IComplexRaycast {
     private static final double RAMP = 1.2, RAMP_DEPTH = 0.12;
     /** How far around the middle of the top somebody is touching it. */
     private static final double THICKNESS = 0.08;
-    /** Cosine of the greatest angle between a rail and a train whose shoe can ride on it. */
-    private static final double PARALLEL = 0.95;
+    /**
+     * Cosine of the greatest angle between a rail and the carriage of a shoe that rides on it. A carriage is the chord of a
+     * bend: in the tightest one the ends of a short carriage point forty degrees away from the rail beside them, and those
+     * of a long one more than sixty. So this only leaves out rails that run across the train.
+     */
+    private static final double ACROSS = 0.3;
+    /** Half the length of the sole of a shoe: it is still on a rail when its middle is this far past the end of it. */
+    private static final double SOLE = 0.25;
     private static final Map<Level, Set<ThirdRailEntity>> LOADED = Collections.synchronizedMap(new WeakHashMap<>());
 
     /** A stretch without gaps, from one distance along the rail to another. */
@@ -179,6 +185,23 @@ public class ThirdRailEntity extends WireEntity implements IComplexRaycast {
         return false;
     }
 
+    /**
+     * How far along the rail the place is that is nearest to a point in the world. A post can stand a little way from the end
+     * of its rail, and this is where it feeds it.
+     */
+    public double beside(Vec3 point) {
+        Vec3 local = point.subtract(position());
+        double beside = 0, least = Double.MAX_VALUE;
+        for (int i = 0; i < live.length; i++) {
+            Vec3 near = nearest(path[i], path[i + 1], local);
+            if (near.distanceToSqr(local) < least) {
+                least = near.distanceToSqr(local);
+                beside = along[i] + near.distanceTo(path[i]);
+            }
+        }
+        return beside;
+    }
+
     private static Vec3 nearest(Vec3 a, Vec3 b, Vec3 point) {
         Vec3 line = b.subtract(a);
         return a.add(line.scale(Math.clamp(point.subtract(a).dot(line) / Math.max(1e-9, line.lengthSqr()), 0, 1)));
@@ -187,38 +210,47 @@ public class ThirdRailEntity extends WireEntity implements IComplexRaycast {
     /**
      * Where a shoe meets the rail.
      *
-     * @param fraction 0 at the first post, 1 at the second one
+     * @param fraction 0 at the first end of the rail, 1 at the other one
      * @param out      how far out from the shoe's block
      * @param height   above the bottom of that block
      */
     public record Touch(ThirdRailEntity rail, double fraction, double out, double height) {
     }
 
-    /** The place of the rail right beside a block that looks out from a train. */
+    /**
+     * The place of the rail right beside a block that looks out from a train, wherever that is: whether it is within reach
+     * is for the shoe to say.
+     */
     @Nullable
     public Touch touch(Frame frame) {
         if (!hasPath() || isOverheated() || !getBoundingBox().inflate(3).contains(frame.base()))
             return null;
         Vec3 base = frame.base().subtract(position());
+        Touch touch = null;
+        double least = Double.MAX_VALUE;
         for (int i = 0; i < live.length; i++) {
             if (!live[i])
                 continue;
             Vec3 a = path[i].subtract(base), b = path[i + 1].subtract(base);
-            double before = a.dot(frame.side()), after = b.dot(frame.side());
-            // It has to go past the shoe, and more or less the way the train does.
-            if (before * after > 0 || Math.abs(after - before) < PARALLEL * a.distanceTo(b))
+            double before = a.dot(frame.side()), after = b.dot(frame.side()), length = a.distanceTo(b);
+            if (length < 1e-9 || Math.abs(after - before) < ACROSS * length)
                 continue;
-            double t = before / (before - after);
+            // Where it passes the middle of the shoe, or else the end of it that is still under the sole.
+            double t = Math.clamp(before / (before - after), 0, 1);
             Vec3 point = a.lerp(b, t);
-            double distance = along[i] + (along[i + 1] - along[i]) * t, out = point.dot(frame.forward());
-            // On a tight bend of a long rail the same plane can be crossed again far away.
-            if (Math.abs(out) > 3)
+            double past = Math.abs(point.dot(frame.side())), out = point.dot(frame.forward());
+            // On a tight bend of a long rail the same plane can be crossed again far away, so the nearest place counts.
+            if (past > SOLE || Math.abs(out) > 3 || past + Math.abs(out) * 1e-3 >= least)
                 continue;
+            double distance = along[i] + (along[i + 1] - along[i]) * t;
             for (Run run : runs)
-                if (distance >= run.from - 1e-6 && distance <= run.to + 1e-6)
-                    return new Touch(this, distance / length(), out, point.dot(frame.up()) - drop(run, distance));
+                if (distance >= run.from - 1e-6 && distance <= run.to + 1e-6) {
+                    least = past + Math.abs(out) * 1e-3;
+                    touch = new Touch(this, distance / length(), out, point.dot(frame.up()) - drop(run, distance));
+                    break;
+                }
         }
-        return null;
+        return touch;
     }
 
     @Override
@@ -244,6 +276,11 @@ public class ThirdRailEntity extends WireEntity implements IComplexRaycast {
     @Override
     public void onAddedToLevel() {
         super.onAddedToLevel();
+        show();
+    }
+
+    /** The shoes of its level find it from now on. Also for a rail that is drawn without being in its level, as in a scene of Ponder. */
+    public void show() {
         LOADED.computeIfAbsent(level(), level -> Collections.newSetFromMap(new WeakHashMap<>())).add(this);
     }
 

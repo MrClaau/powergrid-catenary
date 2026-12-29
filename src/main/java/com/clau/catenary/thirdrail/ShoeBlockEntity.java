@@ -20,15 +20,15 @@ import java.util.List;
  * of a carriage is farther in than its ends.
  */
 public class ShoeBlockEntity extends Collector {
-    /** How far from its usual place a rail may be for the shoe to go and get it. */
-    private static final double SWAY = 0.9, HABIT = 0.03;
+    /** How fast the place where the rail usually is follows the rail it is on. */
+    private static final double HABIT = 0.03;
     /** How far out from the middle of the block the shoe can get, and how far below and above its bottom. */
     private static final double NEAREST = -0.9, FARTHEST = 2.2, LOWEST = -2.1, HIGHEST = 0.8;
     /** How far it is lifted off the rail while it is retracted. */
     private static final double LIFT = 0.2;
     /** Where it waits until it meets its first rail: at the height of the wheels, if the block is level with the top of them. */
     private static final double IDLE_OUT = 0.6, IDLE_HEIGHT = -0.35;
-    /** How fast it moves, in blocks per tick, and how fast it can follow a rail it is already on. */
+    /** How fast it is drawn in, in blocks per tick, and how fast it moves while it is out and a spring presses it down. */
     private static final double SPEED = 0.1, FOLLOW = 0.5;
     /** Without a rail under it, the shoe hangs this much lower, so that the next one lifts it. */
     private static final double HANG = 0.1;
@@ -92,39 +92,45 @@ public class ShoeBlockEntity extends Collector {
             usualOut = Double.isNaN(usualOut) ? railOut : Mth.lerp(HABIT, usualOut, railOut);
             usualHeight = Mth.lerp(HABIT, usualHeight, railHeight);
         }
-        double towardsOut = !isUp() ? IDLE_OUT : touch != null ? railOut : Double.isNaN(usualOut) ? IDLE_OUT : usualOut;
+        double towardsOut = !isUp() ? IDLE_OUT : touch != null ? railOut : usualOut();
         double towardsHeight = touch != null ? railHeight : isUp() && railHeight != IDLE_HEIGHT ? railHeight - HANG : usualHeight + LIFT;
-        double speed = touching && touch != null ? FOLLOW : SPEED;
-        // It goes out above the rail before it comes down on it, and off it before it goes back in.
+        double speed = isUp() ? FOLLOW : SPEED;
+        // A rail within reach has the shoe over it at once, wherever the arm was: in a bend the next rail begins to one side of
+        // where the last one ended, and whether a train has current must not depend on how fast it goes past.
+        out = touch != null ? railOut : approach(out, towardsOut, speed);
+        // It comes off the rail before it goes back in, and on its way it stays as high as it is.
         if (Math.abs(towardsOut - out) > OVERLAP && !touching)
-            towardsHeight = Math.max(height, touch != null ? Math.min(HIGHEST, railHeight + 0.1) : height);
-        out = approach(out, towardsOut, speed);
+            towardsHeight = height;
         // The rail pushes it up at once.
-        height = touch != null && height < railHeight && Math.abs(out - railOut) < OVERLAP ? railHeight : approach(height, towardsHeight, speed);
-        touching = touch != null && Math.abs(out - railOut) <= OVERLAP && Math.abs(height - railHeight) <= CONTACT_GAP;
+        height = touch != null && height < railHeight ? railHeight : approach(height, towardsHeight, speed);
+        touching = touch != null && Math.abs(height - railHeight) <= CONTACT_GAP;
     }
 
     private static double approach(double from, double to, double step) {
         return from + Math.clamp(to - from, -step, step);
     }
 
-    /** Of two rails, as on either side of the joint between them, it stays with the one that is nearer to the shoe. */
+    /**
+     * The rail to ride on: of all that are within reach of the arm, the one nearest to where its rail usually is. Where two
+     * rails part or meet, as at a turnout, that is the one of its own track and not the one that leads away from it; and
+     * where its own has a gap, it takes the other one for as long as it can reach it. Nothing but the reach of the arm
+     * decides whether a rail can be used.
+     */
     @Nullable
     private ThirdRailEntity.Touch find(Frame frame) {
-        ThirdRailEntity.Touch nearest = null;
-        double distance = Double.MAX_VALUE;
+        ThirdRailEntity.Touch best = null;
+        double least = Double.MAX_VALUE;
         for (var rail : ThirdRailEntity.loaded(level)) {
-            var here = rail.touch(frame);
-            if (here == null || here.out() < NEAREST || here.out() > FARTHEST || here.height() < LOWEST || here.height() > HIGHEST
-                    || Math.abs(here.out() - usualOut) > SWAY)
+            var here = rail.isRemoved() ? null : rail.touch(frame);
+            if (here == null || here.out() < NEAREST || here.out() > FARTHEST || here.height() < LOWEST || here.height() > HIGHEST)
                 continue;
-            double away = Math.abs(here.out() - out) + Math.abs(here.height() - height);
-            if (away < distance) {
-                distance = away;
-                nearest = here;
+            double away = Math.abs(here.out() - usualOut()) + Math.abs(here.height() - usualHeight);
+            if (away < least) {
+                least = away;
+                best = here;
             }
         }
-        return nearest;
+        return best;
     }
 
     @Override

@@ -94,12 +94,12 @@ public class ThirdRailRenderer extends EntityRenderer<ThirdRailEntity> {
         }
         if (far)
             return;
-        double[] ends = {0, rail.length()};
         for (int i = 0; i < 2; i++) {
             var end = i == 0 ? rail.getEndpoint1() : rail.getEndpoint2();
             if (end == null || !end.isValid(level))
                 continue;
-            Vec3 foot = rail.at(ends[i]).subtract(0, 0.17, 0), post = end.getExactPosition(level);
+            // A post may stand a little way along its rail, and feeds it right beside itself.
+            Vec3 post = end.getExactPosition(level), foot = rail.at(rail.beside(post)).subtract(0, 0.17, 0);
             var brush = new Brush(pose, buffer, cable, light(level, foot), OverlayTexture.NO_OVERLAY);
             Vec3 middle = foot.lerp(post, 0.5).subtract(0, 0.1, 0);
             brush.bar(foot.subtract(origin), middle.subtract(origin), 0.05, 0.05);

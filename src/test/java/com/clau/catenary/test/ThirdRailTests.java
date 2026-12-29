@@ -2,6 +2,7 @@ package com.clau.catenary.test;
 
 import com.clau.catenary.PowerGridCatenary;
 import com.clau.catenary.thirdrail.Anchor;
+import com.clau.catenary.contact.Frame;
 import com.clau.catenary.thirdrail.RailLayout;
 import com.clau.catenary.thirdrail.RailPostBlockEntity;
 import com.clau.catenary.thirdrail.ShoeBlockEntity;
@@ -30,6 +31,8 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -281,7 +284,7 @@ public class ThirdRailTests {
         });
     }
 
-    private static RailLayout plan(Level level, Vec3 from, Vec3 to) {
+    static RailLayout plan(Level level, Vec3 from, Vec3 to) {
         Vec3 eyes = from.add(0, 1.6, 0);
         Anchor a = Anchor.at(level, BlockPos.containing(from).below(), from, eyes), b = Anchor.at(level, BlockPos.containing(to).below(), to, eyes);
         if (a == null || b == null)
@@ -427,16 +430,71 @@ public class ThirdRailTests {
         t.succeed();
     }
 
+    /**
+     * A rail that is asked for where another one lies already begins where that one ends, and a post that has no room at the
+     * end of its rail stands a little way along it.
+     */
+    @GameTest(template = "line", timeoutTicks = 100, batch = "thirdends")
+    public static void thirdRailEnds(GameTestHelper t) {
+        home = BlockPos.ZERO;
+        floor(t, 46, 9);
+        var level = t.getLevel();
+        straight(t, "create:track", Z, 0, 45);
+        Player player = player(t, GameType.CREATIVE, 1);
+        double corner = at(t, 0, 0).x;
+        click(level, player, at(t, 2.5, Z + 2.2));
+        t.assertTrue(click(level, player, at(t, 20.5, Z + 2.2)).consumesAction(), "the first rail");
+        // From the middle of that one on: only what is past its end can be laid, and that is what is laid.
+        RailLayout on = plan(level, at(t, 10.5, Z + 2.2), at(t, 40.5, Z + 2.2));
+        double begins = on.points().isEmpty() ? 0 : on.points().getFirst().rail().x - corner;
+        System.out.printf("ENDS from 10.5 to 40.5 over a rail that ends at 20.5: %s, it begins at %.2f, %.1f blocks, %d gaps%n", on.problem(), begins, on.length(), on.gaps());
+        t.assertTrue(on.problem() == null && on.gaps() == 0 && begins > 20.7 && begins < 21.3 && on.length() > 19 && on.length() < 20,
+                "going on over a rail: " + on.problem() + ", from " + begins + ", " + on.length() + " long");
+        click(level, player, at(t, 10.5, Z + 2.2));
+        t.assertTrue(click(level, player, at(t, 40.5, Z + 2.2)).consumesAction(), "the rail that goes on");
+        t.assertTrue(rails(t, 46, 9).size() == 2, rails(t, 46, 9).size() + " rails on that side");
+
+        // On the other side something hangs over the place of the first post, but not in the way of the rail.
+        for (int x = 2; x <= 3; x++)
+            for (int z = Z - 3; z <= Z - 2; z++)
+                t.setBlock(x, 1, z, Blocks.STONE_SLAB.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.TOP));
+        RailLayout past = plan(level, at(t, 2.5, Z - 1.2), at(t, 20.5, Z - 1.2));
+        t.assertTrue(past.problem() == null, "no room for a post at the end: " + past.problem());
+        double from = past.points().getFirst().rail().x - corner, stands = past.points().get(past.posts().getFirst().index()).along();
+        System.out.printf("ENDS with no room for a post at the end: the rail begins at %.2f and its post stands %.2f along it%n", from, stands);
+        t.assertTrue(Math.abs(from - 2.5) < 0.01 && stands > 1 && stands <= 3, "the rail begins at " + from + " and its post stands " + stands + " along it");
+        click(level, player, at(t, 2.5, Z - 1.2));
+        t.assertTrue(click(level, player, at(t, 20.5, Z - 1.2)).consumesAction(), "the rail that goes on past its post");
+        ThirdRailEntity rail = rails(t, 46, 9).stream().filter(other -> other.position().z < at(t, 0, Z).z).findFirst().orElseThrow();
+        near(t, rail.at(0).x - corner, 2.5, "where it begins");
+        near(t, rail.length(), 18, "length");
+        near(t, post(rail, true).getX() - corner, 4, "where its post stands");
+        near(t, rail.beside(Vec3.atBottomCenterOf(post(rail, true))), 2, "where the post feeds it");
+        // A shoe that looks north from a train on this track: on the rail before its post, and just past its end, but no further.
+        double[] out = new double[3];
+        double[] places = {3, 2.3, 2.1};
+        for (int i = 0; i < 3; i++) {
+            var touch = rail.touch(new Frame(at(t, places[i], Z - 0.5).add(0, 1, 0), new Vec3(0, 1, 0), new Vec3(0, 0, -1), new Vec3(1, 0, 0)));
+            out[i] = touch == null ? Double.NaN : touch.out();
+        }
+        System.out.printf("ENDS a shoe at 3.0, 2.3 and 2.1 has the rail that begins at 2.5 at %.2f, %.2f and %.2f%n", out[0], out[1], out[2]);
+        t.assertTrue(Math.abs(out[0] - 0.65) < 0.01 && Math.abs(out[1] - 0.65) < 0.01 && Double.isNaN(out[2]), "a shoe near the end of the rail: " + out[0] + " " + out[1] + " " + out[2]);
+        t.succeed();
+    }
+
     /** A train runs from a rail of one substation over a gap onto that of another one. */
     @GameTest(template = "line", timeoutTicks = 300, batch = "thirdmoving")
     public static void thirdRailTrain(GameTestHelper t) {
+        var level = t.getLevel();
         // Tests are run millions of blocks away, where the physics of Sable, with their short numbers, only move by half a block.
-        home = new BlockPos(1000, t.absolutePos(BlockPos.ZERO).getY(), 1000).subtract(t.absolutePos(BlockPos.ZERO));
+        // And the world is kept from one run to the next with all that was built in it, so each run takes another place: where
+        // the posts of the last run still stand, and its rails have not been loaded yet, there is no room for new posts.
+        BlockPos site = new BlockPos(512 * level.random.nextIntBetweenInclusive(-200, 200), t.absolutePos(BlockPos.ZERO).getY(), 512 * level.random.nextIntBetweenInclusive(-200, 200));
+        home = site.subtract(t.absolutePos(BlockPos.ZERO));
         for (int x = -2; x <= 5; x++)
             for (int z = -2; z <= 2; z++)
-                t.getLevel().setChunkForced((1000 >> 4) + x, (1000 >> 4) + z, true);
+                level.setChunkForced((site.getX() >> 4) + x, (site.getZ() >> 4) + z, true);
         floor(t, 46, 9);
-        var level = t.getLevel();
         straight(t, "create:track", Z, 0, 45);
         Player player = player(t, GameType.CREATIVE, 1);
         for (double[] part : new double[][]{{1.5, 20.5}, {23.5, 43.5}}) {
@@ -498,7 +556,8 @@ public class ThirdRailTests {
             boolean gap = x > 20.5 && x < 23.5;
             if (tick % 10 == 5 || gap != be.isConnected() == false)
                 System.out.printf("THIRDTRAIN x=%.1f out=%.2f height=%.2f connected=%s current=%.2f%n", x, be.out(1), be.height(1), be.isConnected(), be.current());
-            if (gap && x > 20.9 && x < 23.2)
+            // The sole of the shoe is half a block long, and what is read here is a tick old.
+            if (gap && x > 21.2 && x < 23.2)
                 t.assertTrue(!be.isConnected(), "contact in the gap at " + x);
             if (!gap && (x < 20 || x > 25.2)) {
                 t.assertTrue(be.isConnected(), "contact lost at " + x);
@@ -519,6 +578,15 @@ public class ThirdRailTests {
             t.assertTrue(lost[0] >= 8 && lost[0] <= 13, lost[0] + " ticks without contact");
             var container = SubLevelContainer.getContainer(level);
             container.removeSubLevel(train[0], dev.ryanhcode.sable.sublevel.storage.SubLevelRemovalReason.REMOVED);
+            // Nothing is left that would have to be loaded and kept running the next time.
+            for (var laid : rails) {
+                laid.discard();
+                level.removeBlock(post(laid, true), false);
+                level.removeBlock(post(laid, false), false);
+            }
+            for (int x = -2; x <= 5; x++)
+                for (int z = -2; z <= 2; z++)
+                    level.setChunkForced((site.getX() >> 4) + x, (site.getZ() >> 4) + z, false);
             t.succeed();
         });
     }
