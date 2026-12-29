@@ -22,8 +22,8 @@ import org.patryk3211.powergrid.electricity.base.HorizontalElectricBlock;
  * upper arm, the thin rods that keep them in step and a head with two carbon strips and horns that bend down.
  */
 public class PantographRenderer extends SafeBlockEntityRenderer<PantographBlockEntity> {
-    private static final ResourceLocation STEEL = ResourceLocation.withDefaultNamespace("block/gray_concrete");
-    private static final ResourceLocation CARBON = ResourceLocation.withDefaultNamespace("block/black_concrete");
+    private static final ResourceLocation STEEL = ResourceLocation.fromNamespaceAndPath("powergrid_catenary", "block/pantograph_steel");
+    private static final ResourceLocation CARBON = ResourceLocation.fromNamespaceAndPath("powergrid_catenary", "block/pantograph_carbon");
 
     // Distances in blocks, with the arm bending towards positive z and x across the train.
     private static final double LOWER_ARM = 1.75, UPPER_ARM = 2.0;
@@ -54,7 +54,9 @@ public class PantographRenderer extends SafeBlockEntityRenderer<PantographBlockE
         pose.translate(0.5, 0, 0.5);
         // The arm bends towards the front, its terminal is at the back.
         pose.mulPose(Axis.YP.rotationDegrees(-be.getBlockState().getValue(HorizontalElectricBlock.HORIZONTAL_FACING).toYRot()));
-        var paint = new Brush(pose, buffer, atlas.apply(ResourceLocation.withDefaultNamespace("block/" + be.getBlockState().getValue(PantographBlock.COLOR).getName() + "_concrete")), light, overlay);
+        // Its own paint, with a light edge and a dark one as a tube has, and each face darker or lighter by the way it looks.
+        var paint = new Brush(pose, buffer, atlas.apply(ResourceLocation.fromNamespaceAndPath("powergrid_catenary",
+                "block/pantograph_paint_" + be.getBlockState().getValue(PantographBlock.COLOR).getName())), light, overlay).shade().tube();
         var carbon = paint.with(atlas.apply(CARBON));
         var steel = paint.with(atlas.apply(STEEL));
 
