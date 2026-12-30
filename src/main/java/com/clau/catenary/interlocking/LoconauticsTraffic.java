@@ -2,7 +2,6 @@ package com.clau.catenary.interlocking;
 
 import com.lycoris.loconautics.content.schedule.SableScheduleRuntime;
 import com.lycoris.loconautics.trainphysics.SableTrain;
-import com.lycoris.loconautics.trainphysics.TrainConsist;
 import com.lycoris.loconautics.trainphysics.state.SableTrainRegistry;
 import dev.ryanhcode.sable.companion.SableCompanion;
 import net.minecraft.core.BlockPos;
@@ -55,9 +54,15 @@ final class LoconauticsTraffic {
     /** What a train is known by: the least of the names of its cars, whichever of them is asked. */
     private static UUID head(ServerLevel level, SableTrain car) {
         UUID head = car.id();
-        for (UUID coupled : TrainConsist.connectedThisTick(level, car.id()))
-            if (coupled.compareTo(head) < 0)
-                head = coupled;
+        try {
+            // Loconautics knows the cars of a train both while its bodies are in the world and while they are not,
+            // when the train only runs on the track where no chunk is loaded.
+            for (UUID coupled : com.lycoris.loconautics.trainphysics.signal.TrainSignals.consistOf(car))
+                if (coupled.compareTo(head) < 0)
+                    head = coupled;
+        } catch (RuntimeException | LinkageError e) {
+            // Then each car is told of by itself.
+        }
         return head;
     }
 

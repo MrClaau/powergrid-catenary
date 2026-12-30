@@ -52,15 +52,15 @@ public final class TrackPlan {
     }
 
     /** The managers that can be worked from the block at {@code at}: itself, or for a desk the ones joined to it. */
-    public static List<CabinetBlockEntity> cabinets(ServerLevel level, BlockPos at) {
-        var be = level.getBlockEntity(at);
+    public static List<Interlocking> cabinets(ServerLevel level, BlockPos at) {
+        var be = level.isLoaded(at) ? level.getBlockEntity(at) : null;
         if (be instanceof CabinetBlockEntity cabinet)
-            return List.of(cabinet);
-        return be instanceof ControlDeskBlockEntity desk && desk.powered() ? desk.managers() : List.of();
+            return cabinet.working() == null ? List.of() : List.of(cabinet.working());
+        return be instanceof ControlDeskBlockEntity desk && desk.powered() ? desk.workings() : List.of();
     }
 
     /** The blocks of track of the section of a manager: those of its routes, and the ones before and after its signals. */
-    private static Set<UUID> section(ServerLevel level, CabinetBlockEntity cabinet) {
+    private static Set<UUID> section(Interlocking cabinet) {
         Set<UUID> blocks = new HashSet<>();
         for (Survey.Plan plan : cabinet.plans()) {
             blocks.addAll(plan.groups());
@@ -69,11 +69,13 @@ public final class TrackPlan {
             if (plan.beyond() != null)
                 blocks.add(plan.beyond());
         }
-        for (BlockPos pos : cabinet.signals())
-            if (level.isLoaded(pos) && level.getBlockEntity(pos) instanceof LineSignalBlockEntity signal && signal.edgePoint.getEdgePoint() != null)
+        for (BlockPos pos : cabinet.signals()) {
+            Marks.Signal signal = cabinet.mark(pos);
+            if (signal != null)
                 for (boolean side : new boolean[]{true, false})
-                    if (signal.edgePoint.getEdgePoint().groups.get(side) != null)
-                        blocks.add(signal.edgePoint.getEdgePoint().groups.get(side));
+                    if (signal.boundary().groups.get(side) != null)
+                        blocks.add(signal.boundary().groups.get(side));
+        }
         return blocks;
     }
 
@@ -96,15 +98,16 @@ public final class TrackPlan {
     /** @param whole with the tracks and stations, and the way each route runs */
     public static CompoundTag of(ServerLevel level, BlockPos at, boolean whole) {
         CompoundTag tag = new CompoundTag();
-        tag.putBoolean("Powered", level.getBlockEntity(at) instanceof LinesideBlockEntity be && be.powered());
-        tag.putBoolean("Desk", level.getBlockEntity(at) instanceof ControlDeskBlockEntity);
-        List<CabinetBlockEntity> cabinets = cabinets(level, at);
+        var asked = level.isLoaded(at) ? level.getBlockEntity(at) : null;
+        tag.putBoolean("Powered", asked instanceof LinesideBlockEntity be && be.powered());
+        tag.putBoolean("Desk", asked instanceof ControlDeskBlockEntity);
+        List<Interlocking> cabinets = cabinets(level, at);
         Set<TrackGraph> graphs = new LinkedHashSet<>();
         cabinets.forEach(c -> c.plans().forEach(p -> graphs.add(p.graph())));
         TrackGraph near = nearest(level, at);
         if (graphs.isEmpty() && near != null)
             graphs.add(near);
-        Set<UUID> section = level.getBlockEntity(at) instanceof CabinetBlockEntity own ? section(level, own) : Set.of();
+        Set<UUID> section = asked instanceof CabinetBlockEntity && !cabinets.isEmpty() ? section(cabinets.getFirst()) : Set.of();
         Schematic diagram = Schematic.of(level, at, graphs, section.isEmpty() ? null : section);
         tag.putInt("Layout", diagram.version());
 
@@ -114,9 +117,9 @@ public final class TrackPlan {
         ListTag switches = new ListTag();
         Set<BlockPos> drawn = new HashSet<>();
         for (int i = 0; i < cabinets.size(); i++) {
-            CabinetBlockEntity cabinet = cabinets.get(i);
+            Interlocking cabinet = cabinets.get(i);
             CompoundTag c = new CompoundTag();
-            c.put("Pos", NbtUtils.writeBlockPos(cabinet.getBlockPos()));
+            c.put("Pos", NbtUtils.writeBlockPos(cabinet.pos()));
             c.putBoolean("Powered", cabinet.powered());
             c.putInt("Machines", cabinet.machines().size());
             cabinetTags.add(c);
@@ -127,9 +130,11 @@ public final class TrackPlan {
             }
             for (int n = 0; n < cabinet.machines().size(); n++) {
                 BlockPos pos = cabinet.machines().get(n);
-                // A switch on the way of the routes of two managers is told once.
-                if (drawn.add(pos) && level.isLoaded(pos) && level.getBlockEntity(pos) instanceof PointMachineBlockEntity machine && machine.junction() != null) {
-                    CompoundTag told = of(machine, prefix + "A" + (n + 1), diagram);
+                // A switch on the way of the routes of two managers is told once. It is told as its mark on the track
+                // has it, which is how it is with its chunk loaded or not.
+                Marks.Machine machine = drawn.add(pos) ? cabinet.fork(pos) : null;
+                if (machine != null) {
+                    CompoundTag told = of(machine, prefix + "A" + (n + 1), diagram, level.getGameTime());
                     if (told != null)
                         switches.add(told);
                 }
@@ -152,7 +157,7 @@ public final class TrackPlan {
 
         ListTag routes = new ListTag();
         for (int i = 0; i < cabinets.size(); i++) {
-            CabinetBlockEntity cabinet = cabinets.get(i);
+            Interlocking cabinet = cabinets.get(i);
             for (int n = 0; n < cabinet.plans().size(); n++) {
                 Survey.Plan plan = cabinet.plans().get(n);
                 CompoundTag route = new CompoundTag();
@@ -177,10 +182,11 @@ public final class TrackPlan {
         ListTag trains = new ListTag();
         // What the antennas of these managers hear: the last that each train told.
         Map<UUID, com.clau.catenary.radio.Radio.Report> heard = new HashMap<>();
-        for (CabinetBlockEntity cabinet : cabinets)
-            for (var antenna : cabinet.antennas())
-                for (var report : antenna.heard())
-                    heard.merge(report.train(), report, (a, b) -> a.tick() >= b.tick() ? a : b);
+        for (Interlocking cabinet : cabinets)
+            if (level.isLoaded(cabinet.pos()) && level.getBlockEntity(cabinet.pos()) instanceof CabinetBlockEntity block)
+                for (var antenna : block.antennas())
+                    for (var report : antenna.heard())
+                        heard.merge(report.train(), report, (a, b) -> a.tick() >= b.tick() ? a : b);
         List<Traffic.Sight> sights = List.copyOf(Traffic.of(level));
         List<Traffic.Shown> berths = Traffic.shown(level, sights, diagram);
         for (int i = 0; i < sights.size(); i++) {
@@ -232,16 +238,16 @@ public final class TrackPlan {
     }
 
     /** With more than one cabinet, each has its number before the name of what it works. */
-    private static String prefix(List<CabinetBlockEntity> cabinets, int i) {
+    private static String prefix(List<Interlocking> cabinets, int i) {
         return cabinets.size() > 1 ? i + 1 + "-" : "";
     }
 
     /** A signal by the name it has on the diagram, and the cabinet that works it. */
-    record Named(CabinetBlockEntity cabinet, BlockPos signal) {
+    record Named(Interlocking cabinet, BlockPos signal) {
     }
 
     static Named named(ServerLevel level, BlockPos at, String name) {
-        List<CabinetBlockEntity> cabinets = cabinets(level, at);
+        List<Interlocking> cabinets = cabinets(level, at);
         for (int i = 0; i < cabinets.size(); i++)
             for (int n = 0; n < cabinets.get(i).signals().size(); n++)
                 if ((prefix(cabinets, i) + "S" + (n + 1)).equalsIgnoreCase(name))
@@ -249,7 +255,7 @@ public final class TrackPlan {
         return null;
     }
 
-    private static CompoundTag of(PointMachineBlockEntity machine, String name, Schematic diagram) {
+    private static CompoundTag of(Marks.Machine machine, String name, Schematic diagram, long now) {
         Junction junction = machine.junction();
         double[] fork = diagram.at(junction.fork(), junction.normal().next(), 0);
         if (fork == null)
@@ -263,14 +269,14 @@ public final class TrackPlan {
             if (way != null)
                 place(tag, setting.name(), way[0], way[1], SCALE);
         }
-        tag.putBoolean("Reverse", machine.position() == Route.Setting.REVERSE);
-        tag.putBoolean("Moving", machine.moving());
-        tag.putBoolean("Locked", machine.locked());
+        tag.putBoolean("Reverse", machine.point().lies == Route.Setting.REVERSE);
+        tag.putBoolean("Moving", machine.point().moving > 0);
+        tag.putBoolean("Locked", machine.point().locked(now));
         return tag;
     }
 
     private static void signals(ServerLevel level, TrackGraph graph, SignalBoundary boundary, Map<BlockPos, String> names, Map<BlockPos, Integer> cabinetOf,
-                                List<CabinetBlockEntity> cabinets, ListTag into, Schematic diagram) {
+                                List<Interlocking> cabinets, ListTag into, Schematic diagram) {
         TrackNode first = graph.locateNode(boundary.edgeLocation.getFirst()), second = graph.locateNode(boundary.edgeLocation.getSecond());
         if (first == null || second == null || !level.dimension().equals(first.getLocation().getDimension()))
             return;
@@ -288,10 +294,15 @@ public final class TrackPlan {
                 place(signal, "At", there[0], there[1], SCALE);
                 // A way is of length 1: it needs finer parts.
                 place(signal, "Heading", there[2], there[3], 1000);
-                boolean ours = level.isLoaded(pos) && level.getBlockEntity(pos) instanceof LineSignalBlockEntity;
+                // One that a manager here works is told by it: it knows what it shows with its chunk loaded or not.
+                // Any other is asked itself if its chunk is loaded, and if not, the track tells whether it is at stop.
+                Integer cabinet = cabinetOf.get(pos);
+                LineSignalBlockEntity block = level.isLoaded(pos) && level.getBlockEntity(pos) instanceof LineSignalBlockEntity lamp ? lamp : null;
+                com.clau.catenary.signal.Aspect shows = cabinet != null ? cabinets.get(cabinet).shown(pos) : block != null ? block.aspect() : null;
+                boolean ours = cabinet != null || block != null;
                 String aspect;
-                if (ours)
-                    aspect = ((LineSignalBlockEntity) level.getBlockEntity(pos)).aspect().getSerializedName();
+                if (shows != null)
+                    aspect = shows.getSerializedName();
                 else
                     aspect = switch (boundary.getStateFor(pos)) {
                         case GREEN -> "clear";
@@ -301,9 +312,8 @@ public final class TrackPlan {
                     };
                 signal.putString("Aspect", aspect);
                 signal.putBoolean("Ours", ours);
-                Integer cabinet = cabinetOf.get(pos);
                 signal.putInt("Cabinet", cabinet == null ? -1 : cabinet);
-                signal.putBoolean("Other", cabinet == null && ours && ((LineSignalBlockEntity) level.getBlockEntity(pos)).cabinet() != null);
+                signal.putBoolean("Other", cabinet == null && block != null && block.cabinet() != null);
                 signal.putString("Name", names.getOrDefault(pos, ""));
                 signal.putBoolean("Automatic", cabinet != null && cabinets.get(cabinet).automatic(pos));
                 into.add(signal);

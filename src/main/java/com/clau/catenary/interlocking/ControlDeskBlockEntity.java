@@ -85,6 +85,55 @@ public class ControlDeskBlockEntity extends LinesideBlockEntity {
         return found;
     }
 
+    /** Where the managers were that were last found joined to it. */
+    private final List<BlockPos> remembered = new ArrayList<>();
+
+    /**
+     * The workings of its managers: see {@link Interlocking}. One that was joined to it and whose chunk is not loaded
+     * now is still worked from here: its cable cannot be seen, and it goes on working where it is.
+     */
+    public List<Interlocking> workings() {
+        if (!(level instanceof net.minecraft.server.level.ServerLevel server))
+            return List.of();
+        Interlockings all = Interlockings.of(server);
+        List<BlockPos> now = new ArrayList<>();
+        for (CabinetBlockEntity manager : managers())
+            if (manager.working() != null)
+                now.add(manager.getBlockPos());
+        for (ControlDeskBlockEntity desk : desks())
+            for (BlockPos pos : desk.remembered)
+                if (!now.contains(pos) && !level.isLoaded(pos) && all.at(pos) != null)
+                    now.add(pos);
+        now.sort(java.util.Comparator.<BlockPos>comparingInt(BlockPos::getX).thenComparingInt(BlockPos::getZ));
+        if (!now.equals(remembered)) {
+            remembered.clear();
+            remembered.addAll(now);
+            setChanged();
+        }
+        List<Interlocking> found = new ArrayList<>();
+        for (BlockPos pos : now)
+            if (all.at(pos) != null)
+                found.add(all.at(pos));
+        return found;
+    }
+
+    @Override
+    protected void write(net.minecraft.nbt.CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries, boolean clientPacket) {
+        super.write(tag, registries, clientPacket);
+        if (!clientPacket && !remembered.isEmpty())
+            tag.putLongArray("Managers", remembered.stream().mapToLong(BlockPos::asLong).toArray());
+    }
+
+    @Override
+    protected void read(net.minecraft.nbt.CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries, boolean clientPacket) {
+        super.read(tag, registries, clientPacket);
+        if (!clientPacket) {
+            remembered.clear();
+            for (long pos : tag.getLongArray("Managers"))
+                remembered.add(BlockPos.of(pos));
+        }
+    }
+
     @Override
     public void emit(int terminal, int[] channels) {
     }
