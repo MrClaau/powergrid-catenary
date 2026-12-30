@@ -213,8 +213,8 @@ public class FunctionalSuite {
         }
         if (t == 300) {
             var seen = com.clau.catenary.interlocking.TrackPlan.cabinets(level, desk);
-            deskSees = seen.stream().map(c -> c.getBlockPos().toShortString()).toList().toString();
-            deskRight = seen.size() == 1 && seen.getFirst().getBlockPos().equals(autoCabinet);
+            deskSees = seen.stream().map(c -> c.pos().toShortString()).toList().toString();
+            deskRight = seen.size() == 1 && seen.getFirst().pos().equals(autoCabinet);
         }
         if (t == 320)
             plan(level);
