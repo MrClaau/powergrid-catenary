@@ -396,6 +396,7 @@ public class PowerGridCatenary {
         modBus.addListener(com.clau.catenary.interlocking.PlanPackets::register);
         modBus.addListener(com.clau.catenary.track.Sleepers::register);
         NeoForge.EVENT_BUS.addListener(com.clau.catenary.track.Sleepers::onWatch);
+        NeoForge.EVENT_BUS.addListener(com.clau.catenary.interlocking.Interlockings::onTick);
         if (ModList.get().isLoaded("computercraft"))
             modBus.addListener(com.clau.catenary.interlocking.PlanPeripheral::register);
         if (ModList.get().isLoaded("loconautics")) {

@@ -344,7 +344,7 @@ public class EvcBlockEntity extends SmartBlockEntity implements IHaveGoggleInfor
                         }
                     }
                     case SWITCH -> {
-                        if (route < 0 && d >= 0 && level.getBlockEntity(item.source()) instanceof com.clau.catenary.interlocking.PointMachineBlockEntity points) {
+                        if (route < 0 && d >= 0 && level.isLoaded(item.source()) && level.getBlockEntity(item.source()) instanceof com.clau.catenary.interlocking.PointMachineBlockEntity points) {
                             route = points.route().ordinal();
                             routeDistance = d;
                         }

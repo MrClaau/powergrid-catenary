@@ -118,7 +118,7 @@ public final class PlanPeripheral implements IPeripheral, com.clau.catenary.cont
     @LuaFunction(mainThread = true)
     public final boolean cancelRoute(String signal) throws LuaException {
         TrackPlan.Named named = named(signal);
-        CabinetBlockEntity cabinet = named.cabinet();
+        Interlocking cabinet = named.cabinet();
         for (int i = 0; i < cabinet.plans().size(); i++)
             if (cabinet.plans().get(i).origin().equals(named.signal()) && cabinet.state(i) != CabinetBlockEntity.State.IDLE
                     && cabinet.state(i) != CabinetBlockEntity.State.USED) {
@@ -138,7 +138,7 @@ public final class PlanPeripheral implements IPeripheral, com.clau.catenary.cont
 
     @LuaFunction(mainThread = true)
     public final void setAllAutomatic(boolean on) throws LuaException {
-        for (CabinetBlockEntity cabinet : TrackPlan.cabinets(level(), block.getBlockPos())) {
+        for (Interlocking cabinet : TrackPlan.cabinets(level(), block.getBlockPos())) {
             cabinet.automatic(on);
             cabinet.refresh();
         }

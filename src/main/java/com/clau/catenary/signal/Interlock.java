@@ -56,7 +56,7 @@ final class Interlock {
         entrances.values().removeIf(seen -> now - seen > STALE);
 
         // A route that a cabinet has set over the block keeps every other train out of it.
-        if (com.clau.catenary.interlocking.CabinetBlockEntity.claimed(level, ahead, null)) {
+        if (level instanceof net.minecraft.server.level.ServerLevel server && com.clau.catenary.interlocking.Interlockings.of(server).claimed(ahead, null)) {
             book.claims.remove(ahead);
             return false;
         }

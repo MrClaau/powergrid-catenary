@@ -48,12 +48,24 @@ public class LineSignalBlockEntity extends LinesideBlockEntity implements com.cl
         return cabinet;
     }
 
+    /**
+     * The working of its manager, which is kept with the world and is there whether the chunk of the manager is loaded
+     * or not; {@code null} if it has none.
+     */
+    private com.clau.catenary.interlocking.Interlocking manager() {
+        return cabinet != null && level instanceof net.minecraft.server.level.ServerLevel server
+                ? com.clau.catenary.interlocking.Interlockings.of(server).at(cabinet) : null;
+    }
+
     /** Whether its cabinet lets it show proceed. A cabinet that is gone lets the signal go back to working on its own. */
     private boolean cabinetAllows() {
-        if (!level.isLoaded(cabinet))
-            return false;
-        if (level.getBlockEntity(cabinet) instanceof com.clau.catenary.interlocking.CabinetBlockEntity box)
+        var box = manager();
+        if (box != null && box.has(worldPosition))
             return box.allows(worldPosition);
+        // A manager from before its working was kept with the world has none until its chunk is loaded once.
+        if (box == null && (!level.isLoaded(cabinet) || level.getBlockEntity(cabinet) instanceof com.clau.catenary.interlocking.CabinetBlockEntity))
+            return false;
+        // Its manager is gone, or has let go of it, or never had it, as with a signal that was copied from another place.
         cabinet = null;
         notifyUpdate();
         return false;
@@ -63,11 +75,14 @@ public class LineSignalBlockEntity extends LinesideBlockEntity implements com.cl
     private boolean nextStops() {
         if (aheadWired || cabinet == null)
             return aheadWired && ahead == Aspect.STOP.code;
-        Aspect next = level.isLoaded(cabinet) && level.getBlockEntity(cabinet) instanceof com.clau.catenary.interlocking.CabinetBlockEntity box ? box.aheadOf(worldPosition) : null;
+        var box = manager();
+        Aspect next = box == null ? null : box.aheadOf(worldPosition);
         return next == Aspect.STOP || next == Aspect.OFF;
     }
 
     private SignalState block;
+    /** Whether it has said that it keeps a train waiting for its turn. */
+    private boolean queued;
     public TrackTargetingBehaviour<SignalBoundary> edgePoint;
 
     public LineSignalBlockEntity(BlockPos pos, BlockState state) {
@@ -136,7 +151,21 @@ public class LineSignalBlockEntity extends LinesideBlockEntity implements com.cl
         boolean forced = level.hasNeighborSignal(worldPosition);
         holds = !powered() || forced;
         waits = false;
+        // Its manager goes on with it when this chunk is put away: it has to know how it was left.
+        var box = manager();
+        if (box != null)
+            box.told(worldPosition, powered(), forced, level.getGameTime());
         block = trackBlock(!holds);
+        // The turn of a train that waits is given here: if this block stops working meanwhile, the level takes the
+        // signal back to what it holds by itself, so that the trains that run where nobody is are not kept for good.
+        if (level instanceof net.minecraft.server.level.ServerLevel server) {
+            boolean queues = waits && cabinet == null;
+            if (queues)
+                com.clau.catenary.interlocking.Interlockings.of(server).waits(worldPosition, holds, level.getGameTime());
+            else if (queued)
+                com.clau.catenary.interlocking.Interlockings.of(server).settled(worldPosition);
+            queued = queues;
+        }
         Aspect aspect;
         if (!powered())
             aspect = Aspect.OFF;

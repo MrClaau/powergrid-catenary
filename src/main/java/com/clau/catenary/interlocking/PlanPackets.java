@@ -111,8 +111,8 @@ public final class PlanPackets {
 
     private static void obey(ServerLevel level, Command command) {
         // Only what can be worked from that screen.
-        CabinetBlockEntity cabinet = TrackPlan.cabinets(level, command.at).stream()
-                .filter(c -> c.getBlockPos().equals(command.cabinet)).findFirst().orElse(null);
+        Interlocking cabinet = TrackPlan.cabinets(level, command.at).stream()
+                .filter(c -> c.pos().equals(command.cabinet)).findFirst().orElse(null);
         if (cabinet == null)
             return;
         switch (command.order) {
