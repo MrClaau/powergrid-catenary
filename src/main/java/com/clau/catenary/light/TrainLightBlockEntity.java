@@ -190,7 +190,9 @@ public class TrainLightBlockEntity extends ElectricBlockEntity implements IHaveG
     public void tick() {
         super.tick();
         if (level.isClientSide) {
-            beams.accept(this);
+            // A light of a scene of Ponder is not in the world, and throws no beam into it.
+            if (!isVirtual())
+                beams.accept(this);
             return;
         }
         if (brightness.update() | tilt.update()) {
