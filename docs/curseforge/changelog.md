@@ -18,6 +18,7 @@
 
 - **Signal manager:** an interlocking for the signals you wire to it, up to 24. It finds the point machines between them by itself.
 - **Control desk** with a live schematic plan, like a CTC panel. Click a signal and a destination to set a route, by hand or automatically. Routes wait if the way is occupied and can be cancelled. Several desks side by side make one wide screen.
+- Managers are saved with the world and **keep working in unloaded chunks**: routes stay set, point machines move, signals hold and release trains, and the desk shows the trains there and lets you set their routes. Only the radio data of a train needs the train to be loaded.
 - Click a train on the plan to see its vehicles, the signal ahead, its Create or Loconautics schedule and what it reports by radio.
 - **Train radio:** a radio antenna on the train and **track antennas** on girder masts, with a range of 128 blocks, tell the desk the speed of each train. A train with its speed control isolated goes silent.
 - **Radio link:** track antennas with the same two-item frequency talk to each other, up to 128 blocks apart and as repeaters, so one manager can run the signals of a far station.

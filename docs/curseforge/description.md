@@ -65,7 +65,7 @@ So the electrical rules apply to your railway too:
 ### Traffic control
 
 - **Signal manager:** wire the signals of a station to it and it works as the interlocking.
-- **Control desk** with a live schematic plan, like a real CTC panel. Click a signal, click a destination, and the route is set.
+- **Control desk** with a live schematic plan, like a real CTC panel. Click a signal, click a destination, and the route is set. It also runs the stations that nobody is near.
 - **Train radio** with track antennas, radio links between stations and a coverage meter.
 - **CC:Tweaked** monitors can show and work the plan, with an API for your own programs. Optional.
 
@@ -272,7 +272,7 @@ Minecraft **1.21.1** with **NeoForge**. Install it on both the server and the cl
 - The trains are Loconautics trains. Standard Create trains are not powered by this mod, but they do obey its signals and point machines.
 - **Updating from 0.12:** this version needs Loconautics 0.1.5 or later. If you also use Copycats+, Loconautics 0.1.5 asks for Copycats+ 3.0.11 or later.
 - Lights placed in older worlds keep their bulb.
-- Signal managers, track antennas and their radio links work while their chunks are loaded. If nobody is near a station that you run from far away, keep it loaded.
+- Signal managers keep working where nobody is. Routes, point machines and signals carry on in unloaded chunks, and the control desk still shows the trains there and lets you set their routes. Only the radio data of a train, such as its speed, needs the train to be loaded.
 - Power Grid motors do not regenerate, so braking returns no energy to the line.
 - Loconautics is in beta. Back up your world before adding or updating mods.
 - The mod is in English and Spanish.

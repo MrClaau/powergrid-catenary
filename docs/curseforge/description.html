@@ -55,7 +55,7 @@
 <h3>Traffic control</h3>
 <ul>
 <li><strong>Signal manager:</strong> wire the signals of a station to it and it works as the interlocking.</li>
-<li><strong>Control desk</strong> with a live schematic plan, like a real CTC panel. Click a signal, click a destination, and the route is set.</li>
+<li><strong>Control desk</strong> with a live schematic plan, like a real CTC panel. Click a signal, click a destination, and the route is set. It also runs the stations that nobody is near.</li>
 <li><strong>Train radio</strong> with track antennas, radio links between stations and a coverage meter.</li>
 <li><strong>CC:Tweaked</strong> monitors can show and work the plan, with an API for your own programs. Optional.</li>
 </ul>
@@ -252,7 +252,7 @@ substation (-) &lt;- rail bond  &lt;- rails    &lt;- rail return contact &lt;- m
 <li>The trains are Loconautics trains. Standard Create trains are not powered by this mod, but they do obey its signals and point machines.</li>
 <li><strong>Updating from 0.12:</strong> this version needs Loconautics 0.1.5 or later. If you also use Copycats+, Loconautics 0.1.5 asks for Copycats+ 3.0.11 or later.</li>
 <li>Lights placed in older worlds keep their bulb.</li>
-<li>Signal managers, track antennas and their radio links work while their chunks are loaded. If nobody is near a station that you run from far away, keep it loaded.</li>
+<li>Signal managers keep working where nobody is. Routes, point machines and signals carry on in unloaded chunks, and the control desk still shows the trains there and lets you set their routes. Only the radio data of a train, such as its speed, needs the train to be loaded.</li>
 <li>Power Grid motors do not regenerate, so braking returns no energy to the line.</li>
 <li>Loconautics is in beta. Back up your world before adding or updating mods.</li>
 <li>The mod is in English and Spanish.</li>

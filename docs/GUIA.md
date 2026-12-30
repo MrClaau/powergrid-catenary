@@ -641,7 +641,7 @@ Desde ese momento los bornes amarillos de las dos antenas se comportan como si h
 - Los dos objetos son solo una etiqueta. La antena no enciende ni apaga los enlaces de redstone de Create que lleven los mismos, ni ellos la afectan a ella.
 - Las gafas y el medidor de cobertura, mirando a una antena, dicen cómo está su enlace: sin frecuencia, sola en su frecuencia, o enlazada con cuántas antenas.
 
-El gestor solo trabaja mientras su trozo de mundo esté cargado, y con el enlace por radio es fácil mandar señales que quedan lejos de él: si vas a alejarte, deja cargado el sitio del gestor. Mientras no lo esté, sus señales se quedan en rojo. Si lo que no está cargado es una antena intermedia, el gestor conserva las señales que tenía al otro lado hasta que pueda volver a preguntarle.
+Con el enlace por radio es fácil mandar señales que quedan lejos del gestor, donde no hay nadie. No hace falta dejar nada cargado: el gestor sigue trabajando aunque su trozo de mundo no lo esté, y sus señales y sus agujas también (lo cuenta más abajo *Donde no hay nadie*). Si lo que no está cargado es una antena intermedia, el gestor conserva las señales que tenía al otro lado hasta que pueda volver a preguntarle.
 
 También esto sale de la vía de verdad. Las señales, los motores de agujas y los circuitos de vía de una zona no llevan cada uno su cable hasta el enclavamiento: van a un **armario de vía** cercano, y de armario en armario corre un cable troncal de muchos hilos. Y cuando el enclavamiento queda lejos, lo que viaja ya no es un hilo por aparato sino datos: las estaciones base de GSM-R se unen a su central por fibra o, donde no la hay, por **radioenlace** de microondas de torre a torre, que necesita que cada torre "vea" a la siguiente. De ahí lo del alcance y lo de poner repetidores.
 
@@ -679,7 +679,17 @@ Haz clic en el gestor para ver su sección, o en el puesto de mando para ver la 
 
 Mientras un tren tiene paso, sus agujas están **enclavadas**: ni la llave, ni la redstone, ni un canal las mueven. Las señales que no maneja ningún gestor siguen abriendo solas, como en plena vía.
 
-El gestor solo trabaja mientras su zona está cargada. Si nadie está cerca y nada mantiene cargados esos chunks, no sale en el puesto de mando.
+**Donde no hay nadie.** Los trenes de Create y de Loconautics siguen circulando por la vía aunque no haya ningún jugador cerca, y el gestor sigue con ellos: se guarda con el mundo, no con su bloque. Da igual que lo que no esté cargado sea la estación, el gestor o las dos cosas.
+
+- Los itinerarios dados siguen dados, y las señales en automático siguen pidiendo paso para el tren que llega.
+- Las agujas se mueven igual: tardan lo mismo, no se mueven con un tren encima y quedan enclavadas mientras el itinerario las tiene.
+- Las señales retienen a los trenes o los dejan pasar igual, y solo se abren cuando la aguja ya está en su sitio.
+- El puesto de mando enseña esa zona como cualquier otra: vías, agujas, señales y en qué cantón está cada tren. Desde él puedes dar y anular itinerarios.
+- Lo que no llega es la radio. La velocidad y el modo los cuenta la antena del tren, que es un bloque que ahí no existe mientras el tren no está cargado: el tren sale en su cantón, sin esos datos.
+- A una señal o a un motor de aguja sin cargar se le supone la corriente que tenía la última vez que se le vio. Una señal que se quedó apagada sigue siendo una parada.
+- Si quitas el gestor, sus señales vuelven a trabajar solas, también las que están lejos y sin cargar: ningún tren se queda esperando un paso que ya nadie puede dar.
+
+Así funciona la vía de verdad. El enclavamiento es una máquina en una caseta, y trabaja haya alguien en la estación o no. El **telemando** (CTC) lo maneja desde un puesto central que puede estar a cientos de kilómetros, y el regulador nunca ve la vía: solo ve lo que el enclavamiento le cuenta en el panel, que es qué cantones están ocupados, cómo están las agujas y qué muestran las señales.
 
 **En monitores de CC:Tweaked.** Si tienes ese mod, el plano también sale en sus monitores y se maneja tocándolos. No hay que copiar ningún programa, viene con este mod:
 
