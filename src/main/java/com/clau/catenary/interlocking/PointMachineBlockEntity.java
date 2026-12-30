@@ -29,7 +29,7 @@ public class PointMachineBlockEntity extends LinesideBlockEntity implements com.
     /** How long it takes to throw, in ticks. */
     public static final int THROW = 30;
     /** How far from the fork a train keeps it from moving, in blocks. */
-    private static final double GUARD = 4;
+    static final double GUARD = 4;
 
     public TrackTargetingBehaviour<PointsEdgePoint> edgePoint;
     /** What the wrench sets; a redstone signal turns it the other way, and a channel overrides both. */
@@ -114,15 +114,27 @@ public class PointMachineBlockEntity extends LinesideBlockEntity implements com.
         commandedAt = level.getGameTime();
     }
 
-    /** Whether an interlocking holds it now. */
+    /** Whether an interlocking holds it now: it says so here, or on the mark of the switch on the track. */
     public boolean locked() {
-        return commanded != null && level != null && level.getGameTime() - commandedAt <= 2;
+        if (level == null)
+            return false;
+        long now = level.getGameTime();
+        PointsEdgePoint point = edgePoint == null ? null : edgePoint.getEdgePoint();
+        return commanded != null && now - commandedAt <= 2 || point != null && point.locked(now);
     }
 
     /** What it is asked for now. */
     public Route.Setting wanted() {
-        if (locked())
+        if (commanded != null && level != null && level.getGameTime() - commandedAt <= 2)
             return commanded;
+        PointsEdgePoint point = edgePoint == null || level == null ? null : edgePoint.getEdgePoint();
+        if (point != null && point.locked(level.getGameTime()))
+            return point.commanded(level.getGameTime());
+        return free();
+    }
+
+    /** What it goes to when no route holds it. */
+    private Route.Setting free() {
         if (code == 1)
             return Route.Setting.NORMAL;
         if (code == 2)
@@ -183,6 +195,14 @@ public class PointMachineBlockEntity extends LinesideBlockEntity implements com.
             drawn = true;
             return;
         }
+        // The switch is kept on its mark on the track, where it can be thrown while this chunk is not loaded: what
+        // was done to it there meanwhile is how it lies.
+        PointsEdgePoint point = edgePoint.getEdgePoint();
+        if (point != null && point.known && (point.lies != position || point.moving != moving)) {
+            position = point.lies;
+            moving = point.moving;
+            notifyUpdate();
+        }
         if (junction == null || level.getGameTime() % 20 == 0)
             locate();
         occupied = junction != null && Occupancy.taken(level, new AABB(junction.position(), junction.position()).inflate(GUARD, 3, GUARD));
@@ -199,25 +219,16 @@ public class PointMachineBlockEntity extends LinesideBlockEntity implements com.
             notifyUpdate();
         }
         close();
+        if (point != null)
+            point.tell(position, moving, powered(), free(), level.getGameTime());
     }
 
     /** The way that is not open, closed for the trains; while it throws, the way it comes from is still the open one. */
     private void close() {
-        if (junction == null) {
-            Points.set(key(), List.of());
-            return;
-        }
-        Route.Setting open = moving > 0 ? other(position) : position;
-        var shut = junction.branch(other(open));
-        Points.set(key(), List.of(new Points.Closed(junction.fork().getLocation(), shut.next().getLocation())));
-        Points.machine(junction.fork().getLocation(), worldPosition);
-    }
-
-    private Object key() {
-        return new Key(level.dimension(), worldPosition);
-    }
-
-    private record Key(Object dimension, BlockPos pos) {
+        if (junction == null)
+            Points.set(level, worldPosition, List.of());
+        else
+            Points.close(level, worldPosition, junction, position, moving > 0);
     }
 
     private void locate() {
@@ -308,7 +319,7 @@ public class PointMachineBlockEntity extends LinesideBlockEntity implements com.
     public void remove() {
         super.remove();
         if (level != null && !level.isClientSide) {
-            Points.set(key(), List.of());
+            Points.set(level, worldPosition, List.of());
             Points.forget(worldPosition);
         }
     }

@@ -64,7 +64,7 @@ public final class Survey {
      * @param machines the switch machines of the interlocking, by the fork each one works
      */
     public static List<Plan> from(Level level, BlockPos origin, TrackGraph graph, TrackNode from, TrackNode to, double position,
-                                  SignalBoundary own, Map<TrackNode, PointMachineBlockEntity> machines) {
+                                  SignalBoundary own, Map<TrackNode, Marks.Machine> machines) {
         List<Plan> plans = new ArrayList<>();
         Set<UUID> groups = new LinkedHashSet<>();
         UUID first = own.getGroup(to);
@@ -80,7 +80,7 @@ public final class Survey {
     }
 
     private static void walk(TrackGraph graph, TrackNode start, TrackNode a, TrackNode b, double position, SignalBoundary own,
-                             Map<TrackNode, PointMachineBlockEntity> machines, BlockPos origin, List<Need> needs, Set<UUID> groups,
+                             Map<TrackNode, Marks.Machine> machines, BlockPos origin, List<Need> needs, Set<UUID> groups,
                              double travelled, List<Plan> plans, Set<TrackEdge> seen, boolean junctions, List<Step> path) {
         while (plans.size() < MOST) {
             TrackEdge edge = graph.getConnectionsFrom(a) == null ? null : graph.getConnectionsFrom(a).get(b);
@@ -122,7 +122,7 @@ public final class Survey {
                 return;
             }
             junctions |= ways.size() > 2;
-            PointMachineBlockEntity machine = machines.get(b);
+            Marks.Machine machine = machines.get(b);
             Junction junction = machine == null ? null : machine.junction();
             if (on.size() > 1) {
                 if (junction == null) {
@@ -146,7 +146,7 @@ public final class Survey {
                     if (!on.contains(next))
                         continue;
                     List<Need> more = new ArrayList<>(needs);
-                    more.add(new Need(machine.getBlockPos(), setting, junction.branch(setting).route()));
+                    more.add(new Need(machine.pos(), setting, junction.branch(setting).route()));
                     walk(graph, start, b, next, 0, own, machines, origin, more, new LinkedHashSet<>(groups), travelled, plans, new LinkedHashSet<>(seen), junctions, new ArrayList<>(path));
                 }
                 return;
@@ -157,7 +157,7 @@ public final class Survey {
                         : a == junction.reverse().next() ? Route.Setting.REVERSE : null;
                 if (setting != null) {
                     needs = new ArrayList<>(needs);
-                    needs.add(new Need(machine.getBlockPos(), setting, Route.OFF));
+                    needs.add(new Need(machine.pos(), setting, Route.OFF));
                 }
             }
             a = b;
