@@ -1,0 +1,1 @@
+Real electric railways for Create: run Loconautics trains from your Power Grid circuit with catenary or third rail, then signal the line with ETCS-style signals, balises, point machines and a control desk. No FE, no bridge mods.
