@@ -21,11 +21,16 @@ import java.util.function.IntSupplier;
  */
 public class MenuSlot extends ValueBoxTransform {
     private static final double APART = 0.22;
-    private final int index;
+    private final IntSupplier index;
     private final IntSupplier count;
     private Direction face = Direction.NORTH;
 
     public MenuSlot(int index, IntSupplier count) {
+        this(() -> index, count);
+    }
+
+    /** For a box that moves along when the ones before it come and go. */
+    public MenuSlot(IntSupplier index, IntSupplier count) {
         this.index = index;
         this.count = count;
     }
@@ -54,13 +59,15 @@ public class MenuSlot extends ValueBoxTransform {
             return at;
         // Side by side on what looks at you, one above the other on an arm.
         Vec3 along = !looks(state) ? new Vec3(0, -1, 0) : Vec3.atLowerCornerOf((face.getAxis().isHorizontal() ? face.getCounterClockWise() : Direction.EAST).getNormal());
-        return at.add(along.scale(index == 0 ? -APART : APART));
+        int n = count.getAsInt();
+        double step = n == 2 ? 2 * APART : 1.5 * APART;
+        return at.add(along.scale((index - (n - 1) / 2.0) * step));
     }
 
     @Override
     public Vec3 getLocalOffset(LevelAccessor level, BlockPos pos, BlockState state) {
         var shape = state.getShape(level, pos);
-        return shape.isEmpty() ? null : spot(state, shape.bounds(), index);
+        return shape.isEmpty() ? null : spot(state, shape.bounds(), index.getAsInt());
     }
 
     @Override
@@ -70,9 +77,9 @@ public class MenuSlot extends ValueBoxTransform {
             return false;
         AABB box = shape.bounds();
         face = face(state, box, hit);
-        double mine = spot(state, box, index).distanceToSqr(hit);
+        double mine = spot(state, box, index.getAsInt()).distanceToSqr(hit);
         for (int i = 0; i < count.getAsInt(); i++)
-            if (i != index && spot(state, box, i).distanceToSqr(hit) < mine)
+            if (i != index.getAsInt() && spot(state, box, i).distanceToSqr(hit) < mine)
                 return false;
         return true;
     }

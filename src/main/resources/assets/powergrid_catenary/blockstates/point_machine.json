@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "powergrid_catenary:block/point_machine"
+    },
+    "facing=east": {
+      "model": "powergrid_catenary:block/point_machine",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "powergrid_catenary:block/point_machine",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "powergrid_catenary:block/point_machine",
+      "y": 270
+    }
+  }
+}

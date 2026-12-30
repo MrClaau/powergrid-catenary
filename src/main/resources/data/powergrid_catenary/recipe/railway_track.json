@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "P P",
+  "PSP",
+  "P P"
+ ],
+ "key": {
+  "P": {
+   "item": "create:iron_sheet"
+  },
+  "S": {
+   "item": "minecraft:smooth_stone_slab"
+  }
+ },
+ "result": {
+  "id": "powergrid_catenary:railway_track",
+  "count": 8
+ }
+}

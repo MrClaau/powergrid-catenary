@@ -1,486 +1,1452 @@
 {
   "variants": {
-    "color=white,facing=north,glow=0": {
+    "bulb=none,color=white,facing=north,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_white_empty"
+    },
+    "bulb=none,color=white,facing=north,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_white_empty"
+    },
+    "bulb=none,color=white,facing=north,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_white_empty"
+    },
+    "bulb=none,color=white,facing=east,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_white_empty",
+      "y": 90
+    },
+    "bulb=none,color=white,facing=east,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_white_empty",
+      "y": 90
+    },
+    "bulb=none,color=white,facing=east,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_white_empty",
+      "y": 90
+    },
+    "bulb=none,color=white,facing=south,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_white_empty",
+      "y": 180
+    },
+    "bulb=none,color=white,facing=south,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_white_empty",
+      "y": 180
+    },
+    "bulb=none,color=white,facing=south,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_white_empty",
+      "y": 180
+    },
+    "bulb=none,color=white,facing=west,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_white_empty",
+      "y": 270
+    },
+    "bulb=none,color=white,facing=west,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_white_empty",
+      "y": 270
+    },
+    "bulb=none,color=white,facing=west,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_white_empty",
+      "y": 270
+    },
+    "bulb=none,color=white,facing=up,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_white_empty",
+      "x": 270
+    },
+    "bulb=none,color=white,facing=up,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_white_empty",
+      "x": 270
+    },
+    "bulb=none,color=white,facing=up,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_white_empty",
+      "x": 270
+    },
+    "bulb=none,color=white,facing=down,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_white_empty",
+      "x": 90
+    },
+    "bulb=none,color=white,facing=down,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_white_empty",
+      "x": 90
+    },
+    "bulb=none,color=white,facing=down,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_white_empty",
+      "x": 90
+    },
+    "bulb=none,color=warm,facing=north,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_warm_empty"
+    },
+    "bulb=none,color=warm,facing=north,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_warm_empty"
+    },
+    "bulb=none,color=warm,facing=north,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_warm_empty"
+    },
+    "bulb=none,color=warm,facing=east,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_warm_empty",
+      "y": 90
+    },
+    "bulb=none,color=warm,facing=east,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_warm_empty",
+      "y": 90
+    },
+    "bulb=none,color=warm,facing=east,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_warm_empty",
+      "y": 90
+    },
+    "bulb=none,color=warm,facing=south,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_warm_empty",
+      "y": 180
+    },
+    "bulb=none,color=warm,facing=south,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_warm_empty",
+      "y": 180
+    },
+    "bulb=none,color=warm,facing=south,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_warm_empty",
+      "y": 180
+    },
+    "bulb=none,color=warm,facing=west,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_warm_empty",
+      "y": 270
+    },
+    "bulb=none,color=warm,facing=west,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_warm_empty",
+      "y": 270
+    },
+    "bulb=none,color=warm,facing=west,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_warm_empty",
+      "y": 270
+    },
+    "bulb=none,color=warm,facing=up,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_warm_empty",
+      "x": 270
+    },
+    "bulb=none,color=warm,facing=up,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_warm_empty",
+      "x": 270
+    },
+    "bulb=none,color=warm,facing=up,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_warm_empty",
+      "x": 270
+    },
+    "bulb=none,color=warm,facing=down,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_warm_empty",
+      "x": 90
+    },
+    "bulb=none,color=warm,facing=down,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_warm_empty",
+      "x": 90
+    },
+    "bulb=none,color=warm,facing=down,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_warm_empty",
+      "x": 90
+    },
+    "bulb=none,color=orange,facing=north,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_orange_empty"
+    },
+    "bulb=none,color=orange,facing=north,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_orange_empty"
+    },
+    "bulb=none,color=orange,facing=north,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_orange_empty"
+    },
+    "bulb=none,color=orange,facing=east,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_orange_empty",
+      "y": 90
+    },
+    "bulb=none,color=orange,facing=east,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_orange_empty",
+      "y": 90
+    },
+    "bulb=none,color=orange,facing=east,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_orange_empty",
+      "y": 90
+    },
+    "bulb=none,color=orange,facing=south,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_orange_empty",
+      "y": 180
+    },
+    "bulb=none,color=orange,facing=south,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_orange_empty",
+      "y": 180
+    },
+    "bulb=none,color=orange,facing=south,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_orange_empty",
+      "y": 180
+    },
+    "bulb=none,color=orange,facing=west,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_orange_empty",
+      "y": 270
+    },
+    "bulb=none,color=orange,facing=west,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_orange_empty",
+      "y": 270
+    },
+    "bulb=none,color=orange,facing=west,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_orange_empty",
+      "y": 270
+    },
+    "bulb=none,color=orange,facing=up,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_orange_empty",
+      "x": 270
+    },
+    "bulb=none,color=orange,facing=up,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_orange_empty",
+      "x": 270
+    },
+    "bulb=none,color=orange,facing=up,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_orange_empty",
+      "x": 270
+    },
+    "bulb=none,color=orange,facing=down,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_orange_empty",
+      "x": 90
+    },
+    "bulb=none,color=orange,facing=down,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_orange_empty",
+      "x": 90
+    },
+    "bulb=none,color=orange,facing=down,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_orange_empty",
+      "x": 90
+    },
+    "bulb=none,color=red,facing=north,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_red_empty"
+    },
+    "bulb=none,color=red,facing=north,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_red_empty"
+    },
+    "bulb=none,color=red,facing=north,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_red_empty"
+    },
+    "bulb=none,color=red,facing=east,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_red_empty",
+      "y": 90
+    },
+    "bulb=none,color=red,facing=east,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_red_empty",
+      "y": 90
+    },
+    "bulb=none,color=red,facing=east,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_red_empty",
+      "y": 90
+    },
+    "bulb=none,color=red,facing=south,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_red_empty",
+      "y": 180
+    },
+    "bulb=none,color=red,facing=south,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_red_empty",
+      "y": 180
+    },
+    "bulb=none,color=red,facing=south,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_red_empty",
+      "y": 180
+    },
+    "bulb=none,color=red,facing=west,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_red_empty",
+      "y": 270
+    },
+    "bulb=none,color=red,facing=west,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_red_empty",
+      "y": 270
+    },
+    "bulb=none,color=red,facing=west,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_red_empty",
+      "y": 270
+    },
+    "bulb=none,color=red,facing=up,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_red_empty",
+      "x": 270
+    },
+    "bulb=none,color=red,facing=up,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_red_empty",
+      "x": 270
+    },
+    "bulb=none,color=red,facing=up,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_red_empty",
+      "x": 270
+    },
+    "bulb=none,color=red,facing=down,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_red_empty",
+      "x": 90
+    },
+    "bulb=none,color=red,facing=down,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_red_empty",
+      "x": 90
+    },
+    "bulb=none,color=red,facing=down,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_red_empty",
+      "x": 90
+    },
+    "bulb=none,color=green,facing=north,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_green_empty"
+    },
+    "bulb=none,color=green,facing=north,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_green_empty"
+    },
+    "bulb=none,color=green,facing=north,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_green_empty"
+    },
+    "bulb=none,color=green,facing=east,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_green_empty",
+      "y": 90
+    },
+    "bulb=none,color=green,facing=east,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_green_empty",
+      "y": 90
+    },
+    "bulb=none,color=green,facing=east,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_green_empty",
+      "y": 90
+    },
+    "bulb=none,color=green,facing=south,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_green_empty",
+      "y": 180
+    },
+    "bulb=none,color=green,facing=south,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_green_empty",
+      "y": 180
+    },
+    "bulb=none,color=green,facing=south,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_green_empty",
+      "y": 180
+    },
+    "bulb=none,color=green,facing=west,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_green_empty",
+      "y": 270
+    },
+    "bulb=none,color=green,facing=west,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_green_empty",
+      "y": 270
+    },
+    "bulb=none,color=green,facing=west,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_green_empty",
+      "y": 270
+    },
+    "bulb=none,color=green,facing=up,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_green_empty",
+      "x": 270
+    },
+    "bulb=none,color=green,facing=up,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_green_empty",
+      "x": 270
+    },
+    "bulb=none,color=green,facing=up,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_green_empty",
+      "x": 270
+    },
+    "bulb=none,color=green,facing=down,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_green_empty",
+      "x": 90
+    },
+    "bulb=none,color=green,facing=down,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_green_empty",
+      "x": 90
+    },
+    "bulb=none,color=green,facing=down,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_green_empty",
+      "x": 90
+    },
+    "bulb=none,color=blue,facing=north,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_blue_empty"
+    },
+    "bulb=none,color=blue,facing=north,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_blue_empty"
+    },
+    "bulb=none,color=blue,facing=north,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_blue_empty"
+    },
+    "bulb=none,color=blue,facing=east,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_blue_empty",
+      "y": 90
+    },
+    "bulb=none,color=blue,facing=east,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_blue_empty",
+      "y": 90
+    },
+    "bulb=none,color=blue,facing=east,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_blue_empty",
+      "y": 90
+    },
+    "bulb=none,color=blue,facing=south,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_blue_empty",
+      "y": 180
+    },
+    "bulb=none,color=blue,facing=south,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_blue_empty",
+      "y": 180
+    },
+    "bulb=none,color=blue,facing=south,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_blue_empty",
+      "y": 180
+    },
+    "bulb=none,color=blue,facing=west,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_blue_empty",
+      "y": 270
+    },
+    "bulb=none,color=blue,facing=west,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_blue_empty",
+      "y": 270
+    },
+    "bulb=none,color=blue,facing=west,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_blue_empty",
+      "y": 270
+    },
+    "bulb=none,color=blue,facing=up,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_blue_empty",
+      "x": 270
+    },
+    "bulb=none,color=blue,facing=up,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_blue_empty",
+      "x": 270
+    },
+    "bulb=none,color=blue,facing=up,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_blue_empty",
+      "x": 270
+    },
+    "bulb=none,color=blue,facing=down,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_blue_empty",
+      "x": 90
+    },
+    "bulb=none,color=blue,facing=down,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_blue_empty",
+      "x": 90
+    },
+    "bulb=none,color=blue,facing=down,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_blue_empty",
+      "x": 90
+    },
+    "bulb=none,color=purple,facing=north,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_purple_empty"
+    },
+    "bulb=none,color=purple,facing=north,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_purple_empty"
+    },
+    "bulb=none,color=purple,facing=north,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_purple_empty"
+    },
+    "bulb=none,color=purple,facing=east,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_purple_empty",
+      "y": 90
+    },
+    "bulb=none,color=purple,facing=east,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_purple_empty",
+      "y": 90
+    },
+    "bulb=none,color=purple,facing=east,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_purple_empty",
+      "y": 90
+    },
+    "bulb=none,color=purple,facing=south,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_purple_empty",
+      "y": 180
+    },
+    "bulb=none,color=purple,facing=south,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_purple_empty",
+      "y": 180
+    },
+    "bulb=none,color=purple,facing=south,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_purple_empty",
+      "y": 180
+    },
+    "bulb=none,color=purple,facing=west,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_purple_empty",
+      "y": 270
+    },
+    "bulb=none,color=purple,facing=west,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_purple_empty",
+      "y": 270
+    },
+    "bulb=none,color=purple,facing=west,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_purple_empty",
+      "y": 270
+    },
+    "bulb=none,color=purple,facing=up,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_purple_empty",
+      "x": 270
+    },
+    "bulb=none,color=purple,facing=up,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_purple_empty",
+      "x": 270
+    },
+    "bulb=none,color=purple,facing=up,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_purple_empty",
+      "x": 270
+    },
+    "bulb=none,color=purple,facing=down,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_purple_empty",
+      "x": 90
+    },
+    "bulb=none,color=purple,facing=down,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_purple_empty",
+      "x": 90
+    },
+    "bulb=none,color=purple,facing=down,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_purple_empty",
+      "x": 90
+    },
+    "bulb=good,color=white,facing=north,glow=0": {
       "model": "powergrid_catenary:block/marker_light_white"
     },
-    "color=white,facing=north,glow=1": {
+    "bulb=good,color=white,facing=north,glow=1": {
       "model": "powergrid_catenary:block/marker_light_white_on"
     },
-    "color=white,facing=north,glow=2": {
+    "bulb=good,color=white,facing=north,glow=2": {
       "model": "powergrid_catenary:block/marker_light_white_on"
     },
-    "color=white,facing=east,glow=0": {
+    "bulb=good,color=white,facing=east,glow=0": {
       "model": "powergrid_catenary:block/marker_light_white",
       "y": 90
     },
-    "color=white,facing=east,glow=1": {
+    "bulb=good,color=white,facing=east,glow=1": {
       "model": "powergrid_catenary:block/marker_light_white_on",
       "y": 90
     },
-    "color=white,facing=east,glow=2": {
+    "bulb=good,color=white,facing=east,glow=2": {
       "model": "powergrid_catenary:block/marker_light_white_on",
       "y": 90
     },
-    "color=white,facing=south,glow=0": {
+    "bulb=good,color=white,facing=south,glow=0": {
       "model": "powergrid_catenary:block/marker_light_white",
       "y": 180
     },
-    "color=white,facing=south,glow=1": {
+    "bulb=good,color=white,facing=south,glow=1": {
       "model": "powergrid_catenary:block/marker_light_white_on",
       "y": 180
     },
-    "color=white,facing=south,glow=2": {
+    "bulb=good,color=white,facing=south,glow=2": {
       "model": "powergrid_catenary:block/marker_light_white_on",
       "y": 180
     },
-    "color=white,facing=west,glow=0": {
+    "bulb=good,color=white,facing=west,glow=0": {
       "model": "powergrid_catenary:block/marker_light_white",
       "y": 270
     },
-    "color=white,facing=west,glow=1": {
+    "bulb=good,color=white,facing=west,glow=1": {
       "model": "powergrid_catenary:block/marker_light_white_on",
       "y": 270
     },
-    "color=white,facing=west,glow=2": {
+    "bulb=good,color=white,facing=west,glow=2": {
       "model": "powergrid_catenary:block/marker_light_white_on",
       "y": 270
     },
-    "color=white,facing=up,glow=0": {
+    "bulb=good,color=white,facing=up,glow=0": {
       "model": "powergrid_catenary:block/marker_light_white",
       "x": 270
     },
-    "color=white,facing=up,glow=1": {
+    "bulb=good,color=white,facing=up,glow=1": {
       "model": "powergrid_catenary:block/marker_light_white_on",
       "x": 270
     },
-    "color=white,facing=up,glow=2": {
+    "bulb=good,color=white,facing=up,glow=2": {
       "model": "powergrid_catenary:block/marker_light_white_on",
       "x": 270
     },
-    "color=white,facing=down,glow=0": {
+    "bulb=good,color=white,facing=down,glow=0": {
       "model": "powergrid_catenary:block/marker_light_white",
       "x": 90
     },
-    "color=white,facing=down,glow=1": {
+    "bulb=good,color=white,facing=down,glow=1": {
       "model": "powergrid_catenary:block/marker_light_white_on",
       "x": 90
     },
-    "color=white,facing=down,glow=2": {
+    "bulb=good,color=white,facing=down,glow=2": {
       "model": "powergrid_catenary:block/marker_light_white_on",
       "x": 90
     },
-    "color=warm,facing=north,glow=0": {
+    "bulb=good,color=warm,facing=north,glow=0": {
       "model": "powergrid_catenary:block/marker_light_warm"
     },
-    "color=warm,facing=north,glow=1": {
+    "bulb=good,color=warm,facing=north,glow=1": {
       "model": "powergrid_catenary:block/marker_light_warm_on"
     },
-    "color=warm,facing=north,glow=2": {
+    "bulb=good,color=warm,facing=north,glow=2": {
       "model": "powergrid_catenary:block/marker_light_warm_on"
     },
-    "color=warm,facing=east,glow=0": {
+    "bulb=good,color=warm,facing=east,glow=0": {
       "model": "powergrid_catenary:block/marker_light_warm",
       "y": 90
     },
-    "color=warm,facing=east,glow=1": {
+    "bulb=good,color=warm,facing=east,glow=1": {
       "model": "powergrid_catenary:block/marker_light_warm_on",
       "y": 90
     },
-    "color=warm,facing=east,glow=2": {
+    "bulb=good,color=warm,facing=east,glow=2": {
       "model": "powergrid_catenary:block/marker_light_warm_on",
       "y": 90
     },
-    "color=warm,facing=south,glow=0": {
+    "bulb=good,color=warm,facing=south,glow=0": {
       "model": "powergrid_catenary:block/marker_light_warm",
       "y": 180
     },
-    "color=warm,facing=south,glow=1": {
+    "bulb=good,color=warm,facing=south,glow=1": {
       "model": "powergrid_catenary:block/marker_light_warm_on",
       "y": 180
     },
-    "color=warm,facing=south,glow=2": {
+    "bulb=good,color=warm,facing=south,glow=2": {
       "model": "powergrid_catenary:block/marker_light_warm_on",
       "y": 180
     },
-    "color=warm,facing=west,glow=0": {
+    "bulb=good,color=warm,facing=west,glow=0": {
       "model": "powergrid_catenary:block/marker_light_warm",
       "y": 270
     },
-    "color=warm,facing=west,glow=1": {
+    "bulb=good,color=warm,facing=west,glow=1": {
       "model": "powergrid_catenary:block/marker_light_warm_on",
       "y": 270
     },
-    "color=warm,facing=west,glow=2": {
+    "bulb=good,color=warm,facing=west,glow=2": {
       "model": "powergrid_catenary:block/marker_light_warm_on",
       "y": 270
     },
-    "color=warm,facing=up,glow=0": {
+    "bulb=good,color=warm,facing=up,glow=0": {
       "model": "powergrid_catenary:block/marker_light_warm",
       "x": 270
     },
-    "color=warm,facing=up,glow=1": {
+    "bulb=good,color=warm,facing=up,glow=1": {
       "model": "powergrid_catenary:block/marker_light_warm_on",
       "x": 270
     },
-    "color=warm,facing=up,glow=2": {
+    "bulb=good,color=warm,facing=up,glow=2": {
       "model": "powergrid_catenary:block/marker_light_warm_on",
       "x": 270
     },
-    "color=warm,facing=down,glow=0": {
+    "bulb=good,color=warm,facing=down,glow=0": {
       "model": "powergrid_catenary:block/marker_light_warm",
       "x": 90
     },
-    "color=warm,facing=down,glow=1": {
+    "bulb=good,color=warm,facing=down,glow=1": {
       "model": "powergrid_catenary:block/marker_light_warm_on",
       "x": 90
     },
-    "color=warm,facing=down,glow=2": {
+    "bulb=good,color=warm,facing=down,glow=2": {
       "model": "powergrid_catenary:block/marker_light_warm_on",
       "x": 90
     },
-    "color=orange,facing=north,glow=0": {
+    "bulb=good,color=orange,facing=north,glow=0": {
       "model": "powergrid_catenary:block/marker_light_orange"
     },
-    "color=orange,facing=north,glow=1": {
+    "bulb=good,color=orange,facing=north,glow=1": {
       "model": "powergrid_catenary:block/marker_light_orange_on"
     },
-    "color=orange,facing=north,glow=2": {
+    "bulb=good,color=orange,facing=north,glow=2": {
       "model": "powergrid_catenary:block/marker_light_orange_on"
     },
-    "color=orange,facing=east,glow=0": {
+    "bulb=good,color=orange,facing=east,glow=0": {
       "model": "powergrid_catenary:block/marker_light_orange",
       "y": 90
     },
-    "color=orange,facing=east,glow=1": {
+    "bulb=good,color=orange,facing=east,glow=1": {
       "model": "powergrid_catenary:block/marker_light_orange_on",
       "y": 90
     },
-    "color=orange,facing=east,glow=2": {
+    "bulb=good,color=orange,facing=east,glow=2": {
       "model": "powergrid_catenary:block/marker_light_orange_on",
       "y": 90
     },
-    "color=orange,facing=south,glow=0": {
+    "bulb=good,color=orange,facing=south,glow=0": {
       "model": "powergrid_catenary:block/marker_light_orange",
       "y": 180
     },
-    "color=orange,facing=south,glow=1": {
+    "bulb=good,color=orange,facing=south,glow=1": {
       "model": "powergrid_catenary:block/marker_light_orange_on",
       "y": 180
     },
-    "color=orange,facing=south,glow=2": {
+    "bulb=good,color=orange,facing=south,glow=2": {
       "model": "powergrid_catenary:block/marker_light_orange_on",
       "y": 180
     },
-    "color=orange,facing=west,glow=0": {
+    "bulb=good,color=orange,facing=west,glow=0": {
       "model": "powergrid_catenary:block/marker_light_orange",
       "y": 270
     },
-    "color=orange,facing=west,glow=1": {
+    "bulb=good,color=orange,facing=west,glow=1": {
       "model": "powergrid_catenary:block/marker_light_orange_on",
       "y": 270
     },
-    "color=orange,facing=west,glow=2": {
+    "bulb=good,color=orange,facing=west,glow=2": {
       "model": "powergrid_catenary:block/marker_light_orange_on",
       "y": 270
     },
-    "color=orange,facing=up,glow=0": {
+    "bulb=good,color=orange,facing=up,glow=0": {
       "model": "powergrid_catenary:block/marker_light_orange",
       "x": 270
     },
-    "color=orange,facing=up,glow=1": {
+    "bulb=good,color=orange,facing=up,glow=1": {
       "model": "powergrid_catenary:block/marker_light_orange_on",
       "x": 270
     },
-    "color=orange,facing=up,glow=2": {
+    "bulb=good,color=orange,facing=up,glow=2": {
       "model": "powergrid_catenary:block/marker_light_orange_on",
       "x": 270
     },
-    "color=orange,facing=down,glow=0": {
+    "bulb=good,color=orange,facing=down,glow=0": {
       "model": "powergrid_catenary:block/marker_light_orange",
       "x": 90
     },
-    "color=orange,facing=down,glow=1": {
+    "bulb=good,color=orange,facing=down,glow=1": {
       "model": "powergrid_catenary:block/marker_light_orange_on",
       "x": 90
     },
-    "color=orange,facing=down,glow=2": {
+    "bulb=good,color=orange,facing=down,glow=2": {
       "model": "powergrid_catenary:block/marker_light_orange_on",
       "x": 90
     },
-    "color=red,facing=north,glow=0": {
+    "bulb=good,color=red,facing=north,glow=0": {
       "model": "powergrid_catenary:block/marker_light_red"
     },
-    "color=red,facing=north,glow=1": {
+    "bulb=good,color=red,facing=north,glow=1": {
       "model": "powergrid_catenary:block/marker_light_red_on"
     },
-    "color=red,facing=north,glow=2": {
+    "bulb=good,color=red,facing=north,glow=2": {
       "model": "powergrid_catenary:block/marker_light_red_on"
     },
-    "color=red,facing=east,glow=0": {
+    "bulb=good,color=red,facing=east,glow=0": {
       "model": "powergrid_catenary:block/marker_light_red",
       "y": 90
     },
-    "color=red,facing=east,glow=1": {
+    "bulb=good,color=red,facing=east,glow=1": {
       "model": "powergrid_catenary:block/marker_light_red_on",
       "y": 90
     },
-    "color=red,facing=east,glow=2": {
+    "bulb=good,color=red,facing=east,glow=2": {
       "model": "powergrid_catenary:block/marker_light_red_on",
       "y": 90
     },
-    "color=red,facing=south,glow=0": {
+    "bulb=good,color=red,facing=south,glow=0": {
       "model": "powergrid_catenary:block/marker_light_red",
       "y": 180
     },
-    "color=red,facing=south,glow=1": {
+    "bulb=good,color=red,facing=south,glow=1": {
       "model": "powergrid_catenary:block/marker_light_red_on",
       "y": 180
     },
-    "color=red,facing=south,glow=2": {
+    "bulb=good,color=red,facing=south,glow=2": {
       "model": "powergrid_catenary:block/marker_light_red_on",
       "y": 180
     },
-    "color=red,facing=west,glow=0": {
+    "bulb=good,color=red,facing=west,glow=0": {
       "model": "powergrid_catenary:block/marker_light_red",
       "y": 270
     },
-    "color=red,facing=west,glow=1": {
+    "bulb=good,color=red,facing=west,glow=1": {
       "model": "powergrid_catenary:block/marker_light_red_on",
       "y": 270
     },
-    "color=red,facing=west,glow=2": {
+    "bulb=good,color=red,facing=west,glow=2": {
       "model": "powergrid_catenary:block/marker_light_red_on",
       "y": 270
     },
-    "color=red,facing=up,glow=0": {
+    "bulb=good,color=red,facing=up,glow=0": {
       "model": "powergrid_catenary:block/marker_light_red",
       "x": 270
     },
-    "color=red,facing=up,glow=1": {
+    "bulb=good,color=red,facing=up,glow=1": {
       "model": "powergrid_catenary:block/marker_light_red_on",
       "x": 270
     },
-    "color=red,facing=up,glow=2": {
+    "bulb=good,color=red,facing=up,glow=2": {
       "model": "powergrid_catenary:block/marker_light_red_on",
       "x": 270
     },
-    "color=red,facing=down,glow=0": {
+    "bulb=good,color=red,facing=down,glow=0": {
       "model": "powergrid_catenary:block/marker_light_red",
       "x": 90
     },
-    "color=red,facing=down,glow=1": {
+    "bulb=good,color=red,facing=down,glow=1": {
       "model": "powergrid_catenary:block/marker_light_red_on",
       "x": 90
     },
-    "color=red,facing=down,glow=2": {
+    "bulb=good,color=red,facing=down,glow=2": {
       "model": "powergrid_catenary:block/marker_light_red_on",
       "x": 90
     },
-    "color=green,facing=north,glow=0": {
+    "bulb=good,color=green,facing=north,glow=0": {
       "model": "powergrid_catenary:block/marker_light_green"
     },
-    "color=green,facing=north,glow=1": {
+    "bulb=good,color=green,facing=north,glow=1": {
       "model": "powergrid_catenary:block/marker_light_green_on"
     },
-    "color=green,facing=north,glow=2": {
+    "bulb=good,color=green,facing=north,glow=2": {
       "model": "powergrid_catenary:block/marker_light_green_on"
     },
-    "color=green,facing=east,glow=0": {
+    "bulb=good,color=green,facing=east,glow=0": {
       "model": "powergrid_catenary:block/marker_light_green",
       "y": 90
     },
-    "color=green,facing=east,glow=1": {
+    "bulb=good,color=green,facing=east,glow=1": {
       "model": "powergrid_catenary:block/marker_light_green_on",
       "y": 90
     },
-    "color=green,facing=east,glow=2": {
+    "bulb=good,color=green,facing=east,glow=2": {
       "model": "powergrid_catenary:block/marker_light_green_on",
       "y": 90
     },
-    "color=green,facing=south,glow=0": {
+    "bulb=good,color=green,facing=south,glow=0": {
       "model": "powergrid_catenary:block/marker_light_green",
       "y": 180
     },
-    "color=green,facing=south,glow=1": {
+    "bulb=good,color=green,facing=south,glow=1": {
       "model": "powergrid_catenary:block/marker_light_green_on",
       "y": 180
     },
-    "color=green,facing=south,glow=2": {
+    "bulb=good,color=green,facing=south,glow=2": {
       "model": "powergrid_catenary:block/marker_light_green_on",
       "y": 180
     },
-    "color=green,facing=west,glow=0": {
+    "bulb=good,color=green,facing=west,glow=0": {
       "model": "powergrid_catenary:block/marker_light_green",
       "y": 270
     },
-    "color=green,facing=west,glow=1": {
+    "bulb=good,color=green,facing=west,glow=1": {
       "model": "powergrid_catenary:block/marker_light_green_on",
       "y": 270
     },
-    "color=green,facing=west,glow=2": {
+    "bulb=good,color=green,facing=west,glow=2": {
       "model": "powergrid_catenary:block/marker_light_green_on",
       "y": 270
     },
-    "color=green,facing=up,glow=0": {
+    "bulb=good,color=green,facing=up,glow=0": {
       "model": "powergrid_catenary:block/marker_light_green",
       "x": 270
     },
-    "color=green,facing=up,glow=1": {
+    "bulb=good,color=green,facing=up,glow=1": {
       "model": "powergrid_catenary:block/marker_light_green_on",
       "x": 270
     },
-    "color=green,facing=up,glow=2": {
+    "bulb=good,color=green,facing=up,glow=2": {
       "model": "powergrid_catenary:block/marker_light_green_on",
       "x": 270
     },
-    "color=green,facing=down,glow=0": {
+    "bulb=good,color=green,facing=down,glow=0": {
       "model": "powergrid_catenary:block/marker_light_green",
       "x": 90
     },
-    "color=green,facing=down,glow=1": {
+    "bulb=good,color=green,facing=down,glow=1": {
       "model": "powergrid_catenary:block/marker_light_green_on",
       "x": 90
     },
-    "color=green,facing=down,glow=2": {
+    "bulb=good,color=green,facing=down,glow=2": {
       "model": "powergrid_catenary:block/marker_light_green_on",
       "x": 90
     },
-    "color=blue,facing=north,glow=0": {
+    "bulb=good,color=blue,facing=north,glow=0": {
       "model": "powergrid_catenary:block/marker_light_blue"
     },
-    "color=blue,facing=north,glow=1": {
+    "bulb=good,color=blue,facing=north,glow=1": {
       "model": "powergrid_catenary:block/marker_light_blue_on"
     },
-    "color=blue,facing=north,glow=2": {
+    "bulb=good,color=blue,facing=north,glow=2": {
       "model": "powergrid_catenary:block/marker_light_blue_on"
     },
-    "color=blue,facing=east,glow=0": {
+    "bulb=good,color=blue,facing=east,glow=0": {
       "model": "powergrid_catenary:block/marker_light_blue",
       "y": 90
     },
-    "color=blue,facing=east,glow=1": {
+    "bulb=good,color=blue,facing=east,glow=1": {
       "model": "powergrid_catenary:block/marker_light_blue_on",
       "y": 90
     },
-    "color=blue,facing=east,glow=2": {
+    "bulb=good,color=blue,facing=east,glow=2": {
       "model": "powergrid_catenary:block/marker_light_blue_on",
       "y": 90
     },
-    "color=blue,facing=south,glow=0": {
+    "bulb=good,color=blue,facing=south,glow=0": {
       "model": "powergrid_catenary:block/marker_light_blue",
       "y": 180
     },
-    "color=blue,facing=south,glow=1": {
+    "bulb=good,color=blue,facing=south,glow=1": {
       "model": "powergrid_catenary:block/marker_light_blue_on",
       "y": 180
     },
-    "color=blue,facing=south,glow=2": {
+    "bulb=good,color=blue,facing=south,glow=2": {
       "model": "powergrid_catenary:block/marker_light_blue_on",
       "y": 180
     },
-    "color=blue,facing=west,glow=0": {
+    "bulb=good,color=blue,facing=west,glow=0": {
       "model": "powergrid_catenary:block/marker_light_blue",
       "y": 270
     },
-    "color=blue,facing=west,glow=1": {
+    "bulb=good,color=blue,facing=west,glow=1": {
       "model": "powergrid_catenary:block/marker_light_blue_on",
       "y": 270
     },
-    "color=blue,facing=west,glow=2": {
+    "bulb=good,color=blue,facing=west,glow=2": {
       "model": "powergrid_catenary:block/marker_light_blue_on",
       "y": 270
     },
-    "color=blue,facing=up,glow=0": {
+    "bulb=good,color=blue,facing=up,glow=0": {
       "model": "powergrid_catenary:block/marker_light_blue",
       "x": 270
     },
-    "color=blue,facing=up,glow=1": {
+    "bulb=good,color=blue,facing=up,glow=1": {
       "model": "powergrid_catenary:block/marker_light_blue_on",
       "x": 270
     },
-    "color=blue,facing=up,glow=2": {
+    "bulb=good,color=blue,facing=up,glow=2": {
       "model": "powergrid_catenary:block/marker_light_blue_on",
       "x": 270
     },
-    "color=blue,facing=down,glow=0": {
+    "bulb=good,color=blue,facing=down,glow=0": {
       "model": "powergrid_catenary:block/marker_light_blue",
       "x": 90
     },
-    "color=blue,facing=down,glow=1": {
+    "bulb=good,color=blue,facing=down,glow=1": {
       "model": "powergrid_catenary:block/marker_light_blue_on",
       "x": 90
     },
-    "color=blue,facing=down,glow=2": {
+    "bulb=good,color=blue,facing=down,glow=2": {
       "model": "powergrid_catenary:block/marker_light_blue_on",
       "x": 90
     },
-    "color=purple,facing=north,glow=0": {
+    "bulb=good,color=purple,facing=north,glow=0": {
       "model": "powergrid_catenary:block/marker_light_purple"
     },
-    "color=purple,facing=north,glow=1": {
+    "bulb=good,color=purple,facing=north,glow=1": {
       "model": "powergrid_catenary:block/marker_light_purple_on"
     },
-    "color=purple,facing=north,glow=2": {
+    "bulb=good,color=purple,facing=north,glow=2": {
       "model": "powergrid_catenary:block/marker_light_purple_on"
     },
-    "color=purple,facing=east,glow=0": {
+    "bulb=good,color=purple,facing=east,glow=0": {
       "model": "powergrid_catenary:block/marker_light_purple",
       "y": 90
     },
-    "color=purple,facing=east,glow=1": {
+    "bulb=good,color=purple,facing=east,glow=1": {
       "model": "powergrid_catenary:block/marker_light_purple_on",
       "y": 90
     },
-    "color=purple,facing=east,glow=2": {
+    "bulb=good,color=purple,facing=east,glow=2": {
       "model": "powergrid_catenary:block/marker_light_purple_on",
       "y": 90
     },
-    "color=purple,facing=south,glow=0": {
+    "bulb=good,color=purple,facing=south,glow=0": {
       "model": "powergrid_catenary:block/marker_light_purple",
       "y": 180
     },
-    "color=purple,facing=south,glow=1": {
+    "bulb=good,color=purple,facing=south,glow=1": {
       "model": "powergrid_catenary:block/marker_light_purple_on",
       "y": 180
     },
-    "color=purple,facing=south,glow=2": {
+    "bulb=good,color=purple,facing=south,glow=2": {
       "model": "powergrid_catenary:block/marker_light_purple_on",
       "y": 180
     },
-    "color=purple,facing=west,glow=0": {
+    "bulb=good,color=purple,facing=west,glow=0": {
       "model": "powergrid_catenary:block/marker_light_purple",
       "y": 270
     },
-    "color=purple,facing=west,glow=1": {
+    "bulb=good,color=purple,facing=west,glow=1": {
       "model": "powergrid_catenary:block/marker_light_purple_on",
       "y": 270
     },
-    "color=purple,facing=west,glow=2": {
+    "bulb=good,color=purple,facing=west,glow=2": {
       "model": "powergrid_catenary:block/marker_light_purple_on",
       "y": 270
     },
-    "color=purple,facing=up,glow=0": {
+    "bulb=good,color=purple,facing=up,glow=0": {
       "model": "powergrid_catenary:block/marker_light_purple",
       "x": 270
     },
-    "color=purple,facing=up,glow=1": {
+    "bulb=good,color=purple,facing=up,glow=1": {
       "model": "powergrid_catenary:block/marker_light_purple_on",
       "x": 270
     },
-    "color=purple,facing=up,glow=2": {
+    "bulb=good,color=purple,facing=up,glow=2": {
       "model": "powergrid_catenary:block/marker_light_purple_on",
       "x": 270
     },
-    "color=purple,facing=down,glow=0": {
+    "bulb=good,color=purple,facing=down,glow=0": {
       "model": "powergrid_catenary:block/marker_light_purple",
       "x": 90
     },
-    "color=purple,facing=down,glow=1": {
+    "bulb=good,color=purple,facing=down,glow=1": {
       "model": "powergrid_catenary:block/marker_light_purple_on",
       "x": 90
     },
-    "color=purple,facing=down,glow=2": {
+    "bulb=good,color=purple,facing=down,glow=2": {
       "model": "powergrid_catenary:block/marker_light_purple_on",
+      "x": 90
+    },
+    "bulb=burnt,color=white,facing=north,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_white_burnt"
+    },
+    "bulb=burnt,color=white,facing=north,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_white_burnt"
+    },
+    "bulb=burnt,color=white,facing=north,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_white_burnt"
+    },
+    "bulb=burnt,color=white,facing=east,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_white_burnt",
+      "y": 90
+    },
+    "bulb=burnt,color=white,facing=east,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_white_burnt",
+      "y": 90
+    },
+    "bulb=burnt,color=white,facing=east,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_white_burnt",
+      "y": 90
+    },
+    "bulb=burnt,color=white,facing=south,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_white_burnt",
+      "y": 180
+    },
+    "bulb=burnt,color=white,facing=south,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_white_burnt",
+      "y": 180
+    },
+    "bulb=burnt,color=white,facing=south,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_white_burnt",
+      "y": 180
+    },
+    "bulb=burnt,color=white,facing=west,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_white_burnt",
+      "y": 270
+    },
+    "bulb=burnt,color=white,facing=west,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_white_burnt",
+      "y": 270
+    },
+    "bulb=burnt,color=white,facing=west,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_white_burnt",
+      "y": 270
+    },
+    "bulb=burnt,color=white,facing=up,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_white_burnt",
+      "x": 270
+    },
+    "bulb=burnt,color=white,facing=up,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_white_burnt",
+      "x": 270
+    },
+    "bulb=burnt,color=white,facing=up,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_white_burnt",
+      "x": 270
+    },
+    "bulb=burnt,color=white,facing=down,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_white_burnt",
+      "x": 90
+    },
+    "bulb=burnt,color=white,facing=down,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_white_burnt",
+      "x": 90
+    },
+    "bulb=burnt,color=white,facing=down,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_white_burnt",
+      "x": 90
+    },
+    "bulb=burnt,color=warm,facing=north,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_warm_burnt"
+    },
+    "bulb=burnt,color=warm,facing=north,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_warm_burnt"
+    },
+    "bulb=burnt,color=warm,facing=north,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_warm_burnt"
+    },
+    "bulb=burnt,color=warm,facing=east,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_warm_burnt",
+      "y": 90
+    },
+    "bulb=burnt,color=warm,facing=east,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_warm_burnt",
+      "y": 90
+    },
+    "bulb=burnt,color=warm,facing=east,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_warm_burnt",
+      "y": 90
+    },
+    "bulb=burnt,color=warm,facing=south,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_warm_burnt",
+      "y": 180
+    },
+    "bulb=burnt,color=warm,facing=south,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_warm_burnt",
+      "y": 180
+    },
+    "bulb=burnt,color=warm,facing=south,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_warm_burnt",
+      "y": 180
+    },
+    "bulb=burnt,color=warm,facing=west,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_warm_burnt",
+      "y": 270
+    },
+    "bulb=burnt,color=warm,facing=west,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_warm_burnt",
+      "y": 270
+    },
+    "bulb=burnt,color=warm,facing=west,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_warm_burnt",
+      "y": 270
+    },
+    "bulb=burnt,color=warm,facing=up,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_warm_burnt",
+      "x": 270
+    },
+    "bulb=burnt,color=warm,facing=up,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_warm_burnt",
+      "x": 270
+    },
+    "bulb=burnt,color=warm,facing=up,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_warm_burnt",
+      "x": 270
+    },
+    "bulb=burnt,color=warm,facing=down,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_warm_burnt",
+      "x": 90
+    },
+    "bulb=burnt,color=warm,facing=down,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_warm_burnt",
+      "x": 90
+    },
+    "bulb=burnt,color=warm,facing=down,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_warm_burnt",
+      "x": 90
+    },
+    "bulb=burnt,color=orange,facing=north,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_orange_burnt"
+    },
+    "bulb=burnt,color=orange,facing=north,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_orange_burnt"
+    },
+    "bulb=burnt,color=orange,facing=north,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_orange_burnt"
+    },
+    "bulb=burnt,color=orange,facing=east,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_orange_burnt",
+      "y": 90
+    },
+    "bulb=burnt,color=orange,facing=east,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_orange_burnt",
+      "y": 90
+    },
+    "bulb=burnt,color=orange,facing=east,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_orange_burnt",
+      "y": 90
+    },
+    "bulb=burnt,color=orange,facing=south,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_orange_burnt",
+      "y": 180
+    },
+    "bulb=burnt,color=orange,facing=south,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_orange_burnt",
+      "y": 180
+    },
+    "bulb=burnt,color=orange,facing=south,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_orange_burnt",
+      "y": 180
+    },
+    "bulb=burnt,color=orange,facing=west,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_orange_burnt",
+      "y": 270
+    },
+    "bulb=burnt,color=orange,facing=west,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_orange_burnt",
+      "y": 270
+    },
+    "bulb=burnt,color=orange,facing=west,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_orange_burnt",
+      "y": 270
+    },
+    "bulb=burnt,color=orange,facing=up,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_orange_burnt",
+      "x": 270
+    },
+    "bulb=burnt,color=orange,facing=up,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_orange_burnt",
+      "x": 270
+    },
+    "bulb=burnt,color=orange,facing=up,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_orange_burnt",
+      "x": 270
+    },
+    "bulb=burnt,color=orange,facing=down,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_orange_burnt",
+      "x": 90
+    },
+    "bulb=burnt,color=orange,facing=down,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_orange_burnt",
+      "x": 90
+    },
+    "bulb=burnt,color=orange,facing=down,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_orange_burnt",
+      "x": 90
+    },
+    "bulb=burnt,color=red,facing=north,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_red_burnt"
+    },
+    "bulb=burnt,color=red,facing=north,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_red_burnt"
+    },
+    "bulb=burnt,color=red,facing=north,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_red_burnt"
+    },
+    "bulb=burnt,color=red,facing=east,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_red_burnt",
+      "y": 90
+    },
+    "bulb=burnt,color=red,facing=east,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_red_burnt",
+      "y": 90
+    },
+    "bulb=burnt,color=red,facing=east,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_red_burnt",
+      "y": 90
+    },
+    "bulb=burnt,color=red,facing=south,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_red_burnt",
+      "y": 180
+    },
+    "bulb=burnt,color=red,facing=south,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_red_burnt",
+      "y": 180
+    },
+    "bulb=burnt,color=red,facing=south,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_red_burnt",
+      "y": 180
+    },
+    "bulb=burnt,color=red,facing=west,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_red_burnt",
+      "y": 270
+    },
+    "bulb=burnt,color=red,facing=west,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_red_burnt",
+      "y": 270
+    },
+    "bulb=burnt,color=red,facing=west,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_red_burnt",
+      "y": 270
+    },
+    "bulb=burnt,color=red,facing=up,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_red_burnt",
+      "x": 270
+    },
+    "bulb=burnt,color=red,facing=up,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_red_burnt",
+      "x": 270
+    },
+    "bulb=burnt,color=red,facing=up,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_red_burnt",
+      "x": 270
+    },
+    "bulb=burnt,color=red,facing=down,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_red_burnt",
+      "x": 90
+    },
+    "bulb=burnt,color=red,facing=down,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_red_burnt",
+      "x": 90
+    },
+    "bulb=burnt,color=red,facing=down,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_red_burnt",
+      "x": 90
+    },
+    "bulb=burnt,color=green,facing=north,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_green_burnt"
+    },
+    "bulb=burnt,color=green,facing=north,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_green_burnt"
+    },
+    "bulb=burnt,color=green,facing=north,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_green_burnt"
+    },
+    "bulb=burnt,color=green,facing=east,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_green_burnt",
+      "y": 90
+    },
+    "bulb=burnt,color=green,facing=east,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_green_burnt",
+      "y": 90
+    },
+    "bulb=burnt,color=green,facing=east,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_green_burnt",
+      "y": 90
+    },
+    "bulb=burnt,color=green,facing=south,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_green_burnt",
+      "y": 180
+    },
+    "bulb=burnt,color=green,facing=south,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_green_burnt",
+      "y": 180
+    },
+    "bulb=burnt,color=green,facing=south,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_green_burnt",
+      "y": 180
+    },
+    "bulb=burnt,color=green,facing=west,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_green_burnt",
+      "y": 270
+    },
+    "bulb=burnt,color=green,facing=west,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_green_burnt",
+      "y": 270
+    },
+    "bulb=burnt,color=green,facing=west,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_green_burnt",
+      "y": 270
+    },
+    "bulb=burnt,color=green,facing=up,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_green_burnt",
+      "x": 270
+    },
+    "bulb=burnt,color=green,facing=up,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_green_burnt",
+      "x": 270
+    },
+    "bulb=burnt,color=green,facing=up,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_green_burnt",
+      "x": 270
+    },
+    "bulb=burnt,color=green,facing=down,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_green_burnt",
+      "x": 90
+    },
+    "bulb=burnt,color=green,facing=down,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_green_burnt",
+      "x": 90
+    },
+    "bulb=burnt,color=green,facing=down,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_green_burnt",
+      "x": 90
+    },
+    "bulb=burnt,color=blue,facing=north,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_blue_burnt"
+    },
+    "bulb=burnt,color=blue,facing=north,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_blue_burnt"
+    },
+    "bulb=burnt,color=blue,facing=north,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_blue_burnt"
+    },
+    "bulb=burnt,color=blue,facing=east,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_blue_burnt",
+      "y": 90
+    },
+    "bulb=burnt,color=blue,facing=east,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_blue_burnt",
+      "y": 90
+    },
+    "bulb=burnt,color=blue,facing=east,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_blue_burnt",
+      "y": 90
+    },
+    "bulb=burnt,color=blue,facing=south,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_blue_burnt",
+      "y": 180
+    },
+    "bulb=burnt,color=blue,facing=south,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_blue_burnt",
+      "y": 180
+    },
+    "bulb=burnt,color=blue,facing=south,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_blue_burnt",
+      "y": 180
+    },
+    "bulb=burnt,color=blue,facing=west,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_blue_burnt",
+      "y": 270
+    },
+    "bulb=burnt,color=blue,facing=west,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_blue_burnt",
+      "y": 270
+    },
+    "bulb=burnt,color=blue,facing=west,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_blue_burnt",
+      "y": 270
+    },
+    "bulb=burnt,color=blue,facing=up,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_blue_burnt",
+      "x": 270
+    },
+    "bulb=burnt,color=blue,facing=up,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_blue_burnt",
+      "x": 270
+    },
+    "bulb=burnt,color=blue,facing=up,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_blue_burnt",
+      "x": 270
+    },
+    "bulb=burnt,color=blue,facing=down,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_blue_burnt",
+      "x": 90
+    },
+    "bulb=burnt,color=blue,facing=down,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_blue_burnt",
+      "x": 90
+    },
+    "bulb=burnt,color=blue,facing=down,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_blue_burnt",
+      "x": 90
+    },
+    "bulb=burnt,color=purple,facing=north,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_purple_burnt"
+    },
+    "bulb=burnt,color=purple,facing=north,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_purple_burnt"
+    },
+    "bulb=burnt,color=purple,facing=north,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_purple_burnt"
+    },
+    "bulb=burnt,color=purple,facing=east,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_purple_burnt",
+      "y": 90
+    },
+    "bulb=burnt,color=purple,facing=east,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_purple_burnt",
+      "y": 90
+    },
+    "bulb=burnt,color=purple,facing=east,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_purple_burnt",
+      "y": 90
+    },
+    "bulb=burnt,color=purple,facing=south,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_purple_burnt",
+      "y": 180
+    },
+    "bulb=burnt,color=purple,facing=south,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_purple_burnt",
+      "y": 180
+    },
+    "bulb=burnt,color=purple,facing=south,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_purple_burnt",
+      "y": 180
+    },
+    "bulb=burnt,color=purple,facing=west,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_purple_burnt",
+      "y": 270
+    },
+    "bulb=burnt,color=purple,facing=west,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_purple_burnt",
+      "y": 270
+    },
+    "bulb=burnt,color=purple,facing=west,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_purple_burnt",
+      "y": 270
+    },
+    "bulb=burnt,color=purple,facing=up,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_purple_burnt",
+      "x": 270
+    },
+    "bulb=burnt,color=purple,facing=up,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_purple_burnt",
+      "x": 270
+    },
+    "bulb=burnt,color=purple,facing=up,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_purple_burnt",
+      "x": 270
+    },
+    "bulb=burnt,color=purple,facing=down,glow=0": {
+      "model": "powergrid_catenary:block/marker_light_purple_burnt",
+      "x": 90
+    },
+    "bulb=burnt,color=purple,facing=down,glow=1": {
+      "model": "powergrid_catenary:block/marker_light_purple_burnt",
+      "x": 90
+    },
+    "bulb=burnt,color=purple,facing=down,glow=2": {
+      "model": "powergrid_catenary:block/marker_light_purple_burnt",
       "x": 90
     }
   }

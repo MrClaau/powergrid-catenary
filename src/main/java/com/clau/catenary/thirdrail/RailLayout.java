@@ -23,7 +23,8 @@ import java.util.stream.IntStream;
 
 /**
  * Where a third rail goes between two places beside a track: along the track, with a gap wherever another track crosses its
- * way or something stands there, and posts every now and then. The same on both sides, so the client can show it beforehand.
+ * way or something stands there, and posts every now and then. Where there is no room at its ends, it begins later and ends
+ * sooner. The same on both sides, so the client can show it beforehand.
  */
 public final class RailLayout {
     /** Of the top of the rail, above the bottom of the track. */
@@ -36,6 +37,8 @@ public final class RailLayout {
     private static final double SHORTEST = 1.5;
     /** From the rail to the middle of the post, which stands on the far side from the track. */
     private static final double POST_NEAREST = 0.28, POST_FARTHEST = 1.4, POST_ASIDE = 0.8;
+    /** How far from the end of the rail its last post may stand, where there is no room for it at the very end. */
+    private static final double POST_FROM_END = 3;
 
     /**
      * @param track in the middle of the track
@@ -117,9 +120,28 @@ public final class RailLayout {
         if (to.post().isPresent() && points.getLast().rail.distanceTo(to.rail()) > 0.5)
             return "other_side";
         cut(level, legs, from, to);
-        if (!points.getFirst().live || !points.getLast().live)
+        // The rail begins where there is room for it, and that may be some way past the place that was clicked. So the rail
+        // of a siding can be asked for from before the turnout: it begins where the rail of the main line leaves its way,
+        // or once it is across the other track, and not a step later than it has to.
+        int first = 0, last = points.size() - 1;
+        while (first <= last && !points.get(first).live)
+            first++;
+        while (last > first && !points.get(last).live)
+            last--;
+        if (first > last)
             return "no_room";
-        return place(level, from, to) ? null : "no_post";
+        boolean wholeStart = first == 0, wholeEnd = last == points.size() - 1;
+        keep(first, last);
+        // A post that was clicked is only of use to an end that is still at it.
+        return place(level, wholeStart ? from : null, wholeEnd ? to : null) ? null : "no_post";
+    }
+
+    /** Leaves out all before one point and after another one. */
+    private void keep(int first, int last) {
+        List<Point> kept = List.copyOf(points.subList(first, last + 1));
+        points.clear();
+        for (Point point : kept)
+            points.add(new Point(point.track, point.rail, point.out, point.along - kept.getFirst().along, point.live));
     }
 
     /** At a turnout a place can be on several tracks at once, and then the way decides which one it is. */
@@ -214,17 +236,18 @@ public final class RailLayout {
         return state.getCollisionShape(level, pos).toAabbs().stream().anyMatch(box -> box.contains(local));
     }
 
-    private boolean place(Level level, Anchor from, Anchor to) {
+    /** @param from where the rail begins if a post may stand there already, and so for its end */
+    private boolean place(Level level, @Nullable Anchor from, @Nullable Anchor to) {
         Set<BlockPos> taken = new HashSet<>();
-        Post first = post(level, 0, from, taken), last = post(level, points.size() - 1, to, taken);
-        if (first == null || last == null)
+        Post first = end(level, 0, 1, from, taken), last = end(level, points.size() - 1, -1, to, taken);
+        if (first == null || last == null || first.index >= last.index)
             return false;
         posts.add(first);
         int sections = Math.max(1, (int) Math.round(length() / SECTION));
         for (int i = 1; i < sections; i++) {
             double ideal = length() * i / sections;
             // Without room for one the section just gets longer.
-            IntStream.range(1, points.size() - 1).filter(k -> Math.abs(points.get(k).along - ideal) < LEEWAY)
+            IntStream.range(first.index + 1, last.index).filter(k -> Math.abs(points.get(k).along - ideal) < LEEWAY)
                     .filter(k -> points.get(k - 1).live && points.get(k).live && points.get(k + 1).live).boxed()
                     .sorted(Comparator.comparingDouble(k -> Math.abs(points.get(k).along - ideal)))
                     .map(k -> Optional.ofNullable(post(level, k, null, taken))).flatMap(Optional::stream)
@@ -232,6 +255,23 @@ public final class RailLayout {
         }
         posts.add(last);
         return true;
+    }
+
+    /**
+     * The post at one end of the rail. In the fork of a turnout the other track is where it would stand, and then it stands
+     * a little way along the rail, which goes on past it: otherwise the rail would have to begin that much later.
+     *
+     * @param step 1 to look on from the first point, -1 to look back from the last one
+     */
+    @Nullable
+    private Post end(Level level, int index, int step, @Nullable Anchor anchor, Set<BlockPos> taken) {
+        for (int i = index; i >= 0 && i < points.size() && points.get(i).live
+                && Math.abs(points.get(i).along - points.get(index).along) <= POST_FROM_END; i += step) {
+            Post post = post(level, i, i == index ? anchor : null, taken);
+            if (post != null)
+                return post;
+        }
+        return null;
     }
 
     @Nullable
@@ -278,8 +318,10 @@ public final class RailLayout {
         int used = 0;
         for (int i = 1; i < posts.size(); i++) {
             Post from = posts.get(i - 1), to = posts.get(i);
+            // The first and the last piece reach to the ends of the rail, also where their posts stand short of them.
+            int start = i == 1 ? 0 : from.index, end = i == posts.size() - 1 ? points.size() - 1 : to.index;
             int until = i == posts.size() - 1 ? items() : (int) Math.round(points.get(to.index).along);
-            level.addFreshEntity(ThirdRailEntity.create(level, from.pos, to.pos, points.subList(from.index, to.index + 1), Math.max(1, until - used)));
+            level.addFreshEntity(ThirdRailEntity.create(level, from.pos, to.pos, points.subList(start, end + 1), Math.max(1, until - used)));
             used = until;
         }
     }

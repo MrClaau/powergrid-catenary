@@ -4,7 +4,7 @@ import com.clau.catenary.PowerGridCatenary;
 import com.clau.catenary.contact.ContactWire;
 import com.clau.catenary.contact.Frame;
 import com.lycoris.loconautics.content.controls.panel.PanelHost;
-import com.lycoris.loconautics.content.controls.panel.PanelSlot;
+import com.lycoris.loconautics.content.quadrant.QuadrantSlot;
 import com.lycoris.loconautics.content.controls.panelgauge.GaugeBlockEntity;
 import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.neoforged.neoforge.common.NeoForge;
@@ -16,7 +16,7 @@ import com.clau.catenary.support.Stagger;
 import com.clau.catenary.transformer.RoofTransformerBlockEntity;
 import org.patryk3211.powergrid.collections.ModdedDataComponents;
 import org.patryk3211.powergrid.electricity.wire.WireConnection;
-import com.lycoris.loconautics.content.boiler.BoilerBlocks;
+import com.lycoris.loconautics.content.controls.ControlBlocks;
 import com.lycoris.loconautics.content.controls.panelgauge.GaugeBlockItem;
 import com.lycoris.loconautics.content.controls.panelgauge.GaugeMetric;
 import com.simibubi.create.AllBlocks;
@@ -310,7 +310,7 @@ public class CatenaryTests {
         join(t, t.absolutePos(panto), 0, t.absolutePos(load), 0, FEEDER);
         join(t, t.absolutePos(load), 1, t.absolutePos(rail), 0, FEEDER);
         PantographBlockEntity be = t.getBlockEntity(panto);
-        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(BoilerBlocks.LOCOMOTIVE_GAUGE_ITEM.get()));
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ControlBlocks.LOCOMOTIVE_GAUGE_ITEM.get()));
         player.getMainHandItem().useOn(click(player, t.absolutePos(panto)));
         t.assertTrue(t.absolutePos(panto).equals(GaugeBlockItem.boundFirebox(player.getMainHandItem()))
                 && GaugeBlockItem.boundMetric(player.getMainHandItem()).getSerializedName().equals("catenary_voltage"), "the gauge should bind to the pantograph");
@@ -329,12 +329,12 @@ public class CatenaryTests {
             // Clicks on the gauge itself, the way the server gets them from a player.
             BlockPos panel = new BlockPos(33, 3, 1);
             t.setBlock(panel.below(), Blocks.STONE);
-            t.setBlock(panel, BoilerBlocks.LOCOMOTIVE_GAUGE.get().defaultBlockState().setValue(BlockStateProperties.ATTACH_FACE, AttachFace.FLOOR));
+            t.setBlock(panel, ControlBlocks.LOCOMOTIVE_GAUGE.get().defaultBlockState().setValue(BlockStateProperties.ATTACH_FACE, AttachFace.FLOOR));
             GaugeBlockEntity gauges = t.getBlockEntity(panel);
             var clicker = t.makeMockPlayer(GameType.SURVIVAL);
             var hit = new BlockHitResult(t.absolutePos(panel).getBottomCenter(), Direction.UP, t.absolutePos(panel), false);
             var panelState = level.getBlockState(t.absolutePos(panel));
-            PanelSlot slot = ((PanelHost) panelState.getBlock()).slotFor(gauges, t.absolutePos(panel), panelState, hit.getLocation());
+            QuadrantSlot slot = ((PanelHost) panelState.getBlock()).slotFor(gauges, t.absolutePos(panel), panelState, hit.getLocation());
             t.assertTrue(gauges.addGauge(slot, t.absolutePos(panto), volts), "the gauge was not added at " + slot);
             for (double max : new double[]{250, 300, 400}) {
                 var event = new PlayerInteractEvent.RightClickBlock(clicker, InteractionHand.MAIN_HAND, t.absolutePos(panel), hit);
@@ -409,14 +409,14 @@ public class CatenaryTests {
         }
         // A gauge is bound to the transformer with a click, as to the pantograph.
         Player driver = t.makeMockPlayer(GameType.SURVIVAL);
-        driver.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(BoilerBlocks.LOCOMOTIVE_GAUGE_ITEM.get()));
+        driver.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ControlBlocks.LOCOMOTIVE_GAUGE_ITEM.get()));
         driver.getMainHandItem().useOn(click(driver, t.absolutePos(boxes[0])));
         t.assertTrue(t.absolutePos(boxes[0]).equals(GaugeBlockItem.boundFirebox(driver.getMainHandItem()))
                 && GaugeBlockItem.boundMetric(driver.getMainHandItem()).getSerializedName().equals("transformer_voltage"), "the gauge should bind to the transformer");
         t.assertTrue(GaugeMetric.valuesOf(GaugeMetric.Group.of(t.getBlockEntity(boxes[0]))).length == 4, "four readings");
         BlockPos panel = new BlockPos(2, 1, 8);
         t.setBlock(panel.below(), Blocks.STONE);
-        t.setBlock(panel, BoilerBlocks.LOCOMOTIVE_GAUGE.get().defaultBlockState().setValue(BlockStateProperties.ATTACH_FACE, AttachFace.FLOOR));
+        t.setBlock(panel, ControlBlocks.LOCOMOTIVE_GAUGE.get().defaultBlockState().setValue(BlockStateProperties.ATTACH_FACE, AttachFace.FLOOR));
         t.runAtTickTime(100, () -> {
             for (int i = 0; i < coils.length; i++) {
                 if (i != 4) {

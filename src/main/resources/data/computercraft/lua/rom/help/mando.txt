@@ -1,0 +1,18 @@
+mando muestra en un monitor el plano de vias de un puesto de mando o de un armario de enclavamiento (Create: Power Grid Catenary), y se maneja tocandolo.
+
+El ordenador tiene que tocar el puesto de mando, o estar unido a el con modems de cable. Usa un monitor avanzado: el normal no tiene colores y no se puede tocar. Sin monitor, sale en el propio ordenador.
+
+mando            en el monitor mas grande que haya
+mando top        en el de ese lado, o con ese nombre
+mando instalar   ademas arranca solo con el ordenador
+
+Toca una senal y luego el numero al que va el tren. Toca un tren y abajo salen sus datos: su senal, su horario y su velocidad. La velocidad solo se sabe si el tren lleva antena de radio y lo oye una antena de via unida al gestor.
+
+Tus programas tambien pueden usarlo:
+  local mesa = peripheral.find("railway_control")
+  mesa.setRoute("S1", 2)       da paso de S1 al 2
+  mesa.cancelRoute("S1")       lo quita
+  mesa.setAutomatic("S1", true)
+  mesa.setAllAutomatic(false)
+  mesa.getSignals(), mesa.getRoutes(), mesa.getTrains()
+Cada tren de getTrains() lleva "radio" (speed, permitted, mode...) solo mientras una antena lo oye, y "service" si tiene horario.

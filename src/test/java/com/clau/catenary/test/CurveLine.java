@@ -33,6 +33,16 @@ final class CurveLine {
     final ServerLevel level;
     final Player player;
     double worstOffset;
+    /** Which of the catenary wires it hangs. */
+    net.minecraft.world.item.Item wireItem = PowerGridCatenary.CATENARY_WIRE.get();
+    /** And which arms. */
+    com.clau.catenary.support.CantileverBlock cantilever = PowerGridCatenary.CANTILEVER.get();
+    /** How far from the middle of the track the arms go: farther for a train wider than its bogies. */
+    double aside = 2.3;
+    /** Which track it lays. */
+    String trackId = "railways:track_oak";
+    /** The track of this mod, unless a run asks for another: -Pvia=create:track. */
+    static final String RAILWAY = System.getProperty("catenary.via", "powergrid_catenary:railway_track");
 
     CurveLine(ServerLevel level, Player player) {
         this.level = level;
@@ -40,18 +50,19 @@ final class CurveLine {
     }
 
     void track(BlockPos from, int dx, int dz, int count, TrackShape shape) {
-        var block = BuiltInRegistries.BLOCK.get(ResourceLocation.parse("railways:track_oak"));
+        var block = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(trackId));
         for (int i = 0; i < count; i++)
             level.setBlockAndUpdate(from.offset(dx * i, 0, dz * i), block.defaultBlockState().setValue(TrackBlock.SHAPE, shape));
     }
 
     /** Both ends are track blocks, and the looks are the ones of a player walking along the curve. */
     List<Vec3> curve(BlockPos from, Vec3 look, BlockPos to, Vec3 lookThere, boolean wide) {
-        ItemStack stack = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("railways:track_oak")), 64);
+        ItemStack stack = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(trackId)), 64);
         if (!TrackBlockItem.select(level, from, look, stack))
             throw new IllegalStateException("cannot start a curve at " + from);
         player.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, player.getEyePosition().add(lookThere));
-        var info = TrackPlacement.tryConnect(level, player, to, level.getBlockState(to), stack, false, wide);
+        // The track of this mod is laid wide unless the key is held; here "wide" says what comes out, for any track.
+        var info = TrackPlacement.tryConnect(level, player, to, level.getBlockState(to), stack, false, wide != com.clau.catenary.track.Railway.is(stack));
         BezierConnection curve;
         try {
             var field = info.getClass().getDeclaredField("curve");
@@ -87,25 +98,37 @@ final class CurveLine {
         Vec3 at = line.get(index);
         Vec3 along = line.get(Math.min(index + 5, line.size() - 1)).subtract(line.get(Math.max(index - 5, 0))).normalize();
         Vec3 out = new Vec3(-along.z, 0, along.x).scale(right ? 1 : -1);
-        BlockPos arm = BlockPos.containing(at.add(out.scale(2.3))).atY((int) Math.floor(at.y) + height);
         Direction facing = Direction.getNearest(-out.x, 0, -out.z);
-        BlockPos post = arm.relative(facing.getOpposite());
-        for (int y = -height; y <= 2; y++)
-            level.setBlockAndUpdate(post.above(y), com.simibubi.create.AllBlocks.METAL_GIRDER.getDefaultState());
-        var place = new BlockPlaceContext(level, null, InteractionHand.MAIN_HAND, new ItemStack(PowerGridCatenary.CANTILEVER),
-                new BlockHitResult(post.getCenter().relative(facing, 0.5), facing, post, false));
-        BlockState state = PowerGridCatenary.CANTILEVER.get().getStateForPlacement(place);
-        level.setBlockAndUpdate(arm, state);
-        Vec3 wire = new BlockWireEndpoint(arm, 0).getExactPosition(level);
-        double offset = Tracks.pointsIn(level, new AABB(wire, wire).inflate(2, 12, 2)).stream().mapToDouble(p -> p.at().subtract(wire).horizontalDistance()).min().orElseThrow();
+        BlockPos arm = null;
+        BlockState state = null;
+        double offset = 0;
+        // As far out as asked, or nearer if from there the arm does not reach the middle of the track.
+        for (double far = aside; far >= 2.29; far -= 0.5) {
+            arm = BlockPos.containing(at.add(out.scale(far))).atY((int) Math.floor(at.y) + height);
+            BlockPos post = arm.relative(facing.getOpposite());
+            for (int y = -height; y <= 2; y++)
+                level.setBlockAndUpdate(post.above(y), com.simibubi.create.AllBlocks.METAL_GIRDER.getDefaultState());
+            var place = new BlockPlaceContext(level, null, InteractionHand.MAIN_HAND, new ItemStack(cantilever),
+                    new BlockHitResult(post.getCenter().relative(facing, 0.5), facing, post, false));
+            state = cantilever.getStateForPlacement(place);
+            level.setBlockAndUpdate(arm, state);
+            Vec3 wire = new BlockWireEndpoint(arm, 0).getExactPosition(level);
+            offset = Tracks.pointsIn(level, new AABB(wire, wire).inflate(2, 12, 2)).stream().mapToDouble(p -> p.at().subtract(wire).horizontalDistance()).min().orElse(9);
+            if (offset < 0.7 || far - 0.5 < 2.29)
+                break;
+            level.setBlockAndUpdate(arm, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+            for (int y = -height; y <= 2; y++)
+                level.setBlockAndUpdate(post.above(y), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+        }
         worstOffset = Math.max(worstOffset, offset);
+        Vec3 wire = new BlockWireEndpoint(arm, 0).getExactPosition(level);
         System.out.printf("ARM %s turn %s reach %s%s: %.2f from the middle, arm %.2f square%n", facing, state.getValue(CantileverBlock.TURN), state.getValue(CantileverBlock.REACH),
                 state.getValue(CantileverBlock.HALF) ? ".5" : "", offset, Math.abs(wire.subtract(arm.getCenter()).multiply(1, 0, 1).normalize().dot(out)));
         return arm;
     }
 
     HangingWireEntity wire(BlockPos a, BlockPos b) {
-        var wire = HangingWireEntity.create(level, new BlockWireEndpoint(a, 0), new BlockWireEndpoint(b, 0), new ItemStack(PowerGridCatenary.CATENARY_WIRE.get(), 10), null);
+        var wire = HangingWireEntity.create(level, new BlockWireEndpoint(a, 0), new BlockWireEndpoint(b, 0), new ItemStack(wireItem, 10), null);
         level.addFreshEntity(wire);
         return wire;
     }

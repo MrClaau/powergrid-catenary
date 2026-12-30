@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "create:track"
+  }
+ ],
+ "result": {
+  "id": "powergrid_catenary:railway_track",
+  "count": 1
+ }
+}

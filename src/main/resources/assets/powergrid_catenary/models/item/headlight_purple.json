@@ -1,5 +1,8 @@
 {
   "parent": "powergrid_catenary:block/headlight_purple",
+  "textures": {
+    "lens": "powergrid_catenary:block/lens_purple_empty"
+  },
   "display": {
     "gui": {
       "rotation": [

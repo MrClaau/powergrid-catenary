@@ -34,12 +34,18 @@ public class JumperRenderer extends SafeBlockEntityRenderer<JumperBlockEntity> {
         BlockPos partner = be.partner();
         if (partner == null || !(be.getLevel().getBlockEntity(partner) instanceof JumperBlockEntity other))
             return;
+        Vec3 ahead = ahead(be), start = socket(be);
+        // In a scene of Ponder there are no carriages: the two stand in the same place and nothing moves.
+        if (be.isVirtual()) {
+            curve(pose, buffers.getBuffer(RenderType.solid()), start.subtract(Vec3.atLowerCornerOf(be.getBlockPos())), ahead,
+                    socket(other).subtract(Vec3.atLowerCornerOf(be.getBlockPos())), ahead(other), new Vec3(0, -1, 0), light, overlay);
+            return;
+        }
         var here = SableCompanion.INSTANCE.getContainingClient(be.getBlockPos());
         var there = SableCompanion.INSTANCE.getContainingClient(partner);
         if (here == null || there == null)
             return;
         // Everything as seen from this carriage, where the other one moves.
-        Vec3 ahead = ahead(be), start = socket(be);
         Vector3d end = there.renderPose().transformPosition(vector(socket(other)));
         here.renderPose().transformPositionInverse(end);
         Vector3d back = there.renderPose().transformNormal(vector(ahead(other)));

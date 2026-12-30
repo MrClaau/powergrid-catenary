@@ -22,6 +22,7 @@ neoForge {
             client()
             systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
             if (project.hasProperty('demo')) systemProperty 'catenary.demo', project.property('demo')
+            if (project.hasProperty('via')) systemProperty 'catenary.via', project.property('via')
             if (project.hasProperty('sparks')) systemProperty 'catenary.sparks', 'true'
         }
         // The same with the light mods and the shader pack of the player, in a folder of its own.
@@ -30,6 +31,7 @@ neoForge {
             gameDirectory = file('run-shaders')
             systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
             if (project.hasProperty('demo')) systemProperty 'catenary.demo', project.property('demo')
+            if (project.hasProperty('via')) systemProperty 'catenary.via', project.property('via')
         }
         gameTestServer {
             type = 'gameTestServer'

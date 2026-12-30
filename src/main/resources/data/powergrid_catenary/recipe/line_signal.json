@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SRS",
+    "SYS",
+    "SGS"
+  ],
+  "key": {
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "R": {
+      "item": "minecraft:red_stained_glass"
+    },
+    "Y": {
+      "item": "minecraft:yellow_stained_glass"
+    },
+    "G": {
+      "item": "minecraft:lime_stained_glass"
+    }
+  },
+  "result": {
+    "id": "powergrid_catenary:line_signal",
+    "count": 1
+  }
+}

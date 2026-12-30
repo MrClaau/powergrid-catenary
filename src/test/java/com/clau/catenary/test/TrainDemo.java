@@ -8,10 +8,10 @@ import com.clau.catenary.rail.RailContactBlockEntity;
 import com.clau.catenary.support.CantileverBlock;
 import com.lycoris.loconautics.common.sable.SubLevelBlocks;
 import com.lycoris.loconautics.content.bearingaxle.BearingAxleBlockEntity;
-import com.lycoris.loconautics.content.boiler.BoilerBlocks;
+import com.lycoris.loconautics.content.controls.ControlBlocks;
 import com.lycoris.loconautics.content.controls.panelgauge.GaugeBlockEntity;
 import com.lycoris.loconautics.content.controls.panelgauge.GaugeMetric;
-import com.lycoris.loconautics.content.controls.panel.PanelSlot;
+import com.lycoris.loconautics.content.quadrant.QuadrantSlot;
 import com.lycoris.loconautics.registry.LoconauticsRegistries;
 import com.lycoris.loconautics.trainphysics.SableTrain;
 import com.lycoris.loconautics.trainphysics.spawn.SableTrainSpawner;
@@ -351,8 +351,8 @@ public class TrainDemo {
             if (gauges == null)
                 System.out.println("TRAIN has no gauges");
             else
-                for (int i = 0; i < PanelSlot.values().length; i++) {
-                    var gauge = gauges.getGauge(PanelSlot.values()[i]);
+                for (int i = 0; i < QuadrantSlot.values().length; i++) {
+                    var gauge = gauges.getGauge(QuadrantSlot.values()[i]);
                     System.out.print(gauge == null ? "none " : gauge.metric() + "=" + gauge.metric().read(gauges.sourceOf(gauge)) + " ");
                 }
             var roof = SubLevelBlocks.find(sub, com.clau.catenary.transformer.RoofTransformerBlockEntity.class);
@@ -512,12 +512,12 @@ public class TrainDemo {
         level.setBlockAndUpdate(PANTO, PowerGridCatenary.PANTOGRAPH.get().defaultBlockState()
                 .setValue(HorizontalElectricBlock.HORIZONTAL_FACING, Direction.EAST));
         level.setBlockAndUpdate(GAUGES.north(), floor);
-        level.setBlockAndUpdate(GAUGES, BoilerBlocks.LOCOMOTIVE_GAUGE.get().defaultBlockState()
+        level.setBlockAndUpdate(GAUGES, ControlBlocks.LOCOMOTIVE_GAUGE.get().defaultBlockState()
                 .setValue(BlockStateProperties.ATTACH_FACE, AttachFace.WALL).setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH));
         var gauges = (GaugeBlockEntity) level.getBlockEntity(GAUGES);
         var metrics = GaugeMetric.valuesOf(ROOF ? GaugeMetric.Group.valueOf("POWERGRID_TRANSFORMER") : GaugeMetric.Group.of(level.getBlockEntity(PANTO)));
         for (int i = 0; i < metrics.length; i++)
-            gauges.addGauge(PanelSlot.values()[i], ROOF ? TRANSFORMER : PANTO, metrics[i]);
+            gauges.addGauge(QuadrantSlot.values()[i], ROOF ? TRANSFORMER : PANTO, metrics[i]);
         if (ROOF) {
             level.setBlockAndUpdate(TRANSFORMER.below(), Blocks.AIR.defaultBlockState());
             com.clau.catenary.transformer.RoofTransformerBlock.fill(level, TRANSFORMER, PowerGridCatenary.ROOF_TRANSFORMER.get().defaultBlockState()
@@ -553,7 +553,7 @@ public class TrainDemo {
                 wire(level, shoe, 0, MOTOR, 0, ModdedItems.WIRE.get(), 2);
             }
             for (int i = 0; i < metrics.length; i++)
-                gauges.addGauge(PanelSlot.values()[i], new BlockPos(11, Y + 1, 1), metrics[i]);
+                gauges.addGauge(QuadrantSlot.values()[i], new BlockPos(11, Y + 1, 1), metrics[i]);
         } else
             wire(level, PANTO, 0, MOTOR, 0, ModdedItems.WIRE.get(), 2);
         wire(level, MOTOR, 1, RAIL, 0, ModdedItems.WIRE.get(), 2);

@@ -33,6 +33,8 @@ public class PantographBlockEntity extends Collector {
     private double height = FOLDED;
     private double previousHeight = FOLDED;
     private double speed;
+    /** In a ponder scene no wire can be found: how high the one it is shown under hangs, as the scene tells it. */
+    private double shownWire = Double.NaN;
 
     public PantographBlockEntity(BlockPos pos, BlockState state) {
         super(PowerGridCatenary.PANTOGRAPH_BE.get(), pos, state, "pantograph");
@@ -62,7 +64,7 @@ public class PantographBlockEntity extends Collector {
         }
         boolean touching = isTouching();
         hit = ContactWire.find(level, frame(), LOWEST_WIRE, REACH, hit == null ? null : hit.wire());
-        double target = hit == null ? REACH : hit.height();
+        double target = hit != null ? hit.height() : Double.isNaN(shownWire) ? REACH : shownWire;
         // On the wire the springs have to follow it at once.
         height = Math.min(target, height + (touching ? RISE_SPEED : speed(RISE_SPEED, target - height)));
         if (height == target)
@@ -89,6 +91,8 @@ public class PantographBlockEntity extends Collector {
     protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         super.write(tag, registries, clientPacket);
         tag.putDouble("Height", height);
+        if (!Double.isNaN(shownWire))
+            tag.putDouble("ShownWire", shownWire);
     }
 
     @Override
@@ -97,6 +101,8 @@ public class PantographBlockEntity extends Collector {
         // The client moves its own arm, only its first packet has to place it.
         if (tag.contains("Height") && (!clientPacket || height == FOLDED))
             height = previousHeight = tag.getDouble("Height");
+        if (tag.contains("ShownWire"))
+            shownWire = Math.clamp(tag.getDouble("ShownWire"), LOWEST_WIRE, REACH);
     }
 
     @Override

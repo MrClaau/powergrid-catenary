@@ -1,0 +1,265 @@
+<p><strong>Updated to Create: Loconautics 0.1.5 beta.</strong></p>
+<h1>Create: Power Grid Catenary</h1>
+<p><strong>Run your trains on real electricity, and run your railway like a real one.</strong> This mod connects <strong>Create: Power Grid</strong> to <strong>Create: Loconautics</strong>: build the substation, hang the overhead line or lay a third rail, and the current itself drives your locomotive. Then signal the line, set routes from a control desk and let the on-board computer brake for the red signals.</p>
+<p><img src="https://raw.githubusercontent.com/MrClaau/powergrid-catenary/main/docs/curseforge/20-locomotive-under-the-catenary.jpg" alt="Electric locomotive at a station, both pantographs on the overhead line"></p>
+<p><img src="https://raw.githubusercontent.com/MrClaau/powergrid-catenary/main/docs/curseforge/19-signalling-collage.jpg" alt="The track plan of a control desk, a turnout with moving switch blades and a signal at red with its balises and speed sign"></p>
+<h2>New since 0.12</h2>
+<p>The mod has grown from an electrification kit into a whole railway. If you are coming from 0.12, this is what has been added:</p>
+<ul>
+<li><strong>Signalling:</strong> light signals that need power, balises in the track, speed signs, point machines and an on-board computer with braking curves, modelled on ETCS.</li>
+<li><strong>Traffic control:</strong> a signal manager that works as an interlocking, and a control desk with a schematic track plan where you set whole routes with two clicks, by hand or automatically.</li>
+<li><strong>Train radio:</strong> track antennas that report train speeds to the control desk, a radio link between far stations, and a handheld coverage meter.</li>
+<li><strong>Railway Track:</strong> a new track, compatible with Create and Loconautics, with real rail profile, sleepers you can dress in any block, wide curves, gentle slopes and <strong>turnouts with moving switch blades</strong>.</li>
+<li><strong>More catenary:</strong> diamond pantograph, black iron catenary with dark cantilevers, and rigid catenary for tunnels.</li>
+<li><strong>In-game help:</strong> 15 Ponder scenes. Hold W on any item of the mod.</li>
+<li><strong>Loconautics 0.1.5</strong> support, and Power Grid cables that follow the train through Nether portals.</li>
+</ul>
+<p><img src="https://raw.githubusercontent.com/MrClaau/powergrid-catenary/main/docs/curseforge/34-signals-at-dusk.jpg" alt="A signal at red and a speed sign at dusk, a train with its headlight on beyond them"></p>
+<h2>Straight into Power Grid, no FE</h2>
+<p>There is no FE (Forge Energy) anywhere in this mod, and no converter blocks or bridge mods in between. Pantographs, third rail shoes and the rails themselves are parts of <strong>the same circuit</strong> that Power Grid simulates for the rest of your base. While the train moves, its contact point moves along the circuit with it.</p>
+<p>So the electrical rules apply to your railway too:</p>
+<ul>
+<li><strong>Voltage matters.</strong> Too little and the train crawls. Too much and you burn out lamps and equipment.</li>
+<li><strong>Distance costs you.</strong> Wire, third rail and track all have resistance, so the voltage drops as the train gets farther from the substation.</li>
+<li><strong>The circuit has to close.</strong> Current reaches the train through the line and returns through the rails. No return, no movement.</li>
+<li><strong>Trains share the line.</strong> Several trains on one section add up their current, and everyone gets less voltage.</li>
+</ul>
+<h2>What you get</h2>
+<h3>Electrification</h3>
+<ul>
+<li><strong>Catenary:</strong> cantilevers that aim themselves at the track, messenger wire with droppers, twin contact wires, and zigzag on straights. In copper, or in black iron with dark cantilevers.</li>
+<li><strong>Rigid catenary</strong> for tunnels: a steel bar hung from the roof, like in a metro.</li>
+<li><strong>Pantographs</strong>, single arm or diamond, in 16 colours. They follow the wire, fold flat and spark at the contact.</li>
+<li><strong>Third rail</strong> placed with two clicks. It follows curves, slopes and switches, and the train picks up power with a sprung shoe.</li>
+<li><strong>Return through the rails</strong>, with their own resistance.</li>
+<li><strong>Roof transformer</strong> that you wind yourself, so the line can run at a much higher voltage than the motor.</li>
+<li><strong>Carriage jumpers</strong> that carry power to the next carriage when you couple it.</li>
+<li><strong>Train lights</strong> in 7 colours: marker lights, and headlights with an adjustable beam. You fit the bulb by hand, and it burns out if you overdo the voltage.</li>
+<li><strong>Cab controls:</strong> Loconautics gauges, switches, levers and buttons work with all of this.</li>
+</ul>
+<h3>Track</h3>
+<ul>
+<li><strong>Railway Track</strong> with flat-bottom rail and separate sleepers. For Create it is one more of its tracks, so trains, stations, signals and everything in this mod work on it.</li>
+<li><strong>Sleepers in any block:</strong> right click the track with a full block and the sleepers take its look, like a copycat.</li>
+<li><strong>Wide curves and long slopes</strong>, up to 128 blocks from click to click, and rounder S-curves.</li>
+<li><strong>Real turnouts:</strong> moving switch blades, a frog with wing rails, check rails and long sleepers. Level crossings get their flangeway gaps.</li>
+</ul>
+<h3>Signalling and train protection</h3>
+<ul>
+<li><strong>Light signals</strong>, 1 block wide and 2 high, with lamps you can see from far away. They split the line into blocks and hold trains, and they go dark, and hold, without power.</li>
+<li><strong>Balises</strong>, fixed or switched by a signal through an <strong>LEU</strong>, that tell the train what lies ahead.</li>
+<li><strong>Speed signs</strong>, fixed or dynamic.</li>
+<li><strong>Point machines</strong> that throw a switch and lock it while a train is on it, with a <strong>direction indicator</strong>.</li>
+<li><strong>On-board equipment:</strong> a balise antenna, the <strong>EVC</strong> computer that enforces signals and speed limits with braking curves, and a low <strong>cab display</strong> that does not block the view.</li>
+</ul>
+<h3>Traffic control</h3>
+<ul>
+<li><strong>Signal manager:</strong> wire the signals of a station to it and it works as the interlocking.</li>
+<li><strong>Control desk</strong> with a live schematic plan, like a real CTC panel. Click a signal, click a destination, and the route is set. It also runs the stations that nobody is near.</li>
+<li><strong>Train radio</strong> with track antennas, radio links between stations and a coverage meter.</li>
+<li><strong>CC:Tweaked</strong> monitors can show and work the plan, with an API for your own programs. Optional.</li>
+</ul>
+<p>Everything can be crafted in survival, and every part has a <strong>Ponder scene</strong>: hold W on the item.</p>
+<p><img src="https://raw.githubusercontent.com/MrClaau/powergrid-catenary/main/docs/curseforge/33-evening-at-the-platform.jpg" alt="A locomotive with its headlight on beside a station platform in the evening"></p>
+<hr>
+<h1>A tour of the railway</h1>
+<h2>The overhead line</h2>
+<p><img src="https://raw.githubusercontent.com/MrClaau/powergrid-catenary/main/docs/curseforge/22-pantograph-on-the-wire.jpg" alt="A pantograph pressed against the contact wire under a cantilever"></p>
+<p>The pantograph rises until it touches the contact wire and follows it along curves and through switches. Hang the wire between 0.75 and 3.75 blocks above the pantograph and it does the rest.</p>
+<p><img src="https://raw.githubusercontent.com/MrClaau/powergrid-catenary/main/docs/curseforge/23-roof-equipment.jpg" alt="Roof of a locomotive with two pantographs and a roof transformer"></p>
+<p>On the roof of this locomotive: two pantographs and, between them, a roof transformer wound 220 to 10. With 5300 V on the line it gives 240 V for the headlights and the rest of the train.</p>
+<h2>Railway Track</h2>
+<p><img src="https://raw.githubusercontent.com/MrClaau/powergrid-catenary/main/docs/curseforge/32-railway-track.jpg" alt="Railway Track at rail level: flat-bottom rails on concrete sleepers, a signal and a track antenna beside it, a station ahead"></p>
+<p>Railway Track is crafted from iron sheets and smooth stone, or swapped one for one with Create's track. Inside it is the same track, so you place it the same way and can mix the two.</p>
+<ul>
+<li><strong>It uses all the room you give it.</strong> Leave 40 blocks on each side of a corner and you get a curve of 40 blocks of radius, where Create's would be 8. Hold the sprint key for Create's tight curve.</li>
+<li><strong>Slopes are spread</strong> over the whole stretch instead of a few blocks, and 45° block ramps get a rounded foot and top.</li>
+<li><strong>S-curves are rounder:</strong> the tightest point comes out 25 to 40 % wider than Create's with the same ends.</li>
+</ul>
+<p><img src="https://raw.githubusercontent.com/MrClaau/powergrid-catenary/main/docs/curseforge/41-wide-curves.jpg" alt="The same 90 degree turn seen from above: Create track with a radius of 8 blocks, Railway Track with a radius of 40"></p>
+<p>Right click the track with any full block to dress its sleepers. A second click spreads the look along the line. The block is not used up, and an axe brings back the concrete ones.</p>
+<p><img src="https://raw.githubusercontent.com/MrClaau/powergrid-catenary/main/docs/curseforge/40-sleepers.jpg" alt="Sleepers of spruce log, deepslate, oak and spruce planks on Railway Track"></p>
+<p><img src="https://raw.githubusercontent.com/MrClaau/powergrid-catenary/main/docs/curseforge/35-turnout-blades.jpg" alt="A turnout of Railway Track from above: switch blades, frog and check rails, with a train coming over it"></p>
+<p>On Railway Track a point machine draws the whole turnout: the two switch blades, which move with it, the frog where the inner rails cross, the check rails and the long sleepers under both tracks. Without a machine, the switch stand of Steam 'n' Rails does the same.</p>
+<p><img src="https://raw.githubusercontent.com/MrClaau/powergrid-catenary/main/docs/curseforge/43-switch-blades.jpg" alt="The blades of a turnout, set straight on the left and diverging on the right"></p>
+<p><img src="https://raw.githubusercontent.com/MrClaau/powergrid-catenary/main/docs/curseforge/42-turnout-from-above.jpg" alt="A turnout from above: blades, closure rails, frog and check rails on long sleepers"></p>
+<h2>Signals, balises and speed signs</h2>
+<p>A light signal is placed like Create's: click the track, then the spot beside it. Hang it on a Create girder and give it 120 V.</p>
+<ul>
+<li><strong>Red</strong> if the block behind it is occupied, <strong>yellow</strong> if the next signal is at red, <strong>green</strong> if both are clear.</li>
+<li><strong>No power means stop.</strong> A dark signal holds trains just like a red one.</li>
+<li><strong>Junctions are interlocked:</strong> when several signals lead into the same block, only one opens at a time.</li>
+<li><strong>Balises</strong> are the yellow boxes between the rails. A fixed one always says the same: a speed limit, or where ETCS starts or ends. A switchable one repeats what its signal shows.</li>
+<li><strong>Speed signs</strong> inform the driver. Link one to a balise and the train knows the limit too.</li>
+</ul>
+<p><img src="https://raw.githubusercontent.com/MrClaau/powergrid-catenary/main/docs/curseforge/25-signals-and-balises.jpg" alt="A speed sign and a light signal at red beside the track, balises between the rails, a train beyond them"></p>
+<p><img src="https://raw.githubusercontent.com/MrClaau/powergrid-catenary/main/docs/curseforge/26-turnout-and-point-machine.jpg" alt="A train coming over a turnout of Railway Track, with its point machine and direction indicator"></p>
+<p>The <strong>point machine</strong> finds the nearest switch by itself. You throw it with the wrench, with redstone or from the control desk. It closes the other way for every train, driven by hand or by schedule, and it will not move with a train on top.</p>
+<h2>On board: the EVC and the cab display</h2>
+<p>The train equipment goes on a Loconautics train and needs no wiring: you join the parts with the Signalling Linker.</p>
+<ul>
+<li>The <strong>balise antenna</strong>, under the floor, reads each balise as the train passes over it.</li>
+<li>The <strong>EVC</strong> works out the permitted speed from what the balises say about the next 400 blocks: signals, speed limits and switches. It warns at 3 km/h over the limit and brakes at 6.</li>
+<li><strong>Braking curves:</strong> it starts slowing down in time to stop before a red signal, and on a Loconautics train it holds the speed just under the limit by itself.</li>
+<li>Its two systems, signal protection and speed control, can be <strong>isolated</strong> separately. With both off, the driver is on their own.</li>
+<li>The <strong>cab display</strong> (DMI) shows the speed, the permitted speed, the next signal and switch with their distance, and the braking curve.</li>
+<li>Each player chooses <strong>km/h, mph or blocks per second</strong> for what they see.</li>
+</ul>
+<h2>The control desk</h2>
+<p><img src="https://raw.githubusercontent.com/MrClaau/powergrid-catenary/main/docs/curseforge/27-control-desk.jpg" alt="A signal manager, a control desk and a wall of CC:Tweaked monitors, all showing the track plan"></p>
+<p>In a real station nobody throws switches and clears signals one by one. The dispatcher says "this train, to track 2" and the interlocking does it, if it is safe. Here it is the same:</p>
+<ol>
+<li>Put a point machine on each switch, a signal on each track before the junction and another after it.</li>
+<li>Place a <strong>signal manager</strong> and give it 120 V.</li>
+<li>Join the yellow terminal of each signal to the manager with <strong>control cable</strong>. The cable can go from signal to signal. The switches need no cable: the manager finds them.</li>
+<li>Place a <strong>control desk</strong> and join its grey terminal to the manager.</li>
+</ol>
+<p><img src="https://raw.githubusercontent.com/MrClaau/powergrid-catenary/main/docs/curseforge/28-route-plan.jpg" alt="The plan of a loop line with a passing siding and two trains, with signal S1 chosen and its two routes on offer"></p>
+<p>The plan is schematic, like a real CTC panel: every section has the same length, the tracks of a station are drawn one above the other, and a line that loops is cut and drawn straight. Each train sits in the section it occupies.</p>
+<ul>
+<li><strong>To set a route</strong>, click the signal and then the number of the destination. The manager throws the switches, locks them and clears the signal. If the way is occupied, the request waits.</li>
+<li><strong>Automatic or by hand:</strong> each signal has its own mode. In automatic, trains get their route in order of arrival.</li>
+<li><strong>Click a train</strong> to see its vehicles, the signal ahead, its Create or Loconautics schedule and what it reports by radio.</li>
+</ul>
+<p><img src="https://raw.githubusercontent.com/MrClaau/powergrid-catenary/main/docs/curseforge/29-train-details.jpg" alt="The plan with a train chosen: its vehicles, the signal ahead, its schedule and its radio"></p>
+<p>With <strong>CC:Tweaked</strong> installed the plan also runs on its monitors, by touch. Put an advanced computer next to the desk, monitors next to the computer, and type <code>railplan</code>. Desk, manager, signals and antennas are peripherals, so you can write your own dispatcher.</p>
+<h2>Train radio</h2>
+<p><img src="https://raw.githubusercontent.com/MrClaau/powergrid-catenary/main/docs/curseforge/30-track-antenna.jpg" alt="A track antenna on its girder mast, with a white panel to each side, beside a signal and the control desk"></p>
+<p>The track only knows whether a block is occupied. The speed is known only to the train, which has to say it by radio.</p>
+<ul>
+<li>Put a <strong>train radio antenna</strong> on the train and link it to the EVC.</li>
+<li>Put <strong>track antennas</strong> along the line, on girder masts, and wire them to the manager like a signal. Each one hears trains within 128 blocks.</li>
+<li><strong>Far stations by radio:</strong> give two track antennas the same frequency, two items as in a Create redstone link, and the signals wired to one belong to the manager of the other. Up to 128 blocks from antenna to antenna, and they repeat each other: with three in a row, the signals at one end reach the manager at the other.</li>
+<li>The <strong>signal concentrator</strong> joins the cables of several signals into one.</li>
+<li>The <strong>coverage meter</strong>, in your hand, tells you whether the radio reaches where you stand, and from which antenna.</li>
+</ul>
+<p><img src="https://raw.githubusercontent.com/MrClaau/powergrid-catenary/main/docs/curseforge/31-line-at-sunset.jpg" alt="The line at sunset: catenary, a station and a train in the distance"></p>
+<hr>
+<h1>Quick guide</h1>
+<h2>1. The circuit</h2>
+<pre><code>substation (+) -&gt; cantilever -&gt; catenary -&gt; pantograph -&gt; motor
+substation (-) &lt;- rail bond  &lt;- rails    &lt;- rail return contact &lt;- motor</code></pre>
+<p>With third rail it works the same way: the rail replaces the catenary and the shoe replaces the pantograph.</p>
+<h2>2. Build the line</h2>
+<p><img src="https://raw.githubusercontent.com/MrClaau/powergrid-catenary/main/docs/curseforge/50-catenary-line.jpg" alt="Catenary along the track"></p>
+<ol>
+<li>Put up <strong>poles</strong> beside the track, about every 20 blocks (48 at most). Place them closer together in curves.</li>
+<li>Click the side of each pole with a <strong>Catenary Cantilever</strong>. It finds the track and sets its own reach and angle. Hold right click on it to adjust it.</li>
+<li>Join the cantilevers with <strong>Catenary Wire</strong> and connect the first one to the (+) of your substation.</li>
+<li>Place a <strong>Rail Bond</strong> right next to the track and connect it to the (-).</li>
+</ol>
+<p>In a tunnel, hang <strong>Rigid Catenary Mounts</strong> under the roof, 12 blocks apart at most, and join them with <strong>Rigid Catenary</strong>.</p>
+<p><img src="https://raw.githubusercontent.com/MrClaau/powergrid-catenary/main/docs/curseforge/45-rigid-catenary.jpg" alt="Rigid catenary under the roof of a tunnel"></p>
+<h2>3. Build the locomotive</h2>
+<ol>
+<li>Put the <strong>Pantograph</strong> on the roof, with two free blocks in front of it so it can fold.</li>
+<li>Put the <strong>Rail Return Contact</strong> under the train.</li>
+<li>Wire pantograph → Power Grid motor → return contact, and let the motor turn a Loconautics Bearing Axle.</li>
+<li>Assemble the train. The pantograph rises on its own.</li>
+</ol>
+<p><strong>A good first setup:</strong> a 150 V line and one motor. In our tests, a small locomotive ran at about 9 blocks per second on 208 W.</p>
+<h2>4. Or use third rail</h2>
+<p><img src="https://raw.githubusercontent.com/MrClaau/powergrid-catenary/main/docs/curseforge/51-third-rail-shoe.jpg" alt="Third rail shoe running on the rail"></p>
+<p>Click beside the track with the <strong>Third Rail</strong>, walk along it and click again. Posts, curves, ramps and the gaps at switches are done for you. Then place a <strong>Third Rail Shoe</strong> on each side of the train, level with the bogeys, and wire both to the motor.</p>
+<p><img src="https://raw.githubusercontent.com/MrClaau/powergrid-catenary/main/docs/curseforge/52-third-rail-sections.jpg" alt="Two third rail sections fed separately"></p>
+<p>You can split the line into sections and feed each one separately. Be careful if they have different voltages: two connected shoes that touch both sections at once will join them <strong>through your train</strong>. With 150 V on one side and 120 V on the other we measured 110 A, more than a copper wire can take.</p>
+<h2>5. Keep the voltage up</h2>
+<p>This is what a 30 kW train loses in the catenary and the rails, 500 blocks from the substation:</p>
+<table>
+<thead>
+<tr>
+<th>Line voltage</th>
+<th>Current</th>
+<th>Voltage lost in the line</th>
+<th>Power lost in the line</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>250 V</td>
+<td>120 A</td>
+<td>21 V</td>
+<td>2520 W</td>
+</tr>
+<tr>
+<td>3000 V</td>
+<td>10 A</td>
+<td>1.75 V</td>
+<td>17.5 W</td>
+</tr>
+</tbody>
+</table>
+<p>That is why real railways use high voltage, and why it pays off here too. You can also feed the line from both ends or add a second substation.</p>
+<p><img src="https://raw.githubusercontent.com/MrClaau/powergrid-catenary/main/docs/curseforge/53-roof-transformer-winding.jpg" alt="Roof transformer"></p>
+<p>To use a high voltage line, put a <strong>Roof Transformer</strong> between the pantograph and the motor and wind it with copper wire. The ratio of turns is the ratio of voltages: 216 turns on the line side and 18 on the motor side turn 3000 V into 250 V. Watch its temperature, because it burns out if you overload it.</p>
+<h2>6. Power the whole train</h2>
+<p><img src="https://raw.githubusercontent.com/MrClaau/powergrid-catenary/main/docs/curseforge/54-carriage-jumper.jpg" alt="Carriage jumper between two coupled carriages"></p>
+<p>Place a <strong>Carriage Jumper</strong> on the end wall of each carriage, next to the knuckle coupler. Couple them and the cable plugs itself in. Uncouple them and the carriage loses power. Only the locomotive needs a pantograph, and you can run a second jumper beside the first to carry another voltage.</p>
+<h2>7. Drive from the cab</h2>
+<p><img src="https://raw.githubusercontent.com/MrClaau/powergrid-catenary/main/docs/curseforge/24-cab-view.jpg" alt="View from the cab of a locomotive: gauges and switches over the windscreen, the controller on the desk and the track ahead"></p>
+<ul>
+<li>Click a pantograph, a shoe or a roof transformer with a Loconautics <strong>gauge</strong>, then place it in the cab. It can show voltage, current or power, and also temperature for the transformer. Hold right click on it to set the maximum of the needle.</li>
+<li>Click a pantograph, a shoe or a light with a Loconautics <strong>switch, lever or button</strong> to control it from the cab. A lever can dim the headlights or tilt them.</li>
+</ul>
+<p><img src="https://raw.githubusercontent.com/MrClaau/powergrid-catenary/main/docs/curseforge/21-platform-at-dusk.jpg" alt="A locomotive with its headlight on at a platform at dusk"></p>
+<p>Lights run on the train's own power: 240 V for headlights and 120 V for marker lights. Wire two marker lights in series on a 250 V supply, because one alone will burn out. A new light comes without a bulb: right click it with a Power Grid light bulb.</p>
+<hr>
+<h1>Requirements</h1>
+<p>Minecraft <strong>1.21.1</strong> with <strong>NeoForge</strong>. Install it on both the server and the client.</p>
+<table>
+<thead>
+<tr>
+<th>Mod</th>
+<th>Tested with</th>
+<th>Needed for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.curseforge.com/minecraft/mc-mods/create" target="_blank" rel="nofollow">Create</a></td>
+<td>6.0.10</td>
+<td>Required</td>
+</tr>
+<tr>
+<td><a href="https://www.curseforge.com/minecraft/mc-mods/power-grid" target="_blank" rel="nofollow">Create: Power Grid</a></td>
+<td>0.6.2</td>
+<td>Required: all the electricity</td>
+</tr>
+<tr>
+<td><a href="https://www.curseforge.com/minecraft/mc-mods/createloconautics" target="_blank" rel="nofollow">Create: Loconautics</a></td>
+<td>0.1.5 beta</td>
+<td>The trains, the couplers and the cab panel. Version 0.1.5 or later</td>
+</tr>
+<tr>
+<td>Create: Steam 'n' Rails</td>
+<td>0.2.0</td>
+<td>Optional: its tracks work too, and its switch stand draws the turnouts</td>
+</tr>
+<tr>
+<td>CC:Tweaked</td>
+<td>1.122.0</td>
+<td>Optional: the track plan on its monitors</td>
+</tr>
+<tr>
+<td>LambDynamicLights</td>
+<td>4.8.11</td>
+<td>Optional: headlight beams</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Good to know</strong></p>
+<ul>
+<li>The trains are Loconautics trains. Standard Create trains are not powered by this mod, but they do obey its signals and point machines.</li>
+<li><strong>Updating from 0.12:</strong> this version needs Loconautics 0.1.5 or later. If you also use Copycats+, Loconautics 0.1.5 asks for Copycats+ 3.0.11 or later.</li>
+<li>Lights placed in older worlds keep their bulb.</li>
+<li>Signal managers keep working where nobody is. Routes, point machines and signals carry on in unloaded chunks, and the control desk still shows the trains there and lets you set their routes. Only the radio data of a train, such as its speed, needs the train to be loaded.</li>
+<li>Power Grid motors do not regenerate, so braking returns no energy to the line.</li>
+<li>Loconautics is in beta. Back up your world before adding or updating mods.</li>
+<li>The mod is in English and Spanish.</li>
+</ul>
+<h1>Links</h1>
+<ul>
+<li><a href="https://github.com/MrClaau/powergrid-catenary" target="_blank" rel="nofollow">Source code and bug reports</a></li>
+<li><a href="https://github.com/MrClaau/powergrid-catenary/blob/main/docs/GUIA.md" target="_blank" rel="nofollow">Full guide, in Spanish</a></li>
+</ul>
+<p>This is an unofficial addon, not affiliated with the Create, Power Grid or Loconautics teams. Thanks to all of them for the mods that make it possible.</p>

@@ -1,13 +1,14 @@
 package com.clau.catenary.test;
 
+import com.lycoris.loconautics.content.controls.panel.PanelTarget;
 import com.clau.catenary.PowerGridCatenary;
 import com.clau.catenary.light.TrainLightBlock;
 import com.clau.catenary.link.LightControl;
 import com.clau.catenary.link.PanelLinks;
 import com.clau.catenary.support.CantileverBlock;
 import com.lycoris.loconautics.common.sable.SubLevelBlocks;
-import com.lycoris.loconautics.content.boiler.BoilerBlocks;
-import com.lycoris.loconautics.content.controls.panel.PanelSlot;
+import com.lycoris.loconautics.content.controls.ControlBlocks;
+import com.lycoris.loconautics.content.quadrant.QuadrantSlot;
 import com.lycoris.loconautics.content.controls.panelgauge.GaugeBlockEntity;
 import com.lycoris.loconautics.content.controls.panelgauge.GaugeMetric;
 import com.lycoris.loconautics.content.controls.panellever.LeverPart;
@@ -217,11 +218,11 @@ public class MenuDemo {
         level.setBlockAndUpdate(ARM, PowerGridCatenary.CANTILEVER.get().defaultBlockState().setValue(HorizontalElectricBlock.HORIZONTAL_FACING, Direction.SOUTH).setValue(CantileverBlock.REACH, 2));
         level.setBlockAndUpdate(PANTO.below(), Blocks.SMOOTH_STONE.defaultBlockState());
         level.setBlockAndUpdate(PANTO, PowerGridCatenary.PANTOGRAPH.get().defaultBlockState());
-        var wall = BoilerBlocks.LOCOMOTIVE_GAUGE.get().defaultBlockState().setValue(BlockStateProperties.ATTACH_FACE, AttachFace.WALL).setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH);
+        var wall = ControlBlocks.LOCOMOTIVE_GAUGE.get().defaultBlockState().setValue(BlockStateProperties.ATTACH_FACE, AttachFace.WALL).setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH);
         level.setBlockAndUpdate(PANEL, wall);
         var metrics = GaugeMetric.valuesOf(GaugeMetric.Group.of(level.getBlockEntity(PANTO)));
         for (int i = 0; i < metrics.length; i++)
-            ((GaugeBlockEntity) level.getBlockEntity(PANEL)).addGauge(PanelSlot.values()[i], PANTO, metrics[i]);
+            ((GaugeBlockEntity) level.getBlockEntity(PANEL)).addGauge(QuadrantSlot.values()[i], PANTO, metrics[i]);
 
         for (int x = -10; x <= 40; x++)
             level.setBlockAndUpdate(new BlockPos(x, Y, 0), BuiltInRegistries.BLOCK.get(ResourceLocation.parse("railways:track_oak")).defaultBlockState().setValue(TrackBlock.SHAPE, TrackShape.XO));
@@ -231,10 +232,10 @@ public class MenuDemo {
         level.setBlockAndUpdate(SWITCHES.north(), Blocks.IRON_BLOCK.defaultBlockState());
         level.setBlockAndUpdate(SWITCHES, wall);
         var panel = (GaugeBlockEntity) level.getBlockEntity(SWITCHES);
-        panel.putPart(PanelSlot.TOP_LEFT, new SwitchPart(15, TrainDemo.PANTO, 3, 0, 0, 0));
-        panel.putPart(PanelSlot.TOP_RIGHT, new LeverPart(9, LAMP, 3, 0, 0, 0));
-        panel.putPart(PanelSlot.BOTTOM_LEFT, new LeverPart(6, LAMP, 3, 0, 0, 0));
-        PanelLinks.set(panel, PanelSlot.TOP_RIGHT, LightControl.TILT);
-        PanelLinks.set(panel, PanelSlot.BOTTOM_LEFT, LightControl.BRIGHTNESS);
+        panel.putPart(QuadrantSlot.TOP_LEFT, new SwitchPart(15, List.of(new PanelTarget(TrainDemo.PANTO)), 3, 0, 0, 0));
+        panel.putPart(QuadrantSlot.TOP_RIGHT, new LeverPart(9, List.of(new PanelTarget(LAMP)), 3, 0, 0, 0));
+        panel.putPart(QuadrantSlot.BOTTOM_LEFT, new LeverPart(6, List.of(new PanelTarget(LAMP)), 3, 0, 0, 0));
+        PanelLinks.set(panel, QuadrantSlot.TOP_RIGHT, LightControl.TILT);
+        PanelLinks.set(panel, QuadrantSlot.BOTTOM_LEFT, LightControl.BRIGHTNESS);
     }
 }

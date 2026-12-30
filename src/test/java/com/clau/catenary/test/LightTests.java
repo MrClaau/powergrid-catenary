@@ -1,5 +1,6 @@
 package com.clau.catenary.test;
 
+import com.lycoris.loconautics.content.controls.panel.PanelTarget;
 import com.clau.catenary.PowerGridCatenary;
 import com.clau.catenary.light.HeadlightBlock;
 import com.clau.catenary.light.LightColor;
@@ -63,7 +64,7 @@ public class LightTests {
     private static void expect(GameTestHelper t, BlockPos pos, double volts, int glow, int level, String what) {
         var light = be(t, pos);
         int emission = t.getBlockState(pos).getLightEmission(t.getLevel(), t.absolutePos(pos));
-        System.out.printf("LIGHT %s: %.2f V, glow %d, level %d, burnt %s%n", what, light.voltage(), light.glow(), emission, light.isBurnt());
+        System.out.printf("LIGHT %s: %.2f V, glow %d, level %d, burnt %s%n", what, light.voltage(), light.glow(), emission, light.bulb());
         t.assertTrue(Math.abs(light.voltage() - volts) < Math.max(0.5, volts * 0.01), what + " has " + light.voltage() + " V");
         t.assertTrue(light.glow() == glow && emission == level, what + " glows " + light.glow() + " at level " + emission);
     }
@@ -114,7 +115,9 @@ public class LightTests {
             expect(t, low, 100, 1, 4, "headlight at 100 V");
             expect(t, dark, 60, 0, 0, "headlight at 60 V");
             expect(t, broken, 0, 0, 0, "marker at 250 V");
-            t.assertTrue(be(t, broken).isBurnt(), "it should have burnt out");
+            t.assertTrue(be(t, broken).bulb() == com.clau.catenary.light.LightBulb.BURNT, "it should have burnt out");
+            t.assertTrue(t.getBlockState(broken).getValue(TrainLightBlock.BULB) == com.clau.catenary.light.LightBulb.BURNT, "the model still shows a good bulb");
+            t.assertTrue(Block.getDrops(t.getBlockState(broken), level, t.absolutePos(broken), null).size() == 1, "a burnt bulb drops");
             // A new lamp on a voltage it stands, and red glass, without taking the cables off.
             ((CreativeSourceBlockEntity) t.getBlockEntity(strong)).setValue(120);
             use(t, player, broken, new ItemStack(ModdedItems.LIGHT_BULB.get()));
@@ -125,7 +128,7 @@ public class LightTests {
             expect(t, front, 240, 2, 8, "dyed headlight");
             t.assertTrue(t.getBlockState(front).getValue(TrainLightBlock.COLOR) == LightColor.RED, "it is not red");
             var drops = Block.getDrops(t.getBlockState(front), level, t.absolutePos(front), null);
-            t.assertTrue(drops.size() == 1 && TrainLightItem.color(drops.getFirst()) == LightColor.RED, "dropped " + drops);
+            t.assertTrue(drops.size() == 2 && TrainLightItem.color(drops.getFirst()) == LightColor.RED && drops.get(1).is(ModdedItems.LIGHT_BULB.get()), "dropped " + drops);
             t.assertTrue(ItemStack.isSameItemSameComponents(headlight.stack(LightColor.WHITE), new ItemStack(headlight)), "white ones do not stack");
             ((CreativeSourceBlockEntity) t.getBlockEntity(house)).setValue(0);
         });
@@ -135,13 +138,119 @@ public class LightTests {
         });
     }
 
+    /**
+     * A light comes from the crafting table without a bulb and stays dark. One put in by hand lights it, an empty hand takes it
+     * back out, and a good one comes out with the light when it is broken or taken with the wrench.
+     */
+    @GameTest(template = "line", timeoutTicks = 200, batch = "lights")
+    public static void bulbs(GameTestHelper t) {
+        var level = t.getLevel();
+        var LightBulb_GOOD = com.clau.catenary.light.LightBulb.GOOD;
+        var LightBulb_NONE = com.clau.catenary.light.LightBulb.NONE;
+        for (int x = 0; x < 12; x++)
+            for (int z = 0; z < 9; z++)
+                t.setBlock(x, 0, z, Blocks.STONE);
+        Player player = t.makeMockPlayer(GameType.SURVIVAL);
+        BlockPos grid = source(t, 1, 240), lamp = new BlockPos(1, 1, 4), at = t.absolutePos(lamp);
+        // As the item places it.
+        var stack = new ItemStack(PowerGridCatenary.HEADLIGHT.get());
+        player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+        var placed = stack.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(at.below().getCenter().add(0, 0.5, 0), Direction.UP, at.below(), false)));
+        t.assertTrue(placed.consumesAction(), "it was not placed: " + placed);
+        t.assertTrue(t.getBlockState(lamp).getValue(TrainLightBlock.BULB) == LightBulb_NONE && be(t, lamp).bulb() == LightBulb_NONE, "it was placed with " + t.getBlockState(lamp));
+        wire(t, grid, 0, lamp, 0);
+        wire(t, grid, 1, lamp, 1);
+        t.runAtTickTime(30, () -> {
+            expect(t, lamp, 0, 0, 0, "without a bulb");
+            t.assertTrue(Block.getDrops(t.getBlockState(lamp), level, at, null).size() == 1, "an empty one drops a bulb");
+            use(t, player, lamp, new ItemStack(ModdedItems.LIGHT_BULB.get()));
+            t.assertTrue(t.getBlockState(lamp).getValue(TrainLightBlock.BULB) == LightBulb_GOOD, "the bulb does not show");
+        });
+        t.runAtTickTime(60, () -> {
+            expect(t, lamp, 240, 2, 8, "with a bulb");
+            // With an empty hand.
+            player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+            player.getInventory().clearContent();
+            var result = t.getBlockState(lamp).useWithoutItem(level, player, new BlockHitResult(at.getCenter(), Direction.UP, at, false));
+            t.assertTrue(result.consumesAction(), "the hand did nothing: " + result);
+            t.assertTrue(player.getInventory().countItem(ModdedItems.LIGHT_BULB.get()) == 1, "the bulb did not come back");
+            t.assertTrue(be(t, lamp).bulb() == LightBulb_NONE && t.getBlockState(lamp).getValue(TrainLightBlock.BULB) == LightBulb_NONE, "it is still in");
+        });
+        t.runAtTickTime(80, () -> {
+            expect(t, lamp, 0, 0, 0, "bulb taken out");
+            use(t, player, lamp, new ItemStack(ModdedItems.LIGHT_BULB.get()));
+        });
+        t.runAtTickTime(100, () -> {
+            expect(t, lamp, 240, 2, 8, "bulb put back");
+            // What the wrench of Create gives, and what breaking it gives.
+            var drops = Block.getDrops(t.getBlockState(lamp), (net.minecraft.server.level.ServerLevel) level, at, t.getBlockEntity(lamp), player, new ItemStack(com.simibubi.create.AllItems.WRENCH.get()));
+            t.assertTrue(drops.size() == 2 && drops.get(1).is(ModdedItems.LIGHT_BULB.get()), "the wrench gives " + drops);
+            // Saved and loaded, it still has it; and one from before this keeps its bulb.
+            var registries = level.registryAccess();
+            var saved = be(t, lamp).saveWithFullMetadata(registries);
+            t.assertTrue(saved.getString("Bulb").equals("GOOD"), "saved " + saved);
+            saved.remove("Bulb");
+            var old = (TrainLightBlockEntity) net.minecraft.world.level.block.entity.BlockEntity.loadStatic(at, t.getBlockState(lamp).setValue(TrainLightBlock.BULB, LightBulb_NONE), saved, registries);
+            t.assertTrue(old.bulb() == LightBulb_GOOD, "an old one lost its bulb");
+            t.succeed();
+        });
+    }
+
+    /**
+     * The iron catenary, the dark arm and the rigid catenary are crafted, Power Grid knows how to hang the wires, and a
+     * pantograph under a rigid catenary in a tunnel takes current from it.
+     */
+    @GameTest(template = "line", timeoutTicks = 120, batch = "signals")
+    public static void tunnel(GameTestHelper t) {
+        var level = t.getLevel();
+        ItemStack sheet = com.simibubi.create.AllItems.IRON_SHEET.asStack(), nugget = new ItemStack(net.minecraft.world.item.Items.IRON_NUGGET), none = ItemStack.EMPTY;
+        var iron = craft(t, 3, 3, List.of(sheet, sheet, sheet, none, nugget, none, sheet, sheet, sheet));
+        t.assertTrue(iron.is(PowerGridCatenary.IRON_CATENARY_WIRE.get()) && iron.getCount() == 3, "iron catenary: " + iron);
+        var dark = craft(t, 2, 1, List.of(new ItemStack(PowerGridCatenary.CANTILEVER.get()), new ItemStack(DyeItem.byColor(net.minecraft.world.item.DyeColor.BLACK))));
+        t.assertTrue(dark.is(PowerGridCatenary.DARK_CANTILEVER.get().asItem()), "dark arm: " + dark);
+        var contact = new ItemStack(PowerGridCatenary.CONTACT_WIRE.get());
+        var rigid = craft(t, 3, 2, List.of(sheet, sheet, sheet, contact, contact, contact));
+        t.assertTrue(rigid.is(PowerGridCatenary.RIGID_CATENARY.get()) && rigid.getCount() == 3, "rigid catenary: " + rigid);
+        for (Item item : List.<Item>of(PowerGridCatenary.IRON_CATENARY_WIRE.get(), PowerGridCatenary.RIGID_CATENARY.get()))
+            t.assertTrue(com.clau.catenary.contact.ContactWire.isContactWire(item), item + " is not a contact wire");
+
+        for (int x = 0; x < 16; x++)
+            for (int z = 0; z < 7; z++) {
+                t.setBlock(x, 0, z, Blocks.STONE);
+                if (x >= 2 && x <= 14 && z >= 3)
+                    t.setBlock(x, 5, z, Blocks.STONE);
+            }
+        BlockPos grid = source(t, 1, 100), west = new BlockPos(3, 4, 4), east = new BlockPos(13, 4, 4), panto = new BlockPos(8, 1, 4), load = new BlockPos(8, 1, 1);
+        var mount = PowerGridCatenary.RIGID_MOUNT.get().defaultBlockState().setValue(org.patryk3211.powergrid.electricity.base.HorizontalElectricBlock.HORIZONTAL_FACING, Direction.EAST);
+        t.setBlock(west, mount);
+        t.setBlock(east, mount);
+        t.assertTrue(!mount.canSurvive(level, t.absolutePos(new BlockPos(20, 3, 4))), "it stands without a roof");
+        var bar = HangingWireEntity.create(level, new BlockWireEndpoint(t.absolutePos(west), 0), new BlockWireEndpoint(t.absolutePos(east), 0),
+                new ItemStack(PowerGridCatenary.RIGID_CATENARY.get(), 10), null);
+        level.addFreshEntity(bar);
+        t.assertTrue(bar.getWireEntry().resistancePerItem() < 0.0003f, "the bar conducts like " + bar.getWireEntry());
+        wire(t, grid, 0, west, 0);
+        t.setBlock(panto, PowerGridCatenary.PANTOGRAPH.get().defaultBlockState().setValue(org.patryk3211.powergrid.electricity.base.HorizontalElectricBlock.HORIZONTAL_FACING, Direction.EAST));
+        t.setBlock(load, ModdedBlocks.CREATIVE_RESISTOR.get());
+        ((org.patryk3211.powergrid.electricity.resistor.ResistorBlockEntity) t.getBlockEntity(load)).setValue(10);
+        wire(t, panto, 0, load, 0);
+        wire(t, load, 1, grid, 1);
+        t.runAtTickTime(100, () -> {
+            com.clau.catenary.pantograph.PantographBlockEntity be = t.getBlockEntity(panto);
+            System.out.printf("TUNNEL height %.3f, current %.3f A, connected %s%n", be.height(1), be.current(), be.isConnected());
+            t.assertTrue(be.isConnected() && Math.abs(be.height(1) - 3.04) < 0.08, "it does not reach the bar: " + be.height(1));
+            t.assertTrue(be.current() > 8 && be.current() < 10.5, "current " + be.current());
+            t.succeed();
+        });
+    }
+
     /** The box to click on lies where the model is, whichever way the lamp faces. */
     /** Every colour of pantograph can be crafted, is placed and dropped in that colour, and takes a dye where it stands. */
     @GameTest(template = "line", batch = "signals")
     public static void pantographColours(GameTestHelper t) {
         var level = t.getLevel();
-        var block = PowerGridCatenary.PANTOGRAPH.get();
         var at = new BlockPos(30, 3, 4);
+        for (var block : List.of(PowerGridCatenary.PANTOGRAPH.get(), PowerGridCatenary.DIAMOND_PANTOGRAPH.get())) {
         Player player = t.makeMockPlayer(GameType.SURVIVAL);
         t.assertTrue(ItemStack.isSameItemSameComponents(new ItemStack(block), block.stack(net.minecraft.world.item.DyeColor.WHITE)), "a new one is not white");
         for (var color : net.minecraft.world.item.DyeColor.values()) {
@@ -163,6 +272,7 @@ public class LightTests {
             t.assertTrue(state.getValue(com.clau.catenary.pantograph.PantographBlock.COLOR) == color, "it turned " + state);
             var drops = net.minecraft.world.level.block.Block.getDrops(state, level, t.absolutePos(at), null);
             t.assertTrue(drops.size() == 1 && ItemStack.isSameItemSameComponents(drops.getFirst(), made), color + " drops " + drops);
+        }
         }
         t.setBlock(at, Blocks.AIR);
         t.succeed();
@@ -266,11 +376,11 @@ public class LightTests {
 
     private static void panel(GameTestHelper t, BlockPos pos, BlockPos switched, BlockPos levered, int on, int level) {
         com.lycoris.loconautics.content.controls.panel.PanelBlockEntity panel = t.getBlockEntity(pos);
-        var slots = com.lycoris.loconautics.content.controls.panel.PanelSlot.values();
+        var slots = com.lycoris.loconautics.content.quadrant.QuadrantSlot.values();
         panel.removePart(slots[0]);
         panel.removePart(slots[1]);
-        boolean put = panel.putPart(slots[0], new com.lycoris.loconautics.content.controls.panelswitch.SwitchPart(on, t.absolutePos(switched), 0, 0, 0, 0))
-                & panel.putPart(slots[1], new com.lycoris.loconautics.content.controls.panellever.LeverPart(level, t.absolutePos(levered), 0, 0, 0, 0));
+        boolean put = panel.putPart(slots[0], new com.lycoris.loconautics.content.controls.panelswitch.SwitchPart(on, List.of(new PanelTarget(t.absolutePos(switched))), 0, 0, 0, 0))
+                & panel.putPart(slots[1], new com.lycoris.loconautics.content.controls.panellever.LeverPart(level, List.of(new PanelTarget(t.absolutePos(levered))), 0, 0, 0, 0));
         t.assertTrue(put, "the panel does not take the switch and the lever");
     }
 
@@ -293,8 +403,10 @@ public class LightTests {
                 }
         ItemStack glass = new ItemStack(Blocks.GLASS_PANE), bulb = new ItemStack(ModdedItems.LIGHT_BULB.get()), none = ItemStack.EMPTY;
         ItemStack sheet = com.simibubi.create.AllItems.IRON_SHEET.asStack(), wire = new ItemStack(ModdedItems.WIRE.get());
-        var marker = craft(t, 1, 3, List.of(glass, bulb, sheet));
-        var headlight = craft(t, 3, 3, List.of(sheet, glass, sheet, sheet, bulb, sheet, none, wire, none));
+        // Without a bulb, which goes in by hand once it is placed; with one in the middle they are not made at all.
+        var marker = craft(t, 2, 2, List.of(glass, glass, sheet, sheet));
+        var headlight = craft(t, 3, 3, List.of(sheet, glass, sheet, sheet, none, sheet, none, wire, none));
+        t.assertTrue(craft(t, 3, 3, List.of(sheet, glass, sheet, sheet, bulb, sheet, none, wire, none)).isEmpty(), "the old recipe still works");
         t.assertTrue(marker.is((Item) PowerGridCatenary.MARKER_LIGHT.asItem()) && headlight.is((Item) PowerGridCatenary.HEADLIGHT.asItem()),
                 "crafted " + marker + " and " + headlight);
         t.succeed();

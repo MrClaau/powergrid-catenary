@@ -1,7 +1,7 @@
 {
-  "parent": "powergrid_catenary:block/pantograph",
-  "textures": {
-    "red": "minecraft:block/brown_concrete",
-    "particle": "minecraft:block/brown_concrete"
-  }
+ "parent": "powergrid_catenary:block/pantograph",
+ "textures": {
+  "red": "powergrid_catenary:block/pantograph_frame_brown",
+  "particle": "powergrid_catenary:block/pantograph_frame_brown"
+ }
 }

@@ -55,8 +55,8 @@
     },
     {
       "name": "loconautics",
-      "url": "https://cdn.modrinth.com/data/VeDZqxHa/versions/UFlwCsft/loconautics-0.1.4BETA.jar",
-      "sha256": "f0e9733e1fa5c95c2386ae9feadab75fc1765caf96d126f8db32f0a2c44f8e9e",
+      "url": "https://cdn.modrinth.com/data/VeDZqxHa/versions/dG5XuXq7/loconautics-0.1.5BETA.jar",
+      "sha256": "61b5cdc13288df2612ac6ed10459bc4c1625b14d6443834a492e9df56989ded9",
       "to": "run/mods"
     },
     {
@@ -93,6 +93,12 @@
           "to": "libs"
         }
       ]
+    },
+    {
+      "name": "cc-tweaked",
+      "url": "https://cdn.modrinth.com/data/gu7yAYhd/versions/2jhB1Ii4/cc-tweaked-1.21.1-forge-1.122.0.jar",
+      "sha256": "d3b1153054d136dac1319c6d3c085865b7d174e40686aa1dc1f077d5485b8df0",
+      "to": "run/mods"
     },
     {
       "name": "iris",

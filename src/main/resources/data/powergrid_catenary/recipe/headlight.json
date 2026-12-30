@@ -3,15 +3,12 @@
   "category": "misc",
   "pattern": [
     "SGS",
-    "SBS",
+    "S S",
     " W "
   ],
   "key": {
     "G": {
       "tag": "c:glass_panes"
-    },
-    "B": {
-      "item": "powergrid:light_bulb"
     },
     "S": {
       "item": "create:iron_sheet"

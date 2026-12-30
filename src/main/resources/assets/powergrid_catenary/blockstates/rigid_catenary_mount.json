@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "powergrid_catenary:block/rigid_catenary_mount"
+    },
+    "facing=east": {
+      "model": "powergrid_catenary:block/rigid_catenary_mount",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "powergrid_catenary:block/rigid_catenary_mount",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "powergrid_catenary:block/rigid_catenary_mount",
+      "y": 270
+    }
+  }
+}

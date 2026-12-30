@@ -39,7 +39,7 @@ public class TrainLightBlockEntity extends ElectricBlockEntity implements IHaveG
     private static final BehaviourType<BarMenu> ANGLE_MENU = new BehaviourType<>("powergrid_catenary_light_angle");
 
     private SwitchedWire lamp;
-    private boolean burnt;
+    private LightBulb bulb = LightBulb.NONE;
     private double strain;
     private double voltage, shown;
     private int waited;
@@ -56,6 +56,8 @@ public class TrainLightBlockEntity extends ElectricBlockEntity implements IHaveG
     public TrainLightBlockEntity(BlockPos pos, BlockState state) {
         super(PowerGridCatenary.TRAIN_LIGHT_BE.get(), pos, state);
         setLazyTickRate(10);
+        // Until something is loaded: placed from the item it is empty, set by a command it has the bulb of its state.
+        bulb = state.getValue(TrainLightBlock.BULB);
     }
 
     public LightKind kind() {
@@ -70,8 +72,12 @@ public class TrainLightBlockEntity extends ElectricBlockEntity implements IHaveG
         return getBlockState().getValue(TrainLightBlock.GLOW);
     }
 
-    public boolean isBurnt() {
-        return burnt;
+    public LightBulb bulb() {
+        return bulb;
+    }
+
+    private boolean lit() {
+        return bulb == LightBulb.GOOD;
     }
 
     public double voltage() {
@@ -106,10 +112,27 @@ public class TrainLightBlockEntity extends ElectricBlockEntity implements IHaveG
     public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
         super.addBehaviours(behaviours);
         behaviours.add(new ChoiceMenu<>("powergrid_catenary.menu.redstone", this, SIGNAL_MENU, new MenuSlot(0, this::menus),
-                () -> SignalMode.all(canTilt()), () -> mode, this::setMode));
+                () -> SignalMode.all(canTilt()), () -> mode, this::setMode).onClick(this::handBulb));
         var angle = new BarMenu("powergrid_catenary.menu.angle", this, ANGLE_MENU, 1, new MenuSlot(1, this::menus), HeadlightBlock.STEPS, 5,
                 () -> aim, this::setAim, steps -> steps * HeadlightBlock.DEGREES + "°");
-        behaviours.add(angle.onlyWhen(this::canTilt));
+        behaviours.add(angle.onlyWhen(this::canTilt).onClick(this::handBulb));
+    }
+
+    /**
+     * An empty hand takes the bulb out: a good one goes to the player, a burnt one is thrown away.
+     * @return whether there was one
+     */
+    public boolean handBulb(net.minecraft.world.entity.player.Player player) {
+        if (level.isClientSide || bulb == LightBulb.NONE)
+            return bulb != LightBulb.NONE;
+        LightBulb was = takeBulb();
+        if (was == LightBulb.GOOD) {
+            player.getInventory().placeItemBackInInventory(new net.minecraft.world.item.ItemStack(org.patryk3211.powergrid.collections.ModdedItems.LIGHT_BULB.get()));
+            level.playSound(null, worldPosition, SoundEvents.ITEM_FRAME_REMOVE_ITEM, SoundSource.BLOCKS, 1, 1);
+        } else {
+            level.playSound(null, worldPosition, SoundEvents.GLASS_BREAK, SoundSource.BLOCKS, 0.4f, 1.8f);
+        }
+        return true;
     }
 
     private boolean canTilt() {
@@ -150,7 +173,7 @@ public class TrainLightBlockEntity extends ElectricBlockEntity implements IHaveG
         lamp.setState(false);
         if (dim > 0)
             lamp.setResistance(resistance(dim));
-        lamp.setState(!burnt && dim > 0);
+        lamp.setState(lit() && dim > 0);
     }
 
     private double resistance(double dim) {
@@ -160,46 +183,51 @@ public class TrainLightBlockEntity extends ElectricBlockEntity implements IHaveG
     @Override
     public void buildCircuit(CircuitBuilder builder) {
         builder.setTerminalCount(2);
-        lamp = builder.connectSwitch((float) resistance(dim() > 0 ? dim() : 1), builder.terminalNode(0), builder.terminalNode(1), !burnt && dim() > 0);
+        lamp = builder.connectSwitch((float) resistance(dim() > 0 ? dim() : 1), builder.terminalNode(0), builder.terminalNode(1), lit() && dim() > 0);
     }
 
     @Override
     public void tick() {
         super.tick();
         if (level.isClientSide) {
-            beams.accept(this);
+            // A light of a scene of Ponder is not in the world, and throws no beam into it.
+            if (!isVirtual())
+                beams.accept(this);
             return;
         }
         if (brightness.update() | tilt.update()) {
             updateLamp();
             notifyUpdate();
         }
-        boolean powered = lamp != null && !burnt && lamp.getNetwork() != null;
+        boolean powered = lamp != null && lit() && lamp.getNetwork() != null;
         voltage = powered ? Math.abs(lamp.potentialDifference()) : 0;
         if (!Double.isFinite(voltage))
             voltage = 0;
         double dim = dim();
         strain(voltage * dim / (kind().volts * LightKind.ENDURES));
-        int glow = burnt ? 0 : kind().glow(voltage * dim, glow());
+        int glow = lit() ? kind().glow(voltage * dim, glow()) : 0;
         // A single tick without current, as while a network is put together, is not worth a new light level.
         BlockState now = getBlockState(), next = now;
         if (glow == glow())
             waited = 0;
-        else if (burnt || dim == 0 || ++waited > 1)
+        else if (!lit() || dim == 0 || ++waited > 1)
             next = next.setValue(TrainLightBlock.GLOW, glow);
         if (canTilt())
             next = next.setValue(HeadlightBlock.TILT, tilted());
+        // The state shows the bulb, for the model and for what drops; lights from older versions catch up here.
+        next = next.setValue(TrainLightBlock.BULB, bulb);
         if (next != now)
             level.setBlock(worldPosition, next, Block.UPDATE_ALL);
     }
 
     private void strain(double part) {
         strain = Math.max(0, strain + part * part - 1);
-        if (strain <= TOUGHNESS || burnt || !ThermalBehaviour.shouldOverheat())
+        if (strain <= TOUGHNESS || !lit() || !ThermalBehaviour.shouldOverheat())
             return;
-        burnt = true;
+        bulb = LightBulb.BURNT;
         strain = 0;
         lamp.setState(false);
+        showBulb();
         level.playSound(null, worldPosition, SoundEvents.GLASS_BREAK, SoundSource.BLOCKS, 0.6f, 1.6f);
         if (level instanceof ServerLevel server) {
             var at = worldPosition.getCenter();
@@ -208,11 +236,30 @@ public class TrainLightBlockEntity extends ElectricBlockEntity implements IHaveG
         notifyUpdate();
     }
 
-    public void replaceLamp() {
-        burnt = false;
+    /** Puts a new bulb in, in place of a burnt one if there is one. */
+    public void fitBulb() {
+        setBulb(LightBulb.GOOD);
+    }
+
+    /** Takes out what is in the socket, and returns it. */
+    public LightBulb takeBulb() {
+        LightBulb was = bulb;
+        setBulb(LightBulb.NONE);
+        return was;
+    }
+
+    private void setBulb(LightBulb bulb) {
+        this.bulb = bulb;
         strain = 0;
         updateLamp();
+        showBulb();
         notifyUpdate();
+    }
+
+    private void showBulb() {
+        BlockState state = getBlockState();
+        if (!level.isClientSide && state.getValue(TrainLightBlock.BULB) != bulb)
+            level.setBlock(worldPosition, state.setValue(TrainLightBlock.BULB, bulb).setValue(TrainLightBlock.GLOW, bulb == LightBulb.GOOD ? state.getValue(TrainLightBlock.GLOW) : 0), Block.UPDATE_ALL);
     }
 
     @Override
@@ -229,7 +276,7 @@ public class TrainLightBlockEntity extends ElectricBlockEntity implements IHaveG
     @Override
     protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         super.write(tag, registries, clientPacket);
-        tag.putBoolean("Burnt", burnt);
+        tag.putString("Bulb", bulb.name());
         tag.putInt("Signal", signal);
         tag.putString("SignalMode", mode.name());
         tag.putBoolean("Wired", wired);
@@ -243,7 +290,8 @@ public class TrainLightBlockEntity extends ElectricBlockEntity implements IHaveG
     @Override
     protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         super.read(tag, registries, clientPacket);
-        burnt = tag.getBoolean("Burnt");
+        // Lights from before the bulb could be taken out always had one.
+        bulb = tag.contains("Bulb") ? LightBulb.named(tag.getString("Bulb"), LightBulb.NONE) : tag.getBoolean("Burnt") ? LightBulb.BURNT : LightBulb.GOOD;
         signal = tag.getInt("Signal");
         mode = java.util.Arrays.stream(SignalMode.values()).filter(m -> m.name().equals(tag.getString("SignalMode"))).findAny().orElse(SignalMode.LIGHTS);
         wired = tag.getBoolean("Wired");
@@ -259,8 +307,10 @@ public class TrainLightBlockEntity extends ElectricBlockEntity implements IHaveG
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         tooltip.add(Component.literal("    ").append(Component.translatable(
                 getBlockState().getBlock().getDescriptionId() + "." + color().getSerializedName())));
-        if (burnt) {
+        if (bulb == LightBulb.BURNT) {
             tooltip.add(line("burnt").withStyle(ChatFormatting.RED));
+        } else if (bulb == LightBulb.NONE) {
+            tooltip.add(line("no_bulb").withStyle(ChatFormatting.GOLD));
         } else {
             boolean high = voltage * dim() > kind().volts * LightKind.ENDURES;
             tooltip.add(line("voltage").withStyle(ChatFormatting.GRAY).append(Component.literal(

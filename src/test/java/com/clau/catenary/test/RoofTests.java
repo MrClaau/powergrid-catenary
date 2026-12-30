@@ -4,7 +4,7 @@ import com.clau.catenary.PowerGridCatenary;
 import com.clau.catenary.transformer.RoofPart;
 import com.clau.catenary.transformer.RoofTransformerBlock;
 import com.clau.catenary.transformer.RoofTransformerBlockEntity;
-import com.lycoris.loconautics.content.boiler.BoilerBlocks;
+import com.lycoris.loconautics.content.controls.ControlBlocks;
 import com.lycoris.loconautics.content.controls.panelgauge.GaugeBlockItem;
 import com.simibubi.create.content.schematics.requirement.ItemRequirement;
 import net.minecraft.core.BlockPos;
@@ -144,7 +144,7 @@ public class RoofTests {
             t.assertTrue(!state(t, box).getValue(RoofTransformerBlock.SPINNING), "the fans should wait for the power");
             // The gauge binds on any of the blocks.
             for (BlockPos pos : new BlockPos[]{front, rear}) {
-                player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(BoilerBlocks.LOCOMOTIVE_GAUGE_ITEM.get()));
+                player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ControlBlocks.LOCOMOTIVE_GAUGE_ITEM.get()));
                 var event = new PlayerInteractEvent.RightClickBlock(player, InteractionHand.MAIN_HAND, t.absolutePos(pos),
                         new BlockHitResult(t.absolutePos(pos).getCenter(), Direction.UP, t.absolutePos(pos), false));
                 NeoForge.EVENT_BUS.post(event);

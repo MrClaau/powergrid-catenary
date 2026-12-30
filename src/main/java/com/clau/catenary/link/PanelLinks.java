@@ -8,7 +8,8 @@ import com.clau.catenary.light.TrainLightBlockEntity;
 import com.clau.catenary.contact.Collector;
 import com.lycoris.loconautics.content.controls.panel.LinkBoundBlockItem;
 import com.lycoris.loconautics.content.controls.panel.PanelBlockEntity;
-import com.lycoris.loconautics.content.controls.panel.PanelSlot;
+import com.lycoris.loconautics.content.controls.panel.PanelTarget;
+import com.lycoris.loconautics.content.quadrant.QuadrantSlot;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -37,9 +38,11 @@ public final class PanelLinks {
         Player player = event.getEntity();
         ItemStack stack = event.getItemStack();
         var state = level.getBlockState(event.getPos());
-        // Sneaking unlinks one that is linked.
-        if (!(stack.getItem() instanceof LinkBoundBlockItem item) || !(state.getBlock() instanceof TrainLightBlock)
-                || player.isShiftKeyDown() && item.boundLink(stack) != null)
+        if (!(stack.getItem() instanceof LinkBoundBlockItem item) || !(state.getBlock() instanceof TrainLightBlock))
+            return;
+        // Sneaking unlinks all it is linked to, and a click on one of them only that one: both are left to Loconautics.
+        var linked = item.boundTargets(stack);
+        if (!linked.isEmpty() && (player.isShiftKeyDown() || linked.contains(new PanelTarget(event.getPos()))))
             return;
         if (!HeadlightBlock.canTilt(state) || player instanceof FakePlayer) {
             stack.set(PowerGridCatenary.LIGHT_CONTROL, LightControl.BRIGHTNESS);
@@ -67,7 +70,7 @@ public final class PanelLinks {
     }
 
     /** @return true if the block takes the signal itself, so that it must not get it as redstone as well */
-    public static boolean drive(PanelBlockEntity panel, PanelSlot slot, BlockPos target, int signal, boolean button) {
+    public static boolean drive(PanelBlockEntity panel, QuadrantSlot slot, BlockPos target, int signal, boolean button) {
         Level level = panel.getLevel();
         if (level == null || !level.isLoaded(target))
             return false;
@@ -84,12 +87,12 @@ public final class PanelLinks {
     }
 
     @Nullable
-    public static LightControl get(PanelBlockEntity panel, PanelSlot slot) {
+    public static LightControl get(PanelBlockEntity panel, QuadrantSlot slot) {
         int bits = panel.getData(PowerGridCatenary.PANEL_CONTROLS) >> 2 * slot.ordinal() & 3;
         return bits == 0 || bits > 2 ? null : LightControl.values()[bits - 1];
     }
 
-    public static void set(PanelBlockEntity panel, PanelSlot slot, @Nullable LightControl control) {
+    public static void set(PanelBlockEntity panel, QuadrantSlot slot, @Nullable LightControl control) {
         int shift = 2 * slot.ordinal(), old = panel.getData(PowerGridCatenary.PANEL_CONTROLS);
         int next = old & ~(3 << shift) | (control == null ? 0 : control.ordinal() + 1) << shift;
         if (next != old)

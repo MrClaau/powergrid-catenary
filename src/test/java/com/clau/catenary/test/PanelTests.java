@@ -1,5 +1,7 @@
 package com.clau.catenary.test;
 
+import java.util.List;
+import com.lycoris.loconautics.content.controls.panel.PanelTarget;
 import com.clau.catenary.PowerGridCatenary;
 import com.clau.catenary.light.HeadlightBlock;
 import com.clau.catenary.light.TrainLightBlock;
@@ -9,11 +11,11 @@ import com.clau.catenary.link.PanelLinks;
 import com.clau.catenary.pantograph.PantographBlockEntity;
 import com.clau.catenary.support.CantileverBlock;
 import com.lycoris.loconautics.content.controls.panel.PanelBlockEntity;
-import com.lycoris.loconautics.content.controls.panel.PanelSlot;
+import com.lycoris.loconautics.content.quadrant.QuadrantSlot;
 import com.lycoris.loconautics.content.controls.panelbutton.ButtonPart;
 import com.lycoris.loconautics.content.controls.panellever.LeverPart;
 import com.lycoris.loconautics.content.controls.panelswitch.SwitchPart;
-import com.lycoris.loconautics.content.boiler.BoilerBlocks;
+import com.lycoris.loconautics.content.controls.ControlBlocks;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.ValueSettingsBehaviour;
 import net.minecraft.core.BlockPos;
@@ -50,20 +52,20 @@ public class PanelTests {
     }
 
     /** Puts what is in hand on the panel, through the item itself. */
-    private static PanelSlot put(GameTestHelper t, Player player, BlockPos floor, double x, double z) {
+    private static QuadrantSlot put(GameTestHelper t, Player player, BlockPos floor, double x, double z) {
         BlockPos pos = floor.above();
         boolean there = t.getLevel().getBlockEntity(t.absolutePos(pos)) instanceof PanelBlockEntity;
         BlockPos on = t.absolutePos(there ? pos : floor);
         PanelBlockEntity before = there ? t.getBlockEntity(pos) : null;
-        var had = new java.util.ArrayList<PanelSlot>();
-        for (PanelSlot slot : PanelSlot.values())
+        var had = new java.util.ArrayList<QuadrantSlot>();
+        for (QuadrantSlot slot : QuadrantSlot.values())
             if (before != null && before.hasPart(slot))
                 had.add(slot);
         var hit = new BlockHitResult(Vec3.atLowerCornerOf(on).add(x, there ? 0.1 : 1, z), Direction.UP, on, false);
         var result = player.getMainHandItem().useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, hit));
         PanelBlockEntity panel = t.getBlockEntity(pos);
-        PanelSlot now = null;
-        for (PanelSlot slot : PanelSlot.values())
+        QuadrantSlot now = null;
+        for (QuadrantSlot slot : QuadrantSlot.values())
             if (panel.hasPart(slot) && !had.contains(slot))
                 now = slot;
         t.assertTrue(result.consumesAction() && now != null, "it does not go on the panel: " + result);
@@ -75,9 +77,9 @@ public class PanelTests {
     }
 
     private static void lever(PanelBlockEntity panel, BlockPos target, boolean tilts, int power) {
-        for (PanelSlot slot : PanelSlot.values())
-            if (panel.getPart(slot) instanceof LeverPart lever && target.equals(lever.link()) && (PanelLinks.get(panel, slot) == LightControl.TILT) == tilts)
-                panel.replacePart(slot, new LeverPart(power, lever.link(), lever.body(), lever.knobColor(), lever.style(), lever.options()));
+        for (QuadrantSlot slot : QuadrantSlot.values())
+            if (panel.getPart(slot) instanceof LeverPart lever && lever.links().contains(new PanelTarget(target)) && (PanelLinks.get(panel, slot) == LightControl.TILT) == tilts)
+                panel.replacePart(slot, new LeverPart(power, lever.links(), lever.body(), lever.knobColor(), lever.style(), lever.options()));
     }
 
     /** One lever for the brightness of a headlight, another for its tilt, and a switch on a light that cannot be tilted. */
@@ -98,7 +100,7 @@ public class PanelTests {
         Player player = t.makeMockPlayer(GameType.SURVIVAL);
         player.setPos(t.absolutePos(head).getCenter().add(2, 0, 3));
         // The question is asked, and the answer is kept on the item.
-        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(BoilerBlocks.GAUGE_LEVER_ITEM.get()));
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ControlBlocks.GAUGE_LEVER_ITEM.get()));
         t.assertTrue(click(t, player, head, t.absolutePos(head).getCenter(), Direction.SOUTH).isCanceled(), "a lever on a headlight should ask");
         player.setShiftKeyDown(true);
         t.assertTrue(click(t, player, head, t.absolutePos(head).getCenter(), Direction.SOUTH).isCanceled(), "also when sneaking");
@@ -107,14 +109,14 @@ public class PanelTests {
         player.setShiftKeyDown(false);
         t.assertTrue(player.getMainHandItem().get(PowerGridCatenary.LIGHT_CONTROL) == LightControl.TILT, "the choice is lost");
         put(t, player, floor, .5, .5);
-        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(BoilerBlocks.GAUGE_LEVER_ITEM.get()));
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ControlBlocks.GAUGE_LEVER_ITEM.get()));
         PanelLinks.link(player, t.absolutePos(head), InteractionHand.MAIN_HAND, LightControl.BRIGHTNESS);
         put(t, player, floor, .2, .2);
         PanelBlockEntity panel = t.getBlockEntity(floor.above());
-        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(BoilerBlocks.GAUGE_SWITCH_ITEM.get()));
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ControlBlocks.GAUGE_SWITCH_ITEM.get()));
         t.assertTrue(!click(t, player, marker, t.absolutePos(marker).getCenter(), Direction.UP).isCanceled(), "there is nothing to ask for a marker light");
         player.getMainHandItem().useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(t.absolutePos(marker).getCenter(), Direction.UP, t.absolutePos(marker), false)));
-        PanelSlot third = put(t, player, floor, .8, .8);
+        QuadrantSlot third = put(t, player, floor, .8, .8);
         t.assertTrue(panel.partCount() == 3 && panel.getPart(third) instanceof SwitchPart && PanelLinks.get(panel, third) == LightControl.BRIGHTNESS, "three parts");
         int[] glow = new int[3];
         double[] drawn = new double[3];
@@ -144,10 +146,10 @@ public class PanelTests {
             // Saved and loaded: each lever still knows what it is for.
             var registries = level.registryAccess();
             var copy = (PanelBlockEntity) BlockEntity.loadStatic(panel.getBlockPos(), panel.getBlockState(), panel.saveWithFullMetadata(registries), registries);
-            for (PanelSlot slot : PanelSlot.values())
+            for (QuadrantSlot slot : QuadrantSlot.values())
                 t.assertTrue(PanelLinks.get(copy, slot) == PanelLinks.get(panel, slot), "lost on " + slot);
             // Off the panel and into the hand it stays what it was.
-            for (PanelSlot slot : PanelSlot.values())
+            for (QuadrantSlot slot : QuadrantSlot.values())
                 if (PanelLinks.get(panel, slot) == LightControl.TILT) {
                     t.assertTrue(panel.stackForSlot(slot).get(PowerGridCatenary.LIGHT_CONTROL) == LightControl.TILT, "the item forgets it");
                     panel.removePart(slot);
@@ -159,17 +161,17 @@ public class PanelTests {
             t.assertTrue(small.glow() == 0, "no power there");
             // A switch from before there was a choice is redstone.
             panel.removePart(third);
-            panel.putPart(third, new SwitchPart(0, t.absolutePos(head), 0, 0, 0, 0));
+            panel.putPart(third, new SwitchPart(0, List.of(new PanelTarget(t.absolutePos(head))), 0, 0, 0, 0));
             t.assertTrue(PanelLinks.get(panel, third) == null, "no choice");
-            for (PanelSlot slot : PanelSlot.values())
+            for (QuadrantSlot slot : QuadrantSlot.values())
                 if (panel.getPart(slot) instanceof LeverPart)
                     panel.removePart(slot);
         });
         t.runAtTickTime(90, () -> {
             t.assertTrue(light.glow() == 2, "without the lever it shines");
-            panel.replacePart(third, new SwitchPart(15, t.absolutePos(head), 0, 0, 0, 0));
+            panel.replacePart(third, new SwitchPart(15, List.of(new PanelTarget(t.absolutePos(head))), 0, 0, 0, 0));
         });
-        t.runAtTickTime(110, () -> panel.replacePart(third, new SwitchPart(0, t.absolutePos(head), 0, 0, 0, 0)));
+        t.runAtTickTime(110, () -> panel.replacePart(third, new SwitchPart(0, List.of(new PanelTarget(t.absolutePos(head))), 0, 0, 0, 0)));
         t.runAtTickTime(130, () -> {
             t.assertTrue(light.glow() == 0, "an old switch works as before");
             t.succeed();
@@ -184,14 +186,14 @@ public class PanelTests {
         t.setBlock(panto, PowerGridCatenary.PANTOGRAPH.get());
         PantographBlockEntity be = t.getBlockEntity(panto);
         Player player = t.makeMockPlayer(GameType.SURVIVAL);
-        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(BoilerBlocks.GAUGE_SWITCH_ITEM.get()));
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ControlBlocks.GAUGE_SWITCH_ITEM.get()));
         t.assertTrue(!click(t, player, panto, t.absolutePos(panto).getBottomCenter().add(0, .25, 0), Direction.UP).isCanceled(), "the menu should leave the switch alone");
         var bound = player.getMainHandItem().useOn(new UseOnContext(player, InteractionHand.MAIN_HAND,
                 new BlockHitResult(t.absolutePos(panto).getCenter(), Direction.UP, t.absolutePos(panto), false)));
         t.assertTrue(bound.consumesAction() && t.getLevel().getBlockState(t.absolutePos(panto.above())).isAir(), "it does not link to a pantograph");
-        PanelSlot slot = put(t, player, floor, .5, .5);
+        QuadrantSlot slot = put(t, player, floor, .5, .5);
         PanelBlockEntity panel = t.getBlockEntity(floor.above());
-        t.assertTrue(panel.getPart(slot) instanceof SwitchPart part && t.absolutePos(panto).equals(part.link()), "not linked");
+        t.assertTrue(panel.getPart(slot) instanceof SwitchPart part && part.links().equals(List.of(new PanelTarget(t.absolutePos(panto)))), "not linked");
         Runnable toggle = () -> panel.getPart(slot).use(panel, slot, player);
         t.runAtTickTime(40, () -> {
             t.assertTrue(!be.isUp() && be.height(1) < .6, "switched off: down");
@@ -210,7 +212,7 @@ public class PanelTests {
             t.assertTrue(be.isUp(), "without the switch it stays up");
             be.toggle(player);
             t.assertTrue(!be.isUp(), "and the hand works again");
-            panel(t, floor.above(), slot, new ButtonPart(0, t.absolutePos(panto), 0, 0, 0, 0));
+            panel(t, floor.above(), slot, new ButtonPart(0, List.of(new PanelTarget(t.absolutePos(panto))), 0, 0, 0, 0));
         });
         t.runAtTickTime(120, () -> {
             PanelBlockEntity again = t.getBlockEntity(floor.above());
@@ -228,9 +230,9 @@ public class PanelTests {
         });
     }
 
-    private static void panel(GameTestHelper t, BlockPos pos, PanelSlot slot, com.lycoris.loconautics.content.controls.panel.PanelPart part) {
+    private static void panel(GameTestHelper t, BlockPos pos, QuadrantSlot slot, com.lycoris.loconautics.content.controls.panel.PanelPart part) {
         if (!(t.getLevel().getBlockEntity(t.absolutePos(pos)) instanceof PanelBlockEntity))
-            t.setBlock(pos, BoilerBlocks.LOCOMOTIVE_GAUGE.get());
+            t.setBlock(pos, ControlBlocks.LOCOMOTIVE_GAUGE.get());
         ((PanelBlockEntity) t.getBlockEntity(pos)).putPart(slot, part);
     }
 

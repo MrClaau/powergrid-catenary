@@ -4,7 +4,7 @@ import com.clau.catenary.contact.Metered;
 import com.clau.catenary.contact.Scale;
 import com.lycoris.loconautics.content.controls.panel.PanelBlockEntity;
 import com.lycoris.loconautics.content.controls.panel.PanelHost;
-import com.lycoris.loconautics.content.controls.panel.PanelSlot;
+import com.lycoris.loconautics.content.quadrant.QuadrantSlot;
 import com.lycoris.loconautics.content.controls.panelgauge.GaugeBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BehaviourType;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
@@ -30,13 +30,13 @@ import java.util.List;
  * It belongs to the block that is measured. Nothing is drawn over the needle. Only loaded with Loconautics.
  */
 public class GaugeMenu extends BlockEntityBehaviour implements ValueSettingsBehaviour {
-    private static final List<BehaviourType<GaugeMenu>> TYPES = Arrays.stream(PanelSlot.values())
+    private static final List<BehaviourType<GaugeMenu>> TYPES = Arrays.stream(QuadrantSlot.values())
             .map(slot -> new BehaviourType<GaugeMenu>("powergrid_catenary_gauge_" + slot.getSerializedName())).toList();
 
     private final PanelBlockEntity panel;
-    private final PanelSlot slot;
+    private final QuadrantSlot slot;
 
-    public GaugeMenu(PanelBlockEntity panel, PanelSlot slot) {
+    public GaugeMenu(PanelBlockEntity panel, QuadrantSlot slot) {
         super(panel);
         this.panel = panel;
         this.slot = slot;

@@ -1,0 +1,186 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "skin": "powergrid_catenary:block/signal_manager_on",
+  "particle": "minecraft:block/light_gray_concrete"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    0,
+    3
+   ],
+   "to": [
+    15,
+    14,
+    13
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.25,
+      3.5,
+      3.75
+     ],
+     "texture": "#skin"
+    },
+    "south": {
+     "uv": [
+      7.0,
+      0.25,
+      10.5,
+      3.75
+     ],
+     "texture": "#skin"
+    },
+    "east": {
+     "uv": [
+      4.0,
+      0.25,
+      6.5,
+      3.75
+     ],
+     "texture": "#skin"
+    },
+    "west": {
+     "uv": [
+      4.0,
+      0.25,
+      6.5,
+      3.75
+     ],
+     "texture": "#skin"
+    }
+   }
+  },
+  {
+   "from": [
+    0.5,
+    14,
+    2.5
+   ],
+   "to": [
+    15.5,
+    15,
+    13.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      11.0,
+      0.0,
+      14.75,
+      0.25
+     ],
+     "texture": "#skin"
+    },
+    "south": {
+     "uv": [
+      11.0,
+      0.0,
+      14.75,
+      0.25
+     ],
+     "texture": "#skin"
+    },
+    "east": {
+     "uv": [
+      11.0,
+      0.0,
+      14.75,
+      0.25
+     ],
+     "texture": "#skin"
+    },
+    "west": {
+     "uv": [
+      11.0,
+      0.0,
+      14.75,
+      0.25
+     ],
+     "texture": "#skin"
+    },
+    "up": {
+     "uv": [
+      11.0,
+      0.0,
+      14.75,
+      2.75
+     ],
+     "texture": "#skin"
+    },
+    "down": {
+     "uv": [
+      11.0,
+      0.0,
+      14.75,
+      2.75
+     ],
+     "texture": "#skin"
+    }
+   }
+  },
+  {
+   "from": [
+    2.5,
+    2.5,
+    2.6
+   ],
+   "to": [
+    13.5,
+    12.5,
+    3
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      11.0,
+      6.0,
+      13.75,
+      8.5
+     ],
+     "texture": "#skin"
+    },
+    "east": {
+     "uv": [
+      11.0,
+      6.0,
+      13.75,
+      6.25
+     ],
+     "texture": "#skin"
+    },
+    "west": {
+     "uv": [
+      11.0,
+      6.0,
+      13.75,
+      6.25
+     ],
+     "texture": "#skin"
+    },
+    "up": {
+     "uv": [
+      11.0,
+      6.0,
+      13.75,
+      6.25
+     ],
+     "texture": "#skin"
+    },
+    "down": {
+     "uv": [
+      11.0,
+      6.0,
+      13.75,
+      6.25
+     ],
+     "texture": "#skin"
+    }
+   }
+  }
+ ]
+}

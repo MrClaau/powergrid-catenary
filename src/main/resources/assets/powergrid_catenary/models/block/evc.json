@@ -1,0 +1,147 @@
+{
+ "parent": "minecraft:block/block",
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "particle": "powergrid_catenary:block/signal_case",
+  "evc": "powergrid_catenary:block/evc_front",
+  "skin": "powergrid_catenary:block/skin_onboard"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    0,
+    4
+   ],
+   "to": [
+    14,
+    12,
+    14
+   ],
+   "faces": {
+    "north": {
+     "texture": "#evc",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#skin",
+     "uv": [
+      7.0,
+      0.0,
+      8.5,
+      1.5
+     ]
+    },
+    "east": {
+     "texture": "#skin",
+     "uv": [
+      8.625,
+      0.0,
+      9.875,
+      1.5
+     ]
+    },
+    "west": {
+     "texture": "#skin",
+     "uv": [
+      10.0,
+      0.0,
+      11.25,
+      1.5
+     ]
+    },
+    "up": {
+     "texture": "#skin",
+     "uv": [
+      5.125,
+      1.875,
+      6.625,
+      3.125
+     ]
+    },
+    "down": {
+     "texture": "#skin",
+     "uv": [
+      3.5,
+      1.875,
+      5.0,
+      3.125
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.5,
+    12,
+    4.5
+   ],
+   "to": [
+    13.5,
+    12.5,
+    13.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#skin",
+     "uv": [
+      6.625,
+      4.125,
+      8.0,
+      4.25
+     ]
+    },
+    "south": {
+     "texture": "#skin",
+     "uv": [
+      6.625,
+      4.125,
+      8.0,
+      4.25
+     ]
+    },
+    "east": {
+     "texture": "#skin",
+     "uv": [
+      8.125,
+      4.125,
+      9.25,
+      4.25
+     ]
+    },
+    "west": {
+     "texture": "#skin",
+     "uv": [
+      8.125,
+      4.125,
+      9.25,
+      4.25
+     ]
+    },
+    "up": {
+     "texture": "#skin",
+     "uv": [
+      11.0,
+      1.875,
+      12.375,
+      3.0
+     ]
+    },
+    "down": {
+     "texture": "#skin",
+     "uv": [
+      9.5,
+      1.875,
+      10.875,
+      3.0
+     ]
+    }
+   }
+  }
+ ]
+}

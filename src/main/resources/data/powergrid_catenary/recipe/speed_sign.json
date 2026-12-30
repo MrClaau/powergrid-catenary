@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "R",
+    "W",
+    "S"
+  ],
+  "key": {
+    "R": {
+      "tag": "c:dyes/red"
+    },
+    "W": {
+      "item": "minecraft:white_concrete"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "result": {
+    "id": "powergrid_catenary:speed_sign",
+    "count": 2
+  }
+}

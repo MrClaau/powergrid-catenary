@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "powergrid_catenary:block/train_radio"
+    },
+    "facing=east": {
+      "model": "powergrid_catenary:block/train_radio",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "powergrid_catenary:block/train_radio",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "powergrid_catenary:block/train_radio",
+      "y": 270
+    }
+  }
+}

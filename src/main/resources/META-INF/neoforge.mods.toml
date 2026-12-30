@@ -33,7 +33,15 @@ side = "BOTH"
 [[dependencies.powergrid_catenary]]
 modId = "loconautics"
 type = "optional"
-versionRange = "[0.1,)"
+# Its cab panels changed in 0.1.5: an older one would fail when the game starts, and this says why instead.
+versionRange = "[0.1.5BETA,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.powergrid_catenary]]
+modId = "computercraft"
+type = "optional"
+versionRange = "[1.113,)"
 ordering = "AFTER"
 side = "BOTH"
 

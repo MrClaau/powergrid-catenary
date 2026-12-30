@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "LGL",
+  "SGS",
+  " E "
+ ],
+ "key": {
+  "L": {
+   "item": "minecraft:lightning_rod"
+  },
+  "G": {
+   "item": "create:metal_girder"
+  },
+  "S": {
+   "item": "create:iron_sheet"
+  },
+  "E": {
+   "item": "create:electron_tube"
+  }
+ },
+ "result": {
+  "id": "powergrid_catenary:track_antenna",
+  "count": 1
+ }
+}

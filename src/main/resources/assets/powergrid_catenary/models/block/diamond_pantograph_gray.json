@@ -1,0 +1,7 @@
+{
+ "parent": "powergrid_catenary:block/diamond_pantograph",
+ "textures": {
+  "red": "powergrid_catenary:block/pantograph_frame_gray",
+  "particle": "powergrid_catenary:block/pantograph_frame_gray"
+ }
+}

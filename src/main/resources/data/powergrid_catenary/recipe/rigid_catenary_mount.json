@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S",
+    "I",
+    "H"
+  ],
+  "key": {
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "I": {
+      "item": "create:andesite_alloy"
+    },
+    "H": {
+      "item": "powergrid:heavy_wire_connector"
+    }
+  },
+  "result": {
+    "id": "powergrid_catenary:rigid_catenary_mount",
+    "count": 2
+  }
+}
