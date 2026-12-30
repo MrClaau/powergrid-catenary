@@ -17,7 +17,15 @@ Trenes eléctricos de verdad para [Create: Power Grid](https://modrinth.com/mod/
 - **Luces de tren** de colores, y **mangueras** para pasar la corriente de un vagón a otro.
 - **Señalización ETCS (primera fase):** señales luminosas con corriente, LEU, balizas fijas y conmutables, y cable de control.
 - **Desvíos y ETCS a bordo:** motor de agujas con enclavamiento e indicador de dirección, señales de velocidad fijas y dinámicas, y antena, EVC y pantalla de cabina con curvas de frenado tipo LZB. Cada jugador elige km/h, mph o bloques por segundo.
+- **Gestor de señales y puesto de mando:** conecta por cable las señales de una sección a un gestor y maneja sus itinerarios, a mano o en automático, desde un plano esquemático como el de un CTC: secciones iguales, vías en óvalo cortadas y estiradas, y cada tren en el cantón que ocupa. Al tocar un tren salen su horario y sus datos. También sale en monitores de CC:Tweaked.
+- **Radio tren-tierra:** el plano solo conoce la velocidad de un tren si este lleva antena de radio y hay una antena de vía unida al gestor a 128 bloques o menos; un medidor de cobertura de mano te dice dónde llega. En el EVC se aíslan por separado la protección de señales y el control de velocidad.
+- **Secciones lejanas por radio:** las antenas de vía se hablan entre ellas en una frecuencia de dos objetos, como los enlaces de redstone de Create, hasta a 128 bloques y haciendo de repetidor. Las señales cableadas a una antena lejana pertenecen al gestor de otra antena, que dibuja toda la zona en su plano. Un concentrador de señales junta los cables de varias señales en uno solo.
+- **Vía ferroviaria:** una vía compatible con la de Create y con Loconautics, con carril de patín, alma y cabeza, y traviesas que toman el aspecto de cualquier bloque con un clic, como un copycat.
+- **Curvas amplias y cuestas largas:** la vía ferroviaria usa todo el hueco entre los dos clics, hasta 128 bloques, en vez de la curva o la cuesta más corta, y traza las curvas en S más redondas que las de Create. Las rampas de bloques a 45° entran y salen con una curva, y los cruces a nivel llevan sus huecos de pestaña.
+- **Desvíos de verdad:** sobre esa vía, el motor de agujas dibuja el desvío entero: las agujas, que se mueven con él, el corazón con sus patas de liebre, los contracarriles y las traviesas largas. Donde no hay motor, el cambio de vía de Steam 'n' Rails hace lo mismo con su palanca.
 - **Indicadores y mandos** de Loconautics para verlo y controlarlo todo desde la cabina.
+- **Cables que cruzan portales:** cuando Loconautics lleva un tren al Nether, o lo reencarrila, los cables de Power Grid del tren viajan con él en vez de quedarse atrás o perderse.
+- **Animaciones de Create (Ponder):** con la W pulsada sobre un objeto, quince escenas enseñan cómo se monta y cómo funciona cada cosa, en español y en inglés.
 
 | | |
 |---|---|
@@ -34,9 +42,10 @@ Minecraft 1.21.1 con NeoForge 21.1.
 |---|---|---|
 | Create | 6.0.10 | Obligatorio |
 | Create: Power Grid | 0.6.2 | Obligatorio |
-| Create: Loconautics | 0.1.4 beta | Opcional: los trenes que mueve |
+| Create: Loconautics | 0.1.5 beta | Opcional: los trenes que mueve. Hace falta la 0.1.5 o posterior |
 | Sable | 2.0.5 | Opcional: lo necesita Loconautics |
 | Steam 'n' Rails | 0.2.0 | Opcional: sus vías también valen |
+| CC:Tweaked | 1.122.0 | Opcional: el plano de vías en sus monitores |
 | LambDynamicLights | 4.8.11 | Opcional: haces de luz de los faros |
 
 Si juegas en servidor, el mod va en el servidor y en el cliente.
@@ -64,6 +73,8 @@ El mod queda en `build/libs`. Otras tareas útiles:
 | `./gradlew runGameTestServer` | Pasa las pruebas |
 | `./gradlew runClient -Pdemo=thirdplay` | Abre un mundo con un tren ya montado sobre tercer raíl |
 | `python tools/generate_resources.py` | Vuelve a generar modelos, texturas, recetas y traducciones |
+| `python tools/ponder/sets.py` | Vuelve a generar los escenarios de las animaciones (Ponder) |
+| `python tools/ponder/lang.py` | Lleva los textos de las animaciones a los cuatro idiomas |
 
 ## Publicar una versión
 
