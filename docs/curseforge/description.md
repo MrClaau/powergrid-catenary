@@ -1,3 +1,5 @@
+[![Also by the same author: Create: Power Grid Utilities, an add-on for Create: Power Grid with cable trays, breaker cabinets, floodlights, lights and switches](https://raw.githubusercontent.com/MrClaau/powergrid-catenary/main/docs/curseforge/00-power-grid-utilities.jpg)](https://www.curseforge.com/minecraft/mc-mods/create-power-grid-utilities-addon)
+
 **Updated to Create: Loconautics 0.1.5 beta.**
 
 # Create: Power Grid Catenary
